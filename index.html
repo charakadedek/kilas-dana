@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f2f4f8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Kilas Dana — Pencatatan Keuangan Cerdas</title>
+  <title>FinGlass — Pencatatan Keuangan Cerdas</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter (SF Pro Aesthetic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -357,11 +357,12 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2">
               <h2 id="page-title" class="text-base sm:text-lg font-bold tracking-tight">Ringkasan Keuangan</h2>
-              <span id="header-sync-pill" onclick="switchTab('settings')" class="cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-300 border border-white/30 dark:border-white/10">
+              <button type="button" id="header-sync-pill" onclick="handleHeaderSyncPillClick()" title="Klik untuk sinkronisasi sekarang atau atur koneksi" class="ios-btn cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-300 border border-white/30 dark:border-white/10">
                 <span id="header-sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-                <span id="header-sync-text">Offline / Lokal</span>
-              </span>
+                <span id="header-sync-text">Belum Terhubung</span>
+              </button>
             </div>
             <p id="current-date-label" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">Memuat tanggal...</p>
           </div>
@@ -660,16 +661,16 @@
            TAB 4: INTEGRASI GOOGLE SHEETS & PENGATURAN
            ==================================================================== -->
       <section id="tab-settings" class="tab-content hidden space-y-5">
-        <!-- Google Sheets Connection Card -->
+        <!-- Cross-Device Sync Key Card -->
         <div class="ios-glass rounded-[28px] p-5 sm:p-7 space-y-5">
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-3.5">
               <div class="w-12 h-12 rounded-2xl bg-iosGreen/15 text-iosGreen flex items-center justify-center shrink-0">
-                <i data-lucide="table-2" class="w-6 h-6"></i>
+                <i data-lucide="cloud-cog" class="w-6 h-6"></i>
               </div>
               <div>
-                <h3 class="text-base sm:text-lg font-bold tracking-tight">Database Google Sheets</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Sinkronisasi hybrid dua arah antara cache perangkat & Google Spreadsheet Anda.</p>
+                <h3 class="text-base sm:text-lg font-bold tracking-tight">Kunci Sinkronisasi Lintas Perangkat (Google Sheet)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Gunakan URL Google Sheet / Web App yang sama di PC, Tablet, atau HP lain agar data otomatis seragam.</p>
               </div>
             </div>
             <span id="settings-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
@@ -679,22 +680,35 @@
 
           <div class="space-y-2">
             <label for="gsheet-url-input" class="block text-xs font-bold text-slate-700 dark:text-slate-200">
-              URL Web App Google Apps Script (exec)
+              URL Kunci Google Sheet / Apps Script Web App (<code class="text-iosBlue">.../exec</code>)
             </label>
-            <input type="url" id="gsheet-url-input" placeholder="https://script.google.com/macros/s/AKfycbx.../exec" class="ios-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm font-mono" />
+            <input type="url" id="gsheet-url-input" oninput="handleSheetUrlInputPreview()" placeholder="https://script.google.com/macros/s/AKfycbx.../exec" class="ios-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm font-mono" />
+            <div id="sheet-url-hint" class="hidden p-3.5 rounded-2xl bg-iosOrange/10 border border-iosOrange/25 text-xs text-slate-700 dark:text-slate-200 space-y-1.5">
+              <p class="font-bold text-iosOrange flex items-center gap-1.5">
+                <i data-lucide="info" class="w-4 h-4"></i>
+                <span>Terdeteksi URL Dokumen Google Spreadsheet</span>
+              </p>
+              <p class="text-[11px] leading-relaxed">
+                Agar aplikasi dapat membaca &amp; menulis transaksi langsung ke Spreadsheet ini dari berbagai perangkat, buka menu <strong>Ekstensi &rarr; Apps Script</strong> di file Google Sheet tersebut, tempel kode <code>Code.gs</code> di bawah, lalu tempelkan URL <strong>Web App (<code>.../exec</code>)</strong>-nya ke kolom ini.
+              </p>
+            </div>
             <p class="text-[11px] text-slate-500 dark:text-slate-400">
-              Data tetap tersimpan aman di <code>localStorage</code> browser meskipun offline, dan otomatis dikirim ke Google Sheets saat URL terpasang.
+              Saat menekan <strong>Hubungkan &amp; Tarik Data</strong>, seluruh data dari Google Sheet akan menggantikan cache perangkat ini sehingga data antar perangkat tetap sinkron 100%.
             </p>
           </div>
 
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <button onclick="saveAndTestSheetConnection()" class="ios-btn px-5 py-2.5 rounded-2xl bg-iosGreen text-white font-semibold text-xs sm:text-sm shadow-md shadow-iosGreen/25 flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-              <span>Simpan & Uji Koneksi</span>
+            <button onclick="connectAndPullFromSheet()" class="ios-btn px-5 py-2.5 rounded-2xl bg-iosGreen text-white font-semibold text-xs sm:text-sm shadow-md shadow-iosGreen/25 flex items-center gap-2">
+              <i data-lucide="cloud-download" class="w-4 h-4"></i>
+              <span>Hubungkan &amp; Tarik Data</span>
             </button>
-            <button onclick="syncWithGoogleSheets()" class="ios-btn px-4 py-2.5 rounded-2xl ios-input font-semibold text-xs sm:text-sm flex items-center gap-2 hover:bg-white dark:hover:bg-white/10">
+            <button onclick="syncWithGoogleSheets(false)" class="ios-btn px-4 py-2.5 rounded-2xl ios-input font-semibold text-xs sm:text-sm flex items-center gap-2 hover:bg-white dark:hover:bg-white/10">
               <i data-lucide="refresh-cw" class="w-4 h-4 text-iosBlue"></i>
-              <span>Sinkronisasi Sekarang</span>
+              <span>Sinkron Sekarang</span>
+            </button>
+            <button onclick="copyMagicSyncLink()" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosBlue/15 text-iosBlue font-semibold text-xs sm:text-sm flex items-center gap-2 hover:bg-iosBlue/20">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span>Salin Link Akses Perangkat Lain</span>
             </button>
             <button onclick="exportToCSV()" class="ios-btn px-4 py-2.5 rounded-2xl ios-input font-semibold text-xs sm:text-sm flex items-center gap-2 hover:bg-white dark:hover:bg-white/10">
               <i data-lucide="download" class="w-4 h-4 text-iosPurple"></i>
@@ -708,7 +722,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h4 class="text-base font-bold tracking-tight">Panduan Setup Google Apps Script (Code.gs)</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Salin kode ini ke Google Sheets Anda agar aplikasi bisa membaca & menulis data otomatis.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mendukung sinkronisasi multi-perangkat dengan <code>LockService</code>, <code>upsert</code> anti-duplikasi, dan <code>delete</code>.</p>
             </div>
             <button onclick="copyAppsScriptCode()" class="ios-btn px-4 py-2 rounded-xl bg-iosBlue text-white text-xs font-semibold flex items-center gap-1.5 self-start">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -721,14 +735,13 @@
             <li>Hapus seluruh kode bawaan, tempel (paste) kode <code>Code.gs</code> di bawah ini, lalu klik ikon <strong>Simpan (Save)</strong>.</li>
             <li>Klik tombol biru <strong>Terapkan (Deploy) &rarr; Deployment baru (New deployment)</strong>.</li>
             <li>Pilih jenis <strong>Aplikasi web (Web app)</strong>, atur <em>Jalankan sebagai (Execute as)</em>: <strong>Saya (Me)</strong>, dan <em>Yang memiliki akses (Who has access)</em>: <strong>Siapa saja (Anyone)</strong>.</li>
-            <li>Klik <strong>Terapkan</strong>, izinkan akses akun Google Anda, lalu salin <strong>URL Aplikasi Web</strong> ke kolom di atas.</li>
+            <li>Klik <strong>Terapkan</strong>, izinkan akses akun Google Anda, lalu salin <strong>URL Aplikasi Web (<code>.../exec</code>)</strong> ke kolom di atas atau gunakan tombol <strong>Salin Link Akses Perangkat Lain</strong>.</li>
           </ol>
 
           <div class="relative">
-            <pre id="apps-script-code" class="ios-input p-4 rounded-2xl text-[11px] sm:text-xs font-mono overflow-x-auto max-h-72 leading-relaxed select-all">function doGet(e) {
+            <pre id="apps-script-code" class="ios-input p-4 rounded-2xl text-[11px] sm:text-xs font-mono overflow-x-auto max-h-80 leading-relaxed select-all">function doGet(e) {
   const sheet = getOrCreateSheet();
   const rows = sheet.getDataRange().getValues();
-  const headers = rows[0];
   const data = [];
 
   for (let i = 1; i &lt; rows.length; i++) {
@@ -741,7 +754,8 @@
       merchant: String(rows[i][4]),
       note: String(rows[i][5]),
       amount: Number(rows[i][6]) || 0,
-      source: String(rows[i][7] || 'Sheets')
+      source: String(rows[i][7] || 'Sheets'),
+      updatedAt: String(rows[i][8] || '')
     });
   }
 
@@ -751,46 +765,63 @@
 }
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+
   try {
     const payload = JSON.parse(e.postData.contents);
     const sheet = getOrCreateSheet();
+    const action = payload.action || 'upsert';
     const rows = sheet.getDataRange().getValues();
-    const existingIds = new Set();
 
-    // Kumpulkan semua ID yang sudah ada di kolom A (ID) untuk mencegah duplikasi
+    // Petakan baris berdasarkan kolom ID (kolom indeks 0)
+    const idToRowMap = {};
     for (let i = 1; i &lt; rows.length; i++) {
       if (rows[i][0]) {
-        existingIds.add(String(rows[i][0]).trim());
+        idToRowMap[String(rows[i][0])] = i + 1;
       }
     }
 
-    if (payload.action === 'syncAll' &amp;&amp; Array.isArray(payload.transactions)) {
-      sheet.clearContents();
-      sheet.appendRow(['ID', 'Tanggal', 'Tipe', 'Kategori', 'Merchant', 'Catatan', 'Nominal', 'Sumber']);
-      const seenIds = new Set();
-      payload.transactions.forEach(tx =&gt; {
-        const txId = String(tx.id || '').trim();
-        if (!txId || seenIds.has(txId)) return;
-        seenIds.add(txId);
-        sheet.appendRow([txId, tx.date, tx.type, tx.category, tx.merchant, tx.note, tx.amount, tx.source || 'App']);
+    if (action === 'upsert' &amp;&amp; Array.isArray(payload.transactions)) {
+      payload.transactions.forEach(function(tx) {
+        if (!tx || !tx.id) return;
+        const rowValues = [
+          String(tx.id),
+          tx.date,
+          tx.type,
+          tx.category,
+          tx.merchant,
+          tx.note || '',
+          Number(tx.amount) || 0,
+          tx.source || 'App',
+          tx.updatedAt || new Date().toISOString()
+        ];
+        const existingRow = idToRowMap[String(tx.id)];
+        if (existingRow) {
+          sheet.getRange(existingRow, 1, 1, rowValues.length).setValues([rowValues]);
+        } else {
+          sheet.appendRow(rowValues);
+          idToRowMap[String(tx.id)] = sheet.getLastRow();
+        }
       });
-    } else if (payload.action === 'append' &amp;&amp; Array.isArray(payload.transactions)) {
-      payload.transactions.forEach(tx =&gt; {
-        const txId = String(tx.id || '').trim();
-        // Lewati jika ID kosong atau sudah pernah tercatat di Google Sheets
-        if (!txId || existingIds.has(txId)) return;
-        existingIds.add(txId);
-        sheet.appendRow([txId, tx.date, tx.type, tx.category, tx.merchant, tx.note, tx.amount, tx.source || 'App']);
-      });
+    } else if (action === 'delete' &amp;&amp; Array.isArray(payload.ids)) {
+      const targetIds = payload.ids.map(String);
+      for (let i = rows.length - 1; i &gt;= 1; i--) {
+        if (targetIds.indexOf(String(rows[i][0])) !== -1) {
+          sheet.deleteRow(i + 1);
+        }
+      }
     }
 
     return ContentService
-      .createTextOutput(JSON.stringify({ status: 'success', message: 'Data tersinkronisasi tanpa duplikasi' }))
+      .createTextOutput(JSON.stringify({ status: 'success', message: 'Sinkronisasi berhasil' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
       .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
   }
 }
 
@@ -799,7 +830,7 @@ function getOrCreateSheet() {
   let sheet = ss.getSheetByName('Transaksi');
   if (!sheet) {
     sheet = ss.insertSheet('Transaksi');
-    sheet.appendRow(['ID', 'Tanggal', 'Tipe', 'Kategori', 'Merchant', 'Catatan', 'Nominal', 'Sumber']);
+    sheet.appendRow(['ID', 'Tanggal', 'Tipe', 'Kategori', 'Merchant', 'Catatan', 'Nominal', 'Sumber', 'UpdatedAt']);
   }
   return sheet;
 }
@@ -816,8 +847,8 @@ function formatDateCell(val) {
         <!-- Sample Data & Reset Management -->
         <div class="ios-glass rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h4 class="text-sm sm:text-base font-bold">Manajemen Data Lokal & Mode Demo</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Data demo hanya tampil di perangkat lokal dan tidak akan pernah ikut terkirim ke Google Sheets.</p>
+            <h4 class="text-sm sm:text-base font-bold">Manajemen Data Demo &amp; Cache Lokal</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Data demo hanya tersimpan di perangkat ini dan tidak pernah dikirim ke Google Sheets.</p>
           </div>
           <div class="flex flex-wrap gap-2.5">
             <button onclick="loadDemoData()" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosBlue/15 text-iosBlue font-semibold text-xs flex items-center gap-1.5">
@@ -830,7 +861,7 @@ function formatDateCell(val) {
             </button>
             <button onclick="resetAllLocalData()" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosRed/15 text-iosRed font-semibold text-xs flex items-center gap-1.5">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
-              <span>Reset Semua Data</span>
+              <span>Reset Cache Lokal</span>
             </button>
           </div>
         </div>
@@ -954,115 +985,15 @@ function formatDateCell(val) {
               </div>
             </div>
             <input type="file" id="mutation-file-input" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'mutation')" />
-          </label>
-
-          <button onclick="analyzeImageWithAI('mutation')" id="btn-scan-mutation" disabled class="ios-btn w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-iosPurple to-pink-600 disabled:opacity-40 text-white font-bold text-sm shadow-lg shadow-iosPurple/25 flex items-center justify-center gap-2">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>Deteksi Transaksi Mutasi dengan AI</span>
-          </button>
-
-          <div id="mutation-ai-result" class="hidden space-y-3"></div>
-        </div>
-
-        <!-- MODE 3: KETIK MANUAL + SMART NATURAL LANGUAGE -->
-        <div id="mode-panel-manual" class="input-mode-panel hidden space-y-4">
-          <!-- Quick Natural Language Bar -->
-          <div class="p-3.5 rounded-2xl bg-iosBlue/10 border border-iosBlue/20 space-y-2">
-            <label class="text-[11px] font-bold text-iosBlue flex items-center gap-1.5">
-              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-              <span>Input Cepat Bahasa Alami (Ketik & Enter)</span>
-            </label>
-            <div class="flex gap-2">
-              <input type="text" id="quick-nlp-input" onkeydown="if(event.key==='Enter') parseQuickNaturalInput()" placeholder="Contoh: Kopi kenangan 28000 atau Gaji bulanan 8500000" class="ios-input flex-1 px-3.5 py-2 rounded-xl text-xs sm:text-sm" />
-              <button onclick="parseQuickNaturalInput()" class="ios-btn px-3.5 py-2 rounded-xl bg-iosBlue text-white text-xs font-bold shrink-0">
-                Isi Form
-              </button>
-            </div>
-          </div>
-
-          <!-- Standard Manual Form -->
-          <form id="manual-tx-form" onsubmit="submitManualTransaction(event)" class="space-y-3.5">
-            <!-- Type Switcher -->
-            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl ios-input text-xs font-bold">
-              <button type="button" onclick="setManualType('expense')" id="manual-type-expense" class="py-2 rounded-xl bg-iosRed text-white shadow-sm transition-all">
-                Pengeluaran (-)
-              </button>
-              <button type="button" onclick="setManualType('income')" id="manual-type-income" class="py-2 rounded-xl text-slate-600 dark:text-slate-300 transition-all">
-                Pemasukan (+)
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Nominal (Rp)</label>
-                <input type="number" id="manual-amount" required min="1" step="any" placeholder="50000" class="ios-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Tanggal</label>
-                <input type="date" id="manual-date" required class="ios-input w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Merchant / Keterangan</label>
-              <input type="text" id="manual-merchant" required oninput="autoCategorizeManualInput()" placeholder="Contoh: Makan siang ayam geprek, Pertamax, Gaji..." class="ios-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Kategori Otomatis</label>
-                <span id="auto-cat-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosBlue/15 text-iosBlue">Auto-Detect Aktif</span>
-              </div>
-              <select id="manual-category" class="ios-input w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
-                <!-- Populated dynamically -->
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Catatan Tambahan (Opsional)</label>
-              <input type="text" id="manual-note" placeholder="Detail item atau metode pembayaran..." class="ios-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
-            </div>
-
-            <button type="submit" class="ios-btn w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-lg mt-2">
-              Simpan Transaksi
-            </button>
-          </form>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       APPLICATION LOGIC (JAVASCRIPT)
-       ======================================================================== -->
-  <script>
-    // =========================================================================
-    // 1. KONFIGURASI KATEGORI & STATE APLIKASI
-    // =========================================================================
-    const EXPENSE_CATEGORIES = [
-      { name: 'Makanan & Minuman', icon: 'utensils', color: '#FF9500', keywords: ['makan', 'minum', 'kopi', 'cafe', 'resto', 'warung', 'geprek', 'bakso', 'mie', 'nasi', 'gofood', 'grabfood', 'shopeefood', 'starbucks', 'kenangan', 'janji', 'kfc', 'mcd', 'chatime', 'boba', 'roti', 'sarapan', 'lunch', 'dinner'] },
-      { name: 'Belanja Harian', icon: 'shopping-bag', color: '#007AFF', keywords: ['indomaret', 'alfamart', 'alfamidi', 'supermarket', 'hypermart', 'transmart', 'sayur', 'buah', 'beras', 'sabun', 'tokopedia', 'shopee', 'lazada', 'blibli', 'belanja', 'minimarket', 'mart'] },
-      { name: 'Transportasi & BBM', icon: 'car', color: '#5AC8FA', keywords: ['bensin', 'pertamina', 'pertalite', 'pertamax', 'shell', 'spbu', 'gojek', 'grab', 'goride', 'gocar', 'maxim', 'parkir', 'tol', 'e-toll', 'flazz', 'kereta', 'krl', 'mrt', 'transjakarta', 'ojek', 'service motor', 'oli'] },
-      { name: 'Tagihan & Utilitas', icon: 'zap', color: '#FFCC00', keywords: ['listrik', 'pln', 'token', 'air', 'pdam', 'internet', 'wifi', 'indihome', 'biznet', 'firstmedia', 'pulsa', 'paket data', 'telkomsel', 'xl', 'indosat', 'by.u', 'bpjs', 'cicilan', 'sewa', 'kost', 'kontrakan', 'tagihan'] },
-      { name: 'Kesehatan & Olahraga', icon: 'heart-pulse', color: '#FF3B30', keywords: ['apotek', 'kimia farma', 'k24', 'halodoc', 'obat', 'dokter', 'rumah sakit', 'klinik', 'vitamin', 'gym', 'fitness', 'futsal', 'badminton', 'renang', 'kesehatan'] },
-      { name: 'Hiburan & Gaya Hidup', icon: 'film', color: '#AF52DE', keywords: ['bioskop', 'xxi', 'cgv', 'netflix', 'spotify', 'youtube', 'game', 'steam', 'baju', 'sepatu', 'uniqlo', 'skincare', 'salon', 'barbershop', 'potong rambut', 'liburan', 'hotel', 'wisata'] },
-      { name: 'Pendidikan & Kerja', icon: 'briefcase', color: '#5856D6', keywords: ['buku', 'gramedia', 'kursus', 'udemy', 'seminar', 'kuliah', 'spp', 'alat tulis', 'atk', 'print', 'fotokopi', 'domain', 'hosting', 'chatgpt', 'software'] },
-      { name: 'Lainnya', icon: 'layers', color: '#8E8E93', keywords: [] }
-    ];
-
-    const INCOME_CATEGORIES = [
-      { name: 'Gaji & Tunjangan', icon: 'badge-dollar-sign', color: '#34C759', keywords: ['gaji', 'salary', 'payroll', 'thr', 'tunjangan', 'upah', 'honor'] },
-      { name: 'Bonus & Freelance', icon: 'award', color: '#30B0C7', keywords: ['bonus', 'freelance', 'proyek', 'project', 'komisi', 'fee', 'insentif', 'side job'] },
-      { name: 'Investasi', icon: 'trending-up', color: '#007AFF', keywords: ['dividen', 'bunga', 'deposito', 'reksadana', 'bibit', 'saham', 'crypto', 'profit', 'return', 'kupon'] },
-      { name: 'Transfer Masuk', icon: 'arrow-down-circle', color: '#32ADE6', keywords: ['transfer', 'trf', 'masuk', 'refund', 'cashback', 'dari', 'kiriman'] }
-    ];
-
-    const STORAGE_KEY = 'finglass_transactions_v1';
+    const STORAGE_KEY = 'finglass_transactions_v2';
+    const DELETED_IDS_KEY = 'finglass_deleted_ids_v1';
     const SHEET_URL_KEY = 'finglass_gsheet_url_v1';
+    const LAST_SYNC_KEY = 'finglass_last_sync_v1';
     const THEME_KEY = 'finglass_theme_v1';
 
     let transactions = [];
+    let pendingDeletedIds = [];
+    let isSyncing = false;
     let currentTab = 'dashboard';
     let currentPeriod = 'month';
     let manualType = 'expense';
@@ -1075,7 +1006,7 @@ function formatDateCell(val) {
     const GEMINI_MODEL = "gemini-3-flash-preview";
 
     // =========================================================================
-    // 2. INISIALISASI & DATA CONTOH REALISTIS
+    // 2. INISIALISASI & DATA CONTOH TERISOLASI (ISDEMO: TRUE)
     // =========================================================================
     function getSampleTransactions() {
       const today = new Date();
@@ -1097,6 +1028,106 @@ function formatDateCell(val) {
         { id: 'demo-9', date: fmt(1), type: 'expense', category: 'Makanan & Minuman', merchant: 'Sate Khas Senayan', note: 'Makan malam bersama keluarga', amount: 245000, source: 'Demo', isDemo: true, synced: false },
         { id: 'demo-10', date: fmt(0), type: 'expense', category: 'Belanja Harian', merchant: 'Indomaret Point', note: 'Air mineral, roti & kebutuhan harian', amount: 54000, source: 'Demo', isDemo: true, synced: false }
       ];
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      updateHeaderDate();
+      loadLocalTransactions();
+      populateCategoryDropdowns();
+
+      // Cek apakah dibuka via Magic Sync Link (#sync=<encoded_url> atau ?sync=<encoded_url>)
+      const magicUrl = extractSyncUrlFromLocation();
+      if (magicUrl && magicUrl.startsWith('https://script.google.com/')) {
+        const prevUrl = localStorage.getItem(SHEET_URL_KEY);
+        if (prevUrl !== magicUrl) {
+          // Ganti kunci sheet & kosongkan cache lama agar tidak tercampur antar sheet
+          transactions = transactions.filter(t => t.isDemo);
+          pendingDeletedIds = [];
+          saveLocalTransactions();
+          localStorage.setItem(SHEET_URL_KEY, magicUrl);
+        }
+        // Bersihkan hash/query dari address bar agar rapi
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search.replace(/([?&])sync=[^&]+(&|$)/, '$1').replace(/[?&]$/, ''));
+        }
+      }
+
+      initSyncStatusUI();
+      refreshAllViews();
+      lucide.createIcons();
+
+      // Auto-sync saat pertama kali dibuka jika URL kunci sudah terpasang
+      const savedUrl = localStorage.getItem(SHEET_URL_KEY);
+      if (savedUrl) {
+        await syncWithGoogleSheets(true, Boolean(magicUrl));
+      }
+
+      // Auto-sync lintas perangkat saat tab kembali aktif / difokuskan
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && localStorage.getItem(SHEET_URL_KEY)) {
+          syncWithGoogleSheets(true, false);
+        }
+      });
+      window.addEventListener('focus', () => {
+        if (localStorage.getItem(SHEET_URL_KEY)) {
+          syncWithGoogleSheets(true, false);
+        }
+      });
+    });
+
+    function extractSyncUrlFromLocation() {
+      try {
+        const hash = window.location.hash || '';
+        if (hash.includes('sync=')) {
+          const match = hash.match(/sync=([^&]+)/);
+          if (match && match[1]) return decodeURIComponent(match[1]);
+        }
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('sync')) return params.get('sync');
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      renderCharts();
+    }
+
+    function updateHeaderDate() {
+      const now = new Date();
+      const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      document.getElementById('current-date-label').textContent = now.toLocaleDateString('id-ID', options);
+      document.getElementById('manual-date').value = now.toISOString().split('T')[0];
+    }
+
+    function loadLocalTransactions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        transactions = raw ? JSON.parse(raw) : [];
+        const rawDel = localStorage.getItem(DELETED_IDS_KEY);
+        pendingDeletedIds = rawDel ? JSON.parse(rawDel) : [];
+      } catch (e) {
+        transactions = [];
+        pendingDeletedIds = [];
+      }
+    }
+
+    function saveLocalTransactions() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+      localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(pendingDeletedIds));
     }
 
     function isDemoTransaction(tx) {
@@ -1330,7 +1361,6 @@ function formatDateCell(val) {
     function createTransactionRowHTML(tx, allowDelete = false) {
       const meta = getCategoryMeta(tx.category, tx.type);
       const isIncome = tx.type === 'income';
-      const isDemo = isDemoTransaction(tx);
       const formattedDate = new Date(tx.date + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
       return `
@@ -1342,7 +1372,7 @@ function formatDateCell(val) {
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <p class="text-xs sm:text-sm font-bold truncate">${escapeHTML(tx.merchant)}</p>
-                ${isDemo ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-iosBlue/15 text-iosBlue shrink-0">Demo Lokal</span>' : ''}
+                ${tx.isDemo ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-500/15 text-slate-500 shrink-0">Demo</span>' : ''}
               </div>
               <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                 <span class="font-semibold" style="color: ${meta.color}">${escapeHTML(tx.category)}</span>
@@ -1358,10 +1388,7 @@ function formatDateCell(val) {
               <div class="text-xs sm:text-sm font-extrabold ${isIncome ? 'text-iosGreen' : 'text-slate-900 dark:text-white'}">
                 ${isIncome ? '+' : '-'} ${formatRupiah(tx.amount)}
               </div>
-              <div class="text-[10px] text-slate-400 flex items-center justify-end gap-1">
-                <span>${escapeHTML(tx.source || 'Manual')}</span>
-                ${!isDemo && tx.synced ? '<span class="text-iosGreen" title="Tersinkron ke Google Sheets">✓</span>' : ''}
-              </div>
+              <div class="text-[10px] text-slate-400">${escapeHTML(tx.source || 'Manual')}</div>
             </div>
             ${allowDelete ? `
               <button onclick="deleteTransaction('${tx.id}')" class="ios-btn p-2 rounded-xl text-slate-400 hover:text-iosRed hover:bg-iosRed/10 transition-colors" title="Hapus Transaksi">
@@ -1378,11 +1405,19 @@ function formatDateCell(val) {
       const slice = periodTx.slice(0, 5);
       if (slice.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-8 space-y-2.5">
-            <p class="text-xs text-slate-400">Belum ada transaksi tercatat pada periode ini.</p>
-            <button onclick="loadDemoData()" class="ios-btn px-3.5 py-1.5 rounded-full bg-iosBlue/15 text-iosBlue text-[11px] font-semibold">
-              Muat Data Contoh (Demo)
-            </button>
+          <div class="text-center py-8 px-4 space-y-3">
+            <p class="text-xs text-slate-400">Belum ada transaksi tercatat. Mulai catat transaksi atau tarik data dari Google Sheet Anda.</p>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button onclick="openInputModal('manual')" class="ios-btn px-3.5 py-2 rounded-xl bg-iosBlue text-white text-xs font-semibold">
+                + Catat Transaksi
+              </button>
+              <button onclick="switchTab('settings')" class="ios-btn px-3.5 py-2 rounded-xl ios-input text-xs font-semibold text-iosGreen">
+                Hubungkan Google Sheet
+              </button>
+              <button onclick="loadDemoData()" class="ios-btn px-3.5 py-2 rounded-xl ios-input text-xs font-semibold text-slate-500">
+                Muat Data Demo
+              </button>
+            </div>
           </div>
         `;
         return;
@@ -1747,7 +1782,7 @@ function formatDateCell(val) {
       if (!amount || amount <= 0 || !merchant) return;
 
       const newTx = {
-        id: `tx-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         date,
         type: manualType,
         category,
@@ -1756,7 +1791,8 @@ function formatDateCell(val) {
         amount,
         source: 'Manual',
         isDemo: false,
-        synced: false
+        synced: false,
+        updatedAt: new Date().toISOString()
       };
 
       addTransactions([newTx]);
@@ -1910,7 +1946,8 @@ function formatDateCell(val) {
         amount: Math.abs(Math.round(Number(item.amount) || 0)),
         source: mode === 'receipt' ? 'Scan Struk AI' : 'Scan Mutasi AI',
         isDemo: false,
-        synced: false
+        synced: false,
+        updatedAt: new Date().toISOString()
       }));
 
       const container = document.getElementById(`${mode}-ai-result`);
@@ -1960,17 +1997,338 @@ function formatDateCell(val) {
     }
 
     // =========================================================================
-    // 8. ANALISIS KEUANGAN MENDALAM DENGAN GEMINI AI
+    // 9. OPERASI CRUD TRANSAKSI & SINKRONISASI LINTAS PERANGKAT GOOGLE SHEETS
     // =========================================================================
-    async function triggerAIAnalysis() {
-      const periodTx = getFilteredTransactionsByPeriod();
-      const outputBox = document.getElementById('ai-analysis-result');
-      const btn = document.getElementById('btn-run-ai-analysis');
+    function addTransactions(newItems) {
+      const normalized = newItems.map(item => ({
+        ...item,
+        isDemo: false,
+        synced: false,
+        updatedAt: item.updatedAt || new Date().toISOString()
+      }));
 
-      if (periodTx.length === 0) {
-        showToast('Tambahkan transaksi terlebih dahulu untuk dianalisis', 'amber');
+      transactions = [...normalized, ...transactions];
+      saveLocalTransactions();
+      refreshAllViews();
+
+      // Auto-push transaksi baru yang belum tersinkron ke Google Sheets
+      const url = localStorage.getItem(SHEET_URL_KEY);
+      if (url) {
+        pushTransactionsToSheets(url, normalized, 'upsert').then((ok) => {
+          if (ok) {
+            const pushedIds = new Set(normalized.map(i => String(i.id)));
+            transactions = transactions.map(t => pushedIds.has(String(t.id)) ? { ...t, synced: true } : t);
+            saveLocalTransactions();
+            recordLastSyncTime();
+          }
+        });
+      }
+    }
+
+    function deleteTransaction(id) {
+      const target = transactions.find(t => String(t.id) === String(id));
+      transactions = transactions.filter(t => String(t.id) !== String(id));
+
+      // Catat ID transaksi asli agar ikut terhapus di Google Sheets lintas perangkat
+      if (target && !target.isDemo) {
+        if (!pendingDeletedIds.includes(String(id))) {
+          pendingDeletedIds.push(String(id));
+        }
+      }
+
+      saveLocalTransactions();
+      refreshAllViews();
+      showToast('Transaksi dihapus', 'amber');
+
+      const url = localStorage.getItem(SHEET_URL_KEY);
+      if (url && target && !target.isDemo) {
+        deleteIdsFromSheets(url, [String(id)]).then((ok) => {
+          if (ok) {
+            pendingDeletedIds = pendingDeletedIds.filter(delId => delId !== String(id));
+            saveLocalTransactions();
+            recordLastSyncTime();
+          }
+        });
+      }
+    }
+
+    function loadDemoData() {
+      const existingIds = new Set(transactions.map(t => t.id));
+      const demos = getSampleTransactions().filter(d => !existingIds.has(d.id));
+      if (demos.length === 0) {
+        showToast('Data contoh sudah dimuat', 'blue');
         return;
       }
+      transactions = [...demos, ...transactions];
+      saveLocalTransactions();
+      refreshAllViews();
+      showToast('Data demo dimuat (terisolasi dari Google Sheet)', 'blue');
+    }
+
+    function clearSampleData() {
+      const before = transactions.length;
+      transactions = transactions.filter(t => !t.isDemo);
+      saveLocalTransactions();
+      refreshAllViews();
+      const removed = before - transactions.length;
+      showToast(removed > 0 ? `${removed} data demo dihapus` : 'Tidak ada data demo tersisa', 'blue');
+    }
+
+    function resetAllLocalData() {
+      transactions = [];
+      pendingDeletedIds = [];
+      saveLocalTransactions();
+      refreshAllViews();
+      showToast('Cache lokal telah dikosongkan', 'amber');
+    }
+
+    function handleHeaderSyncPillClick() {
+      const url = localStorage.getItem(SHEET_URL_KEY);
+      if (url) {
+        syncWithGoogleSheets(false, false);
+      } else {
+        switchTab('settings');
+      }
+    }
+
+    function handleSheetUrlInputPreview() {
+      const val = document.getElementById('gsheet-url-input').value.trim();
+      const hint = document.getElementById('sheet-url-hint');
+      if (val.includes('docs.google.com/spreadsheets')) {
+        hint.classList.remove('hidden');
+      } else {
+        hint.classList.add('hidden');
+      }
+    }
+
+    function formatSyncClock(isoStr) {
+      if (!isoStr) return '';
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function recordLastSyncTime() {
+      const nowIso = new Date().toISOString();
+      localStorage.setItem(LAST_SYNC_KEY, nowIso);
+      const clock = formatSyncClock(nowIso);
+      updateConnectionBadges(true, clock ? `Tersinkron • ${clock}` : 'Tersinkron');
+    }
+
+    function initSyncStatusUI() {
+      const savedUrl = localStorage.getItem(SHEET_URL_KEY) || '';
+      const lastSync = localStorage.getItem(LAST_SYNC_KEY) || '';
+      document.getElementById('gsheet-url-input').value = savedUrl;
+      handleSheetUrlInputPreview();
+      const clock = formatSyncClock(lastSync);
+      updateConnectionBadges(
+        Boolean(savedUrl),
+        savedUrl ? (clock ? `Tersinkron • ${clock}` : 'Terhubung ke Sheets') : 'Belum Terhubung'
+      );
+    }
+
+    function updateConnectionBadges(isConnected, labelText, stateType = 'normal') {
+      const dot = document.getElementById('header-sync-dot');
+      const headerText = document.getElementById('header-sync-text');
+      const sidebarBadge = document.getElementById('sidebar-sync-badge');
+      const sidebarDesc = document.getElementById('sidebar-sync-desc');
+      const settingsBadge = document.getElementById('settings-status-badge');
+
+      if (stateType === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-iosBlue animate-ping';
+        headerText.textContent = labelText || 'Menyinkronkan...';
+        return;
+      }
+
+      if (isConnected) {
+        dot.className = 'w-2 h-2 rounded-full bg-iosGreen';
+        headerText.textContent = labelText || 'Tersinkron';
+        sidebarBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-iosGreen/15 text-iosGreen';
+        sidebarBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-iosGreen"></span>Terhubung`;
+        sidebarDesc.textContent = 'Kunci Google Sheet aktif. Data otomatis seragam di semua perangkat.';
+        settingsBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-iosGreen/15 text-iosGreen shrink-0';
+        settingsBadge.textContent = 'Terhubung';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        headerText.textContent = labelText || 'Belum Terhubung';
+        sidebarBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400';
+        sidebarBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Cache Lokal`;
+        sidebarDesc.textContent = 'Masukkan URL kunci Google Sheet untuk sinkronisasi lintas perangkat.';
+        settingsBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0';
+        settingsBadge.textContent = 'Belum Terhubung';
+      }
+    }
+
+    async function connectAndPullFromSheet() {
+      const url = document.getElementById('gsheet-url-input').value.trim();
+      if (!url) {
+        localStorage.removeItem(SHEET_URL_KEY);
+        localStorage.removeItem(LAST_SYNC_KEY);
+        updateConnectionBadges(false, 'Belum Terhubung');
+        showToast('URL dihapus. Menggunakan mode penyimpanan lokal.', 'amber');
+        return;
+      }
+
+      if (url.includes('docs.google.com/spreadsheets')) {
+        handleSheetUrlInputPreview();
+        showToast('Tempelkan URL Web App Apps Script (.../exec) dari Spreadsheet tersebut.', 'amber');
+        return;
+      }
+
+      if (!url.startsWith('https://script.google.com/')) {
+        showToast('URL harus berawalan https://script.google.com/.../exec', 'red');
+        return;
+      }
+
+      const previousUrl = localStorage.getItem(SHEET_URL_KEY);
+      localStorage.setItem(SHEET_URL_KEY, url);
+
+      // Saat menautkan kunci sheet baru/berbeda di perangkat ini, ganti cache lokal lama agar tidak tercampur
+      if (previousUrl !== url) {
+        transactions = transactions.filter(t => t.isDemo);
+        pendingDeletedIds = [];
+        saveLocalTransactions();
+      }
+
+      await syncWithGoogleSheets(false, true);
+    }
+
+    async function syncWithGoogleSheets(silent = false, replaceLocalWithRemote = false) {
+      const url = localStorage.getItem(SHEET_URL_KEY);
+      if (!url) {
+        if (!silent) {
+          switchTab('settings');
+          showToast('Masukkan URL Google Apps Script terlebih dahulu', 'amber');
+        }
+        return;
+      }
+
+      if (isSyncing) return;
+      isSyncing = true;
+
+      const headerBtnIcon = document.querySelector('#header-sync-btn svg');
+      if (headerBtnIcon) headerBtnIcon.classList.add('animate-spin');
+      updateConnectionBadges(true, 'Menyinkronkan...', 'syncing');
+
+      try {
+        // 1. Jika ada penghapusan offline yang tertunda, kirim perintah delete dulu
+        if (pendingDeletedIds.length > 0 && !replaceLocalWithRemote) {
+          const delOk = await deleteIdsFromSheets(url, pendingDeletedIds);
+          if (delOk) {
+            pendingDeletedIds = [];
+            saveLocalTransactions();
+          }
+        }
+
+        // 2. Tarik seluruh data terbaru dari Google Sheets (GET)
+        const cacheBusterUrl = url + (url.includes('?') ? '&' : '?') + '_ts=' + Date.now();
+        const getRes = await fetch(cacheBusterUrl);
+        const data = await getRes.json();
+
+        if (!data || data.status !== 'success' || !Array.isArray(data.transactions)) {
+          throw new Error('Respons tidak valid dari Google Sheet');
+        }
+
+        const remoteItems = data.transactions.map(tx => ({
+          ...tx,
+          id: String(tx.id),
+          amount: Number(tx.amount) || 0,
+          isDemo: false,
+          synced: true
+        }));
+
+        const demoItems = transactions.filter(t => t.isDemo);
+
+        if (replaceLocalWithRemote) {
+          // Mode tarik penuh: seluruh transaksi dari Google Sheet menggantikan cache lokal lama
+          transactions = [...remoteItems, ...demoItems];
+          saveLocalTransactions();
+          refreshAllViews();
+          recordLastSyncTime();
+          if (!silent) showToast(`Berhasil menarik ${remoteItems.length} transaksi dari Google Sheet!`, 'green');
+          return;
+        }
+
+        // 3. Deduplikasi & gabungkan remote + transaksi lokal baru yang belum tersinkron (isDemo diisolasi)
+        const mergedMap = new Map();
+        remoteItems.forEach(tx => mergedMap.set(tx.id, tx));
+
+        const unsyncedLocal = transactions.filter(tx => !tx.isDemo && !tx.synced);
+        unsyncedLocal.forEach(tx => {
+          mergedMap.set(String(tx.id), { ...tx, synced: true });
+        });
+
+        transactions = [...Array.from(mergedMap.values()), ...demoItems];
+        saveLocalTransactions();
+        refreshAllViews();
+
+        // 4. Kirim hanya transaksi lokal baru yang belum tersinkron ke Google Sheet
+        if (unsyncedLocal.length > 0) {
+          await pushTransactionsToSheets(url, unsyncedLocal, 'upsert');
+        }
+
+        recordLastSyncTime();
+        if (!silent) showToast(`Tersinkron (${remoteItems.length} data di Google Sheet)`, 'green');
+      } catch (err) {
+        updateConnectionBadges(true, 'Gagal Sync (Cek Izin)');
+        if (!silent) showToast('Gagal terhubung ke Sheets. Pastikan akses Web App diset "Anyone".', 'red');
+      } finally {
+        isSyncing = false;
+        if (headerBtnIcon) headerBtnIcon.classList.remove('animate-spin');
+      }
+    }
+
+    async function pushTransactionsToSheets(url, txList, action = 'upsert') {
+      const cleanList = txList.filter(t => !t.isDemo);
+      if (cleanList.length === 0) return true;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, transactions: cleanList })
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function deleteIdsFromSheets(url, ids) {
+      if (!ids || ids.length === 0) return true;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', ids })
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function copyMagicSyncLink() {
+      const url = document.getElementById('gsheet-url-input').value.trim() || localStorage.getItem(SHEET_URL_KEY);
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        showToast('Hubungkan URL Web App (.../exec) terlebih dahulu', 'amber');
+        return;
+      }
+      const baseUrl = window.location.href.split('#')[0];
+      const magicLink = `${baseUrl}#sync=${encodeURIComponent(url)}`;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = magicLink;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Link akses lintas perangkat disalin! Buka link ini di perangkat lain.', 'green');
+    }
 
       const origHTML = btn.innerHTML;
       btn.disabled = true;
