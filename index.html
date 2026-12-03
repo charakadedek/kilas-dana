@@ -754,21 +754,38 @@ function doPost(e) {
   try {
     const payload = JSON.parse(e.postData.contents);
     const sheet = getOrCreateSheet();
+    const rows = sheet.getDataRange().getValues();
+    const existingIds = new Set();
+
+    // Kumpulkan semua ID yang sudah ada di kolom A (ID) untuk mencegah duplikasi
+    for (let i = 1; i &lt; rows.length; i++) {
+      if (rows[i][0]) {
+        existingIds.add(String(rows[i][0]).trim());
+      }
+    }
 
     if (payload.action === 'syncAll' &amp;&amp; Array.isArray(payload.transactions)) {
       sheet.clearContents();
       sheet.appendRow(['ID', 'Tanggal', 'Tipe', 'Kategori', 'Merchant', 'Catatan', 'Nominal', 'Sumber']);
+      const seenIds = new Set();
       payload.transactions.forEach(tx =&gt; {
-        sheet.appendRow([tx.id, tx.date, tx.type, tx.category, tx.merchant, tx.note, tx.amount, tx.source || 'App']);
+        const txId = String(tx.id || '').trim();
+        if (!txId || seenIds.has(txId)) return;
+        seenIds.add(txId);
+        sheet.appendRow([txId, tx.date, tx.type, tx.category, tx.merchant, tx.note, tx.amount, tx.source || 'App']);
       });
     } else if (payload.action === 'append' &amp;&amp; Array.isArray(payload.transactions)) {
       payload.transactions.forEach(tx =&gt; {
-        sheet.appendRow([tx.id, tx.date, tx.type, tx.category, tx.merchant, tx.note, tx.amount, tx.source || 'App']);
+        const txId = String(tx.id || '').trim();
+        // Lewati jika ID kosong atau sudah pernah tercatat di Google Sheets
+        if (!txId || existingIds.has(txId)) return;
+        existingIds.add(txId);
+        sheet.appendRow([txId, tx.date, tx.type, tx.category, tx.merchant, tx.note, tx.amount, tx.source || 'App']);
       });
     }
 
     return ContentService
-      .createTextOutput(JSON.stringify({ status: 'success', message: 'Data tersinkronisasi' }))
+      .createTextOutput(JSON.stringify({ status: 'success', message: 'Data tersinkronisasi tanpa duplikasi' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -799,10 +816,14 @@ function formatDateCell(val) {
         <!-- Sample Data & Reset Management -->
         <div class="ios-glass rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h4 class="text-sm sm:text-base font-bold">Manajemen Data Lokal</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hapus data contoh bawaan atau muat ulang data simulasi untuk pengujian.</p>
+            <h4 class="text-sm sm:text-base font-bold">Manajemen Data Lokal & Mode Demo</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Data demo hanya tampil di perangkat lokal dan tidak akan pernah ikut terkirim ke Google Sheets.</p>
           </div>
           <div class="flex flex-wrap gap-2.5">
+            <button onclick="loadDemoData()" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosBlue/15 text-iosBlue font-semibold text-xs flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Muat Data Contoh (Demo)</span>
+            </button>
             <button onclick="clearSampleData()" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosOrange/15 text-iosOrange font-semibold text-xs flex items-center gap-1.5">
               <i data-lucide="eraser" class="w-4 h-4"></i>
               <span>Hapus Data Contoh</span>
@@ -1065,17 +1086,21 @@ function formatDateCell(val) {
       };
 
       return [
-        { id: 'sample-1', date: fmt(12), type: 'income', category: 'Gaji & Tunjangan', merchant: 'PT Teknologi Nusantara', note: 'Gaji Bulanan', amount: 9500000, source: 'Contoh', isSample: true },
-        { id: 'sample-2', date: fmt(10), type: 'expense', category: 'Tagihan & Utilitas', merchant: 'PLN Token & WiFi Biznet', note: 'Tagihan utilitas rumah', amount: 685000, source: 'Contoh', isSample: true },
-        { id: 'sample-3', date: fmt(8), type: 'expense', category: 'Belanja Harian', merchant: 'Superindo Market', note: 'Belanja kebutuhan dapur mingguan', amount: 420000, source: 'Contoh', isSample: true },
-        { id: 'sample-4', date: fmt(6), type: 'expense', category: 'Transportasi & BBM', merchant: 'SPBU Pertamina Pertamax', note: 'Isi penuh tangki motor & mobil', amount: 280000, source: 'Contoh', isSample: true },
-        { id: 'sample-5', date: fmt(5), type: 'income', category: 'Bonus & Freelance', merchant: 'Klien Desain UI/UX', note: 'Pelunasan proyek landing page', amount: 1750000, source: 'Contoh', isSample: true },
-        { id: 'sample-6', date: fmt(4), type: 'expense', category: 'Makanan & Minuman', merchant: 'Kopi Kenangan & Makan Siang', note: 'Kopi susu gula aren + ayam bakar', amount: 78000, source: 'Contoh', isSample: true },
-        { id: 'sample-7', date: fmt(3), type: 'expense', category: 'Hiburan & Gaya Hidup', merchant: 'Cinema XXI & Spotify', note: 'Tiket nonton akhir pekan', amount: 165000, source: 'Contoh', isSample: true },
-        { id: 'sample-8', date: fmt(2), type: 'expense', category: 'Kesehatan & Olahraga', merchant: 'Apotek Kimia Farma', note: 'Vitamin C & suplemen harian', amount: 145000, source: 'Contoh', isSample: true },
-        { id: 'sample-9', date: fmt(1), type: 'expense', category: 'Makanan & Minuman', merchant: 'Sate Khas Senayan', note: 'Makan malam bersama keluarga', amount: 245000, source: 'Contoh', isSample: true },
-        { id: 'sample-10', date: fmt(0), type: 'expense', category: 'Belanja Harian', merchant: 'Indomaret Point', note: 'Air mineral, roti & kebutuhan harian', amount: 54000, source: 'Contoh', isSample: true }
+        { id: 'demo-1', date: fmt(12), type: 'income', category: 'Gaji & Tunjangan', merchant: 'PT Teknologi Nusantara', note: 'Gaji Bulanan', amount: 9500000, source: 'Demo', isDemo: true, synced: false },
+        { id: 'demo-2', date: fmt(10), type: 'expense', category: 'Tagihan & Utilitas', merchant: 'PLN Token & WiFi Biznet', note: 'Tagihan utilitas rumah', amount: 685000, source: 'Demo', isDemo: true, synced: false },
+        { id: 'demo-3', date: fmt(8), type: 'expense', category: 'Belanja Harian', merchant: 'Superindo Market', note: 'Belanja kebutuhan dapur mingguan', amount: 420000, source: 'Demo', isDemo: true, synced: false },
+        { id: 'demo-4', date: fmt(6), type: 'expense', category: 'Transportasi & BBM', merchant: 'SPBU Pertamina Pertamax', note: 'Isi penuh tangki motor & mobil', amount: 280000, source: 'Demo', isDemo: true, synced: false },
+        { id: 'demo-5', date: fmt(5), type: 'income', category: 'Bonus & Freelance', merchant: 'Klien Desain UI/UX', note: 'Pelunasan proyek landing page', amount: 1750000, source: 'Demo', isDemo: true, synced: false },
+        { id: 'demo-6', date: fmt(4), type: 'expense', category: 'Makanan & Minuman', merchant: 'Kopi Kenangan & Makan Siang', note: 'Kopi susu gula aren + ayam bakar', amount: 78000, source: 'Demo', isDemo: true, synced: false },
+        { id: 'demo-7', date: fmt(3), type: 'expense', category: 'Hiburan & Gaya Hidup', merchant: 'Cinema XXI & Spotify', note: 'Tiket nonton akhir pekan', amount: 165000, source: 'Demo', isDemo: true, synced: false },
+        { id: 'demo-8', date: fmt(2), type: 'expense', category: 'Kesehatan & Olahraga', merchant: 'Apotek Kimia Farma', note: 'Vitamin C & suplemen harian', amount: 145000, source: 'Demo', isDemo: true, synced: false },
+        { id: 'demo-9', date: fmt(1), type: 'expense', category: 'Makanan & Minuman', merchant: 'Sate Khas Senayan', note: 'Makan malam bersama keluarga', amount: 245000, source: 'Demo', isDemo: true, synced: false },
+        { id: 'demo-10', date: fmt(0), type: 'expense', category: 'Belanja Harian', merchant: 'Indomaret Point', note: 'Air mineral, roti & kebutuhan harian', amount: 54000, source: 'Demo', isDemo: true, synced: false }
       ];
+    }
+
+    function isDemoTransaction(tx) {
+      return Boolean(tx?.isDemo || tx?.isSample || String(tx?.id || '').startsWith('demo-') || String(tx?.id || '').startsWith('sample-'));
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1120,13 +1145,18 @@ function formatDateCell(val) {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          transactions = JSON.parse(raw);
-        } else {
-          transactions = getSampleTransactions();
+          const parsed = JSON.parse(raw);
+          // Bersihkan otomatis data contoh warisan versi lama agar tidak mengotori database
+          transactions = Array.isArray(parsed)
+            ? parsed.filter(tx => !tx.isSample && !String(tx.id || '').startsWith('sample-'))
+            : [];
           saveLocalTransactions();
+        } else {
+          // Mulai dari state bersih/kosong agar tidak mencemari Google Sheets pengguna
+          transactions = [];
         }
       } catch (e) {
-        transactions = getSampleTransactions();
+        transactions = [];
       }
     }
 
@@ -1300,6 +1330,7 @@ function formatDateCell(val) {
     function createTransactionRowHTML(tx, allowDelete = false) {
       const meta = getCategoryMeta(tx.category, tx.type);
       const isIncome = tx.type === 'income';
+      const isDemo = isDemoTransaction(tx);
       const formattedDate = new Date(tx.date + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
       return `
@@ -1311,7 +1342,7 @@ function formatDateCell(val) {
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <p class="text-xs sm:text-sm font-bold truncate">${escapeHTML(tx.merchant)}</p>
-                ${tx.isSample ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-500/15 text-slate-500 shrink-0">Contoh</span>' : ''}
+                ${isDemo ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-iosBlue/15 text-iosBlue shrink-0">Demo Lokal</span>' : ''}
               </div>
               <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                 <span class="font-semibold" style="color: ${meta.color}">${escapeHTML(tx.category)}</span>
@@ -1327,7 +1358,10 @@ function formatDateCell(val) {
               <div class="text-xs sm:text-sm font-extrabold ${isIncome ? 'text-iosGreen' : 'text-slate-900 dark:text-white'}">
                 ${isIncome ? '+' : '-'} ${formatRupiah(tx.amount)}
               </div>
-              <div class="text-[10px] text-slate-400">${escapeHTML(tx.source || 'Manual')}</div>
+              <div class="text-[10px] text-slate-400 flex items-center justify-end gap-1">
+                <span>${escapeHTML(tx.source || 'Manual')}</span>
+                ${!isDemo && tx.synced ? '<span class="text-iosGreen" title="Tersinkron ke Google Sheets">✓</span>' : ''}
+              </div>
             </div>
             ${allowDelete ? `
               <button onclick="deleteTransaction('${tx.id}')" class="ios-btn p-2 rounded-xl text-slate-400 hover:text-iosRed hover:bg-iosRed/10 transition-colors" title="Hapus Transaksi">
@@ -1343,7 +1377,14 @@ function formatDateCell(val) {
       const container = document.getElementById('recent-transactions-list');
       const slice = periodTx.slice(0, 5);
       if (slice.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Belum ada transaksi pada periode ini.</div>`;
+        container.innerHTML = `
+          <div class="text-center py-8 space-y-2.5">
+            <p class="text-xs text-slate-400">Belum ada transaksi tercatat pada periode ini.</p>
+            <button onclick="loadDemoData()" class="ios-btn px-3.5 py-1.5 rounded-full bg-iosBlue/15 text-iosBlue text-[11px] font-semibold">
+              Muat Data Contoh (Demo)
+            </button>
+          </div>
+        `;
         return;
       }
       container.innerHTML = slice.map(tx => createTransactionRowHTML(tx, false)).join('');
@@ -1706,14 +1747,16 @@ function formatDateCell(val) {
       if (!amount || amount <= 0 || !merchant) return;
 
       const newTx = {
-        id: 'tx-' + Date.now(),
+        id: `tx-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         date,
         type: manualType,
         category,
         merchant,
         note,
         amount,
-        source: 'Manual'
+        source: 'Manual',
+        isDemo: false,
+        synced: false
       };
 
       addTransactions([newTx]);
@@ -1858,14 +1901,16 @@ function formatDateCell(val) {
 
     function renderExtractedPreview(mode, items) {
       pendingExtractedTransactions[mode] = items.map((item, idx) => ({
-        id: `tx-${Date.now()}-${idx}`,
+        id: `tx-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
         date: /^\d{4}-\d{2}-\d{2}$/.test(item.date) ? item.date : new Date().toISOString().split('T')[0],
         type: item.type === 'income' ? 'income' : 'expense',
         category: item.category || detectCategoryByKeywords(item.merchant, item.type),
         merchant: item.merchant || 'Transaksi Terdeteksi',
         note: item.note || '',
         amount: Math.abs(Math.round(Number(item.amount) || 0)),
-        source: mode === 'receipt' ? 'Scan Struk AI' : 'Scan Mutasi AI'
+        source: mode === 'receipt' ? 'Scan Struk AI' : 'Scan Mutasi AI',
+        isDemo: false,
+        synced: false
       }));
 
       const container = document.getElementById(`${mode}-ai-result`);
@@ -2041,33 +2086,64 @@ Berikan analisis dalam format JSON terstruktur berbahasa Indonesia yang ramah, t
     // =========================================================================
     // 9. OPERASI CRUD TRANSAKSI & SINKRONISASI GOOGLE SHEETS
     // =========================================================================
-    function addTransactions(newItems) {
-      transactions = [...newItems, ...transactions];
+    async function addTransactions(newItems) {
+      const normalized = newItems.map(item => ({
+        ...item,
+        id: String(item.id || `tx-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`),
+        isDemo: Boolean(item.isDemo),
+        synced: false
+      }));
+
+      transactions = [...normalized, ...transactions];
       saveLocalTransactions();
       refreshAllViews();
 
-      // Push to Google Sheets in background if connected
+      // Push hanya transaksi asli (!tx.isDemo && !tx.synced) ke Google Sheets
       const url = localStorage.getItem(SHEET_URL_KEY);
-      if (url) {
-        pushTransactionsToSheets(url, newItems, 'append');
+      const unsyncedReal = normalized.filter(tx => !isDemoTransaction(tx) && !tx.synced);
+      if (url && unsyncedReal.length > 0) {
+        const ok = await pushTransactionsToSheets(url, unsyncedReal, 'append');
+        if (ok) {
+          const pushedIds = new Set(unsyncedReal.map(t => t.id));
+          transactions = transactions.map(t => pushedIds.has(t.id) ? { ...t, synced: true } : t);
+          saveLocalTransactions();
+          refreshAllViews();
+        }
       }
     }
 
-    function deleteTransaction(id) {
-      transactions = transactions.filter(t => t.id !== id);
+    async function deleteTransaction(id) {
+      const target = transactions.find(t => String(t.id) === String(id));
+      const wasDemo = isDemoTransaction(target);
+
+      transactions = transactions.filter(t => String(t.id) !== String(id));
       saveLocalTransactions();
       refreshAllViews();
       showToast('Transaksi dihapus', 'amber');
 
       const url = localStorage.getItem(SHEET_URL_KEY);
-      if (url) {
-        pushTransactionsToSheets(url, transactions, 'syncAll');
+      if (url && !wasDemo) {
+        const realOnly = transactions.filter(t => !isDemoTransaction(t));
+        await pushTransactionsToSheets(url, realOnly, 'syncAll');
       }
+    }
+
+    function loadDemoData() {
+      const existingIds = new Set(transactions.map(t => String(t.id)));
+      const demos = getSampleTransactions().filter(d => !existingIds.has(String(d.id)));
+      if (demos.length === 0) {
+        showToast('Data contoh (demo) sudah dimuat', 'blue');
+        return;
+      }
+      transactions = [...demos, ...transactions];
+      saveLocalTransactions();
+      refreshAllViews();
+      showToast(`${demos.length} data demo dimuat (aman, tidak masuk ke Sheets)`, 'blue');
     }
 
     function clearSampleData() {
       const before = transactions.length;
-      transactions = transactions.filter(t => !t.isSample);
+      transactions = transactions.filter(t => !isDemoTransaction(t));
       saveLocalTransactions();
       refreshAllViews();
       const removed = before - transactions.length;
@@ -2145,25 +2221,70 @@ Berikan analisis dalam format JSON terstruktur berbahasa Indonesia yang ramah, t
       if (headerBtnIcon) headerBtnIcon.classList.add('animate-spin');
 
       try {
-        // 1. Fetch existing records from Google Sheets (GET)
+        // 1. Ambil (Pull) seluruh transaksi dari Google Sheets (GET)
         const getRes = await fetch(url);
         const data = await getRes.json();
 
         if (data && data.status === 'success' && Array.isArray(data.transactions)) {
-          // Merge local & remote by ID
+          // Deduplikasi berdasarkan ID unik; abaikan baris lama jika pernah ada sisa demo
           const mergedMap = new Map();
-          data.transactions.forEach(tx => mergedMap.set(String(tx.id), tx));
-          transactions.forEach(tx => mergedMap.set(String(tx.id), tx));
 
-          transactions = Array.from(mergedMap.values());
+          data.transactions.forEach(remoteTx => {
+            const txId = String(remoteTx.id || '').trim();
+            if (!txId || txId.startsWith('demo-') || txId.startsWith('sample-')) return;
+            mergedMap.set(txId, {
+              ...remoteTx,
+              id: txId,
+              amount: Number(remoteTx.amount) || 0,
+              isDemo: false,
+              synced: true
+            });
+          });
+
+          // Gabungkan transaksi lokal: pertahankan demo secara terpisah di lokal, dan identifikasi transaksi asli yang belum tersinkron
+          const localDemos = [];
+          const unsyncedLocalReal = [];
+
+          transactions.forEach(localTx => {
+            if (isDemoTransaction(localTx)) {
+              localDemos.push({ ...localTx, isDemo: true, synced: false });
+              return;
+            }
+            const txId = String(localTx.id || '').trim();
+            if (!txId) return;
+
+            if (!mergedMap.has(txId)) {
+              unsyncedLocalReal.push({ ...localTx, id: txId, isDemo: false, synced: false });
+              mergedMap.set(txId, { ...localTx, id: txId, isDemo: false, synced: false });
+            } else {
+              // Sudah ada di Google Sheets -> tandai synced: true tanpa menduplikasi
+              const existing = mergedMap.get(txId);
+              mergedMap.set(txId, { ...existing, isDemo: false, synced: true });
+            }
+          });
+
+          // 2. Dorong (Push) HANYA transaksi asli yang belum tersinkron (!tx.isDemo && !tx.synced)
+          if (unsyncedLocalReal.length > 0) {
+            const pushedOk = await pushTransactionsToSheets(url, unsyncedLocalReal, 'append');
+            if (pushedOk) {
+              unsyncedLocalReal.forEach(tx => {
+                mergedMap.set(tx.id, { ...tx, synced: true });
+              });
+            }
+          }
+
+          // Gabungkan kembali transaksi asli yang terdeduplikasi + data demo lokal (jika ada)
+          transactions = [...Array.from(mergedMap.values()), ...localDemos];
           saveLocalTransactions();
           refreshAllViews();
 
-          // 2. Push unified list back to Google Sheets (POST)
-          await pushTransactionsToSheets(url, transactions, 'syncAll');
-
           updateConnectionBadges(true, 'Tersinkronisasi');
-          if (!silent) showToast('Sinkronisasi Google Sheets berhasil!', 'green');
+          if (!silent) {
+            const msg = unsyncedLocalReal.length > 0
+              ? `Sinkronisasi selesai! ${unsyncedLocalReal.length} transaksi baru dikirim.`
+              : 'Sinkronisasi Google Sheets selesai (tidak ada duplikasi).';
+            showToast(msg, 'green');
+          }
         } else {
           throw new Error('Respons tidak valid');
         }
@@ -2172,6 +2293,24 @@ Berikan analisis dalam format JSON terstruktur berbahasa Indonesia yang ramah, t
         if (!silent) showToast('Gagal terhubung ke Sheets. Pastikan akses Web App diset "Anyone".', 'red');
       } finally {
         if (headerBtnIcon) headerBtnIcon.classList.remove('animate-spin');
+      }
+    }
+
+    async function pushTransactionsToSheets(url, txList, action = 'append') {
+      // Penjaga lapis kedua: pastikan tidak ada satu pun item demo yang pernah dikirim
+      const cleanPayloadList = (txList || []).filter(tx => !isDemoTransaction(tx));
+      if (cleanPayloadList.length === 0 && action === 'append') return true;
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, transactions: cleanPayloadList })
+        });
+        return true;
+      } catch (e) {
+        return false;
       }
     }
 
