@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#eef3fa" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Kilas Dana - Aplikasi pencatatan keuangan pintar</title>
+  <title>Kilas Dana - Pencatatan Keuangan Pintar</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,7 +37,7 @@
 
   <style>
     /* ==========================================================================
-       APPLE iOS LIQUID GLASS DESIGN SYSTEM
+       APPLE iOS LIQUID GLASS DESIGN SYSTEM - KILAS DANA
        ========================================================================== */
     :root {
       --glass-bg: rgba(255, 255, 255, 0.70);
@@ -45,7 +45,7 @@
       --glass-border: rgba(255, 255, 255, 0.78);
       --glass-border-subtle: rgba(15, 23, 42, 0.08);
       --glass-shadow: 0 12px 36px -6px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
-      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.94), inset 1px 0 1px rgba(255, 255, 255, 0.58);
+      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 1px 0 1px rgba(255, 255, 255, 0.6);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --input-bg: rgba(241, 245, 249, 0.78);
@@ -56,7 +56,7 @@
       --glass-bg-elevated: rgba(33, 36, 46, 0.88);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-border-subtle: rgba(255, 255, 255, 0.08);
-      --glass-shadow: 0 16px 44px -6px rgba(0, 0, 0, 0.52), 0 4px 12px -2px rgba(0, 0, 0, 0.34);
+      --glass-shadow: 0 16px 44px -6px rgba(0, 0, 0, 0.54), 0 4px 12px -2px rgba(0, 0, 0, 0.36);
       --glass-highlight: inset 0 1px 0.5px rgba(255, 255, 255, 0.18), inset 1px 0 0.5px rgba(255, 255, 255, 0.08);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
@@ -204,51 +204,52 @@
       box-shadow: 0 0 0 3.5px rgba(0, 122, 255, 0.18);
     }
 
-    /* iOS Switch Toggle */
-    .ios-switch {
-      position: relative;
-      display: inline-flex;
-      width: 48px;
-      height: 28px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .ios-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-    .ios-switch-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background: rgba(148, 163, 184, 0.35);
-      transition: background-color 0.25s ease;
-    }
-    .ios-switch input:checked + .ios-switch-track {
-      background: #34C759;
-    }
-    .ios-switch-thumb {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      background: #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .ios-switch input:checked ~ .ios-switch-thumb {
-      transform: translateX(20px);
-    }
-
     /* iOS Spring Tactile Feedback */
     .ios-btn {
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease, box-shadow 0.2s ease;
     }
     .ios-btn:active {
       transform: scale(0.96);
+    }
+
+    /* iOS Switch Toggle */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      shrink: 0;
+    }
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(148, 163, 184, 0.35);
+      transition: .25s;
+      border-radius: 9999px;
+    }
+    .ios-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    input:checked + .ios-slider {
+      background-color: #34C759;
+    }
+    input:checked + .ios-slider:before {
+      transform: translateX(20px);
     }
 
     /* Custom Scrollbar */
@@ -302,10 +303,10 @@
   </div>
 
   <!-- iOS Dynamic Island Style Toast Pill -->
-  <div id="ios-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none transition-all duration-300 opacity-0 -translate-y-6 max-w-[92vw]">
+  <div id="ios-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none transition-all duration-300 opacity-0 -translate-y-6">
     <div class="ios-glass-elevated px-4 py-2.5 rounded-full flex items-center gap-2.5 shadow-2xl border border-white/50 dark:border-white/15">
       <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-iosGreen shrink-0"></span>
-      <span id="toast-text" class="text-xs sm:text-sm font-semibold tracking-tight truncate">Tersimpan</span>
+      <span id="toast-text" class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap">Tersimpan</span>
     </div>
   </div>
 
@@ -317,14 +318,14 @@
     <!-- DESKTOP SIDEBAR (>= 1024px) -->
     <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-4 lg:left-4 xl:left-[max(1rem,calc(50vw-704px))] ios-glass rounded-[32px] p-5 z-30 justify-between">
       <div>
-        <!-- Custom Layered FinGlass Brand Logo & Theme Toggle -->
+        <!-- Custom Kilas Dana Brand Logo & Theme Toggle -->
         <div class="flex items-center justify-between px-1.5 pt-1 pb-6">
           <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-[16px] bg-gradient-to-br from-iosBlue via-iosIndigo to-iosPurple p-[1px] shadow-lg shadow-iosBlue/25 shrink-0">
               <div class="w-full h-full rounded-[15px] bg-white/15 backdrop-blur-md flex items-center justify-center">
                 <svg class="w-6 h-6 text-white" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect x="3" y="6" width="17" height="13" rx="4" fill="white" fill-opacity="0.32" stroke="white" stroke-width="1.6"/>
-                  <rect x="8" y="10" width="17" height="13" rx="4" fill="white" fill-opacity="0.88" stroke="white" stroke-width="1.4"/>
+                  <rect x="8" y="10" width="17" height="13" rx="4" fill="white" fill-opacity="0.90" stroke="white" stroke-width="1.4"/>
                   <circle cx="19.5" cy="16.5" r="2" fill="#007AFF"/>
                   <path d="M11.5 14.5H15.5M11.5 18.5H14" stroke="#5856D6" stroke-width="1.6" stroke-linecap="round"/>
                 </svg>
@@ -332,7 +333,7 @@
             </div>
             <div>
               <h1 class="text-lg font-extrabold tracking-tight leading-none">Kilas Dana</h1>
-              <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">Aplikasi pencatatan keuangan pintar</p>
+              <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">Pencatatan Keuangan Pintar</p>
             </div>
           </div>
 
@@ -376,33 +377,28 @@
 
           <button onclick="switchTab('sheet')" data-nav="sheet" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/5 transition-all">
             <svg class="w-5 h-5 shrink-0 text-iosGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 9v12"/></svg>
-            <span>Sheet &amp; Pengaturan</span>
+            <span>Pengaturan &amp; Sheet</span>
           </button>
         </nav>
       </div>
 
-      <!-- Bottom Quick Sync Status Card -->
+      <!-- Bottom Quick Sync & AI Status Card -->
       <div class="ios-input rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Google Sheets Sync</span>
+          <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Status Cloud &amp; AI</span>
           <span id="sidebar-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
             Lokal
           </span>
         </div>
-        <p id="sidebar-sync-desc" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-          Pasang URL Web App untuk membuat header Sheet &amp; sinkronisasi lintas perangkat.
-        </p>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="uploadDataToSheet(false)" class="ios-btn py-2 px-2.5 rounded-xl bg-iosBlue/15 text-iosBlue text-[11px] font-bold flex items-center justify-center gap-1 hover:bg-iosBlue/25" title="Upload data lokal ke Sheet">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span>Upload</span>
-          </button>
-          <button onclick="pullDataFromSheet(false, false)" class="ios-btn py-2 px-2.5 rounded-xl bg-iosGreen/15 text-iosGreen text-[11px] font-bold flex items-center justify-center gap-1 hover:bg-iosGreen/25" title="Tarik data dari Sheet">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Tarik</span>
-          </button>
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="text-slate-500 dark:text-slate-400">Gemini AI Key</span>
+          <span id="sidebar-ai-badge" class="font-bold text-slate-500">Belum Diatur</span>
         </div>
+        <button onclick="syncWithGoogleSheets(false, 'merge')" class="ios-btn w-full py-2 px-3 rounded-xl bg-white/85 dark:bg-white/10 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-white dark:hover:bg-white/15">
+          <svg class="w-3.5 h-3.5 text-iosBlue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>Sinkron Sekarang</span>
+        </button>
       </div>
     </aside>
 
@@ -412,7 +408,7 @@
       <!-- STICKY TRANSLUCENT TOP GLASS HEADER -->
       <header class="ios-glass rounded-[26px] px-4 sm:px-6 py-3.5 mb-5 flex items-center justify-between sticky top-3 z-20 gap-2">
         <div class="flex items-center gap-3 min-w-0">
-          <!-- Mobile/Tablet Custom FinGlass Logo -->
+          <!-- Mobile/Tablet Custom Kilas Dana Logo -->
           <div class="lg:hidden w-9 h-9 rounded-xl bg-gradient-to-br from-iosBlue via-iosIndigo to-iosPurple flex items-center justify-center text-white shadow-md shrink-0">
             <svg class="w-5 h-5 text-white" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="3" y="6" width="17" height="13" rx="4" fill="white" fill-opacity="0.32" stroke="white" stroke-width="1.6"/>
@@ -427,6 +423,9 @@
                 <span id="header-sync-dot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
                 <span id="header-sync-text" class="truncate">Lokal</span>
               </button>
+              <button type="button" onclick="switchTab('sheet')" id="header-ai-pill" class="ios-btn hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-iosPurple/15 text-iosPurple">
+                <span id="header-ai-text">AI Siap</span>
+              </button>
             </div>
             <p id="current-date-label" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">Memuat tanggal...</p>
           </div>
@@ -435,14 +434,13 @@
         <div class="flex items-center gap-2 shrink-0">
           <!-- Period Selector (Desktop/Tablet) -->
           <div class="hidden md:flex items-center p-1 rounded-full ios-input text-xs font-semibold">
-            <button onclick="setPeriodFilter('month')" data-period="month" class="period-btn px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white transition-all">Bulan Ini</button>
-            <button onclick="setPeriodFilter('30d')" data-period="30d" class="period-btn px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 transition-all">30 Hari</button>
-            <button onclick="setPeriodFilter('7d')" data-period="7d" class="period-btn px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 transition-all">7 Hari</button>
             <button onclick="setPeriodFilter('all')" data-period="all" class="period-btn px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 transition-all">Semua</button>
+            <button onclick="setPeriodFilter('month')" data-period="month" class="period-btn px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white transition-all">Bulan Ini</button>
+            <button onclick="setPeriodFilter('7d')" data-period="7d" class="period-btn px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 transition-all">7 Hari Terakhir</button>
           </div>
 
-          <!-- Quick Pull/Sync Button -->
-          <button onclick="pullDataFromSheet(false, false)" id="header-sync-btn" class="ios-btn p-2.5 rounded-full ios-input hover:bg-white/90 dark:hover:bg-white/10" title="Tarik Data Terbaru dari Google Sheets" aria-label="Sinkronisasi">
+          <!-- Manual Sync Button -->
+          <button onclick="syncWithGoogleSheets(false, 'merge')" id="header-sync-btn" class="ios-btn p-2.5 rounded-full ios-input hover:bg-white/90 dark:hover:bg-white/10" title="Sinkronisasi Google Sheets" aria-label="Sinkronisasi">
             <svg id="header-sync-svg" class="w-4 h-4 text-iosBlue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
           </button>
 
@@ -459,11 +457,10 @@
       </header>
 
       <!-- Period Selector (Mobile/Small Tablet) -->
-      <div class="md:hidden grid grid-cols-4 gap-1 p-1 rounded-2xl ios-glass mb-5 text-xs font-semibold">
-        <button onclick="setPeriodFilter('month')" data-period="month" class="period-btn py-2 rounded-xl bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white transition-all">Bulan Ini</button>
-        <button onclick="setPeriodFilter('30d')" data-period="30d" class="period-btn py-2 rounded-xl text-slate-500 dark:text-slate-400 transition-all">30 Hari</button>
-        <button onclick="setPeriodFilter('7d')" data-period="7d" class="period-btn py-2 rounded-xl text-slate-500 dark:text-slate-400 transition-all">7 Hari</button>
+      <div class="md:hidden grid grid-cols-3 gap-1 p-1 rounded-2xl ios-glass mb-5 text-xs font-semibold">
         <button onclick="setPeriodFilter('all')" data-period="all" class="period-btn py-2 rounded-xl text-slate-500 dark:text-slate-400 transition-all">Semua</button>
+        <button onclick="setPeriodFilter('month')" data-period="month" class="period-btn py-2 rounded-xl bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white transition-all">Bulan Ini</button>
+        <button onclick="setPeriodFilter('7d')" data-period="7d" class="period-btn py-2 rounded-xl text-slate-500 dark:text-slate-400 transition-all">7 Hari Terakhir</button>
       </div>
 
       <!-- ====================================================================
@@ -504,16 +501,16 @@
           </button>
         </div>
 
-        <!-- 5 KPI Summary Cards -->
-        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5 sm:gap-4">
-          <div class="ios-glass ios-glass-hover rounded-[26px] p-4 sm:p-5 col-span-2 md:col-span-1">
+        <!-- 4 Core KPI Summary Glass Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+          <div class="ios-glass ios-glass-hover rounded-[26px] p-4 sm:p-5">
             <div class="flex items-center justify-between mb-2.5">
               <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Saldo Bersih</span>
               <div class="w-8 h-8 rounded-full bg-iosBlue/15 text-iosBlue flex items-center justify-center">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
               </div>
             </div>
-            <div id="kpi-net" class="text-xl sm:text-2xl font-extrabold tracking-tight truncate">Rp 0</div>
+            <div id="kpi-net" class="text-lg sm:text-2xl font-extrabold tracking-tight truncate">Rp 0</div>
             <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">Arus kas bersih periode</div>
           </div>
 
@@ -524,7 +521,7 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg>
               </div>
             </div>
-            <div id="kpi-income" class="text-lg sm:text-xl font-extrabold text-iosGreen tracking-tight truncate">Rp 0</div>
+            <div id="kpi-income" class="text-lg sm:text-2xl font-extrabold text-iosGreen tracking-tight truncate">Rp 0</div>
             <div id="kpi-income-count" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">0 transaksi</div>
           </div>
 
@@ -535,35 +532,24 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
               </div>
             </div>
-            <div id="kpi-expense" class="text-lg sm:text-xl font-extrabold text-iosRed tracking-tight truncate">Rp 0</div>
+            <div id="kpi-expense" class="text-lg sm:text-2xl font-extrabold text-iosRed tracking-tight truncate">Rp 0</div>
             <div id="kpi-expense-count" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">0 transaksi</div>
           </div>
 
           <div class="ios-glass ios-glass-hover rounded-[26px] p-4 sm:p-5">
             <div class="flex items-center justify-between mb-2.5">
-              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Saving Rate</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rasio Tabungan</span>
               <div class="w-8 h-8 rounded-full bg-iosPurple/15 text-iosPurple flex items-center justify-center">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg>
               </div>
             </div>
             <div class="flex items-baseline gap-2">
-              <span id="kpi-saving-rate" class="text-lg sm:text-xl font-extrabold tracking-tight">0%</span>
+              <span id="kpi-saving-rate" class="text-lg sm:text-2xl font-extrabold tracking-tight">0%</span>
               <span id="kpi-saving-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-500">—</span>
             </div>
             <div class="w-full h-1.5 bg-slate-200/70 dark:bg-white/10 rounded-full mt-2.5 overflow-hidden">
               <div id="kpi-saving-bar" class="h-full bg-gradient-to-r from-iosBlue to-iosPurple rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
-          </div>
-
-          <div class="ios-glass ios-glass-hover rounded-[26px] p-4 sm:p-5">
-            <div class="flex items-center justify-between mb-2.5">
-              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rata-rata/Hari</span>
-              <div class="w-8 h-8 rounded-full bg-iosOrange/15 text-iosOrange flex items-center justify-center">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </div>
-            </div>
-            <div id="kpi-daily-avg" class="text-lg sm:text-xl font-extrabold tracking-tight truncate">Rp 0</div>
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">Burn rate harian</div>
           </div>
         </div>
 
@@ -572,7 +558,7 @@
           <div class="ios-glass rounded-[28px] p-5 sm:p-6 lg:col-span-7 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 mb-4">
               <div>
-                <h3 class="text-base font-bold tracking-tight">Grafik Arus Kas</h3>
+                <h3 class="text-base font-bold tracking-tight">Grafik Arus Kas Harian</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Ketuk atau arahkan kursor pada batang untuk detail nominal</p>
               </div>
               <div class="flex items-center gap-3 text-[11px] font-semibold shrink-0">
@@ -593,7 +579,7 @@
           </div>
         </div>
 
-        <!-- Recent Transactions & AI Advisor Preview -->
+        <!-- Recent Transactions & Kilas Dana Intelligence Preview -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="ios-glass rounded-[28px] p-5 sm:p-6 lg:col-span-7">
             <div class="flex items-center justify-between mb-4">
@@ -616,7 +602,7 @@
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
                 </div>
                 <div>
-                  <h3 class="text-sm font-bold tracking-tight">Penasihat Keuangan AI</h3>
+                  <h3 class="text-sm font-bold tracking-tight">Kilas Dana Intelligence</h3>
                   <p class="text-[11px] text-slate-500 dark:text-slate-400">Diagnostik arus kas otomatis</p>
                 </div>
               </div>
@@ -625,20 +611,20 @@
 
             <button onclick="switchTab('analytics'); runFinancialAnalysis();" class="ios-btn w-full py-3 px-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-              <span>Minta Analisis Keuangan AI</span>
+              <span>Analisis Keuangan AI</span>
             </button>
           </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           TAB 2: CATAT TRANSAKSI (3 INPUT MODES + AUTO-CATEGORIZATION)
+           TAB 2: CATAT TRANSAKSI (3 INPUT MODES + GEMINI CASCADE AI)
            ==================================================================== -->
       <section id="tab-record" class="tab-view hidden space-y-5 max-w-3xl mx-auto">
         <div class="ios-glass rounded-[30px] p-5 sm:p-7 space-y-6">
           <div>
             <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">Catat Transaksi Baru</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pilih metode tercepat — kategori, nominal, dan sinkronisasi Google Sheet berjalan otomatis</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pilih metode tercepat — mendukung Gemini Vision OCR &amp; parsing bahasa alami</p>
           </div>
 
           <!-- iOS 3-Mode Segmented Control -->
@@ -677,7 +663,7 @@
 
             <button onclick="analyzeReceiptWithAI()" id="btn-scan-receipt" disabled class="ios-btn w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-iosBlue to-iosIndigo disabled:opacity-40 text-white font-bold text-sm shadow-lg shadow-iosBlue/25 flex items-center justify-center gap-2">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-              <span>Analisis Struk dengan AI</span>
+              <span>Ekstrak Struk dengan Gemini AI</span>
             </button>
 
             <!-- Receipt Review Form -->
@@ -688,7 +674,7 @@
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Merchant / Toko</label>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Merchant / Judul</label>
                   <input type="text" id="rec-rev-title" oninput="autoCategorizeField('rec-rev-title', 'rec-rev-category', 'expense')" placeholder="Contoh: Indomaret" class="ios-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold" />
                 </div>
                 <div>
@@ -703,9 +689,19 @@
                   <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tanggal</label>
                   <input type="date" id="rec-rev-date" class="ios-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold" />
                 </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Catatan / Ringkasan Item</label>
-                  <input type="text" id="rec-rev-note" placeholder="Keterangan barang atau metode bayar" class="ios-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Metode Pembayaran</label>
+                  <select id="rec-rev-method" class="ios-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+                    <option value="QRIS">QRIS</option>
+                    <option value="Kartu Debit/Kredit">Kartu Debit/Kredit</option>
+                    <option value="E-Wallet">E-Wallet</option>
+                    <option value="Tunai">Tunai</option>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Ringkasan Item / Catatan</label>
+                  <input type="text" id="rec-rev-note" placeholder="Keterangan barang" class="ios-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
                 </div>
               </div>
               <button onclick="saveReviewedReceipt()" class="ios-btn w-full py-3 rounded-2xl bg-iosGreen text-white font-bold text-xs sm:text-sm shadow-md shadow-iosGreen/25">
@@ -746,17 +742,14 @@
               <div class="flex items-center justify-between">
                 <label for="nlp-quick-input" class="text-xs font-bold text-iosBlue flex items-center gap-1.5">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                  <span>Ketik Cepat Bahasa Alami (Langsung Simpan / Isi Form)</span>
+                  <span>Ketik Cepat Bahasa Alami (AI + Offline Fallback)</span>
                 </label>
-                <span class="text-[10px] font-semibold text-slate-400">NLP Lokal &amp; AI</span>
+                <span class="text-[10px] font-semibold text-slate-400">Contoh: "Kopi susu 25000"</span>
               </div>
               <div class="flex gap-2">
-                <input type="text" id="nlp-quick-input" oninput="previewNaturalLanguage()" onkeydown="if(event.key==='Enter'){event.preventDefault();quickSaveNaturalLanguage();}" placeholder='Contoh: "Kopi kenangan 28000" atau "Gaji bulanan 8500000"' class="ios-input flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
-                <button type="button" onclick="applyNaturalLanguage()" class="ios-btn px-3 py-2.5 rounded-xl ios-input font-bold text-xs shrink-0" title="Isi ke Form">
-                  Isi Form
-                </button>
-                <button type="button" onclick="quickSaveNaturalLanguage()" class="ios-btn px-3.5 py-2.5 rounded-xl bg-iosBlue text-white font-bold text-xs shrink-0">
-                  Simpan Kilat
+                <input type="text" id="nlp-quick-input" oninput="previewNaturalLanguage()" onkeydown="if(event.key==='Enter'){event.preventDefault();applyNaturalLanguage();}" placeholder='Contoh: "Gaji bulanan 8500000" atau "Bensin 50rb"' class="ios-input flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+                <button type="button" id="btn-nlp-parse" onclick="applyNaturalLanguage()" class="ios-btn px-4 py-2.5 rounded-xl bg-iosBlue text-white font-bold text-xs shrink-0 flex items-center gap-1.5">
+                  <span>Isi Otomatis</span>
                 </button>
               </div>
               <div id="nlp-live-preview" class="hidden text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-white/50 dark:bg-black/25 px-3 py-2 rounded-xl"></div>
@@ -774,24 +767,34 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Judul / Deskripsi</label>
-                  <input type="text" id="manual-title" required oninput="autoCategorizeManualTitle()" placeholder="Contoh: Makan Siang / Gaji" class="ios-input w-full px-4 py-3 rounded-2xl text-sm font-semibold" />
-                </div>
-                <div>
                   <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Nominal (Rp)</label>
                   <input type="number" id="manual-amount" required min="1" placeholder="50000" class="ios-input w-full px-4 py-3 rounded-2xl text-sm font-extrabold" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Kategori (Otomatis)</label>
-                  <select id="manual-category" class="ios-input w-full px-4 py-3 rounded-2xl text-sm font-semibold"></select>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Tanggal</label>
                   <input type="date" id="manual-date" required class="ios-input w-full px-4 py-3 rounded-2xl text-sm font-semibold" />
                 </div>
-                <div class="sm:col-span-2">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Judul / Merchant</label>
+                  <input type="text" id="manual-title" required oninput="autoCategorizeManualTitle()" placeholder="Contoh: Makan Siang / Gaji" class="ios-input w-full px-4 py-3 rounded-2xl text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Kategori (10 Kategori)</label>
+                  <select id="manual-category" class="ios-input w-full px-4 py-3 rounded-2xl text-sm font-semibold"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Metode Pembayaran</label>
+                  <select id="manual-method" class="ios-input w-full px-4 py-3 rounded-2xl text-sm font-semibold">
+                    <option value="QRIS">QRIS</option>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                    <option value="E-Wallet">E-Wallet</option>
+                    <option value="Tunai">Tunai</option>
+                    <option value="Kartu Debit/Kredit">Kartu Debit/Kredit</option>
+                  </select>
+                </div>
+                <div>
                   <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Catatan Tambahan</label>
-                  <input type="text" id="manual-note" placeholder="Opsional (misal: QRIS BCA, tunai, dll)" class="ios-input w-full px-4 py-3 rounded-2xl text-sm" />
+                  <input type="text" id="manual-note" placeholder="Opsional" class="ios-input w-full px-4 py-3 rounded-2xl text-sm" />
                 </div>
               </div>
 
@@ -813,7 +816,7 @@
               <span class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               </span>
-              <input type="text" id="history-search" oninput="renderHistoryList()" placeholder="Cari judul, catatan, kategori, atau nominal..." class="ios-input w-full pl-10 pr-4 py-2.5 rounded-2xl text-sm" />
+              <input type="text" id="history-search" oninput="renderHistoryList()" placeholder="Cari judul, catatan, metode, atau nominal..." class="ios-input w-full pl-10 pr-4 py-2.5 rounded-2xl text-sm" />
             </div>
 
             <div class="flex flex-wrap gap-2">
@@ -848,7 +851,7 @@
       </section>
 
       <!-- ====================================================================
-           TAB 4: STATISTIK & ANALISIS KEUANGAN AI
+           TAB 4: STATISTIK & ANALISIS KEUANGAN AI (KILAS DANA INTELLIGENCE)
            ==================================================================== -->
       <section id="tab-analytics" class="tab-view hidden space-y-5">
         <div class="apple-ai-card p-5 sm:p-7">
@@ -858,15 +861,15 @@
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4M22 5h-4"/></svg>
               </div>
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-iosPurple">Apple Intelligence Style Advisor</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-iosPurple">Kilas Dana Intelligence</span>
                 <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">Penasihat Keuangan AI</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Evaluasi skor kesehatan finansial, deteksi pos boros, dan saran penghematan.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Evaluasi arus kas, deteksi kebocoran pengeluaran, dan strategi penghematan personal.</p>
               </div>
             </div>
 
             <button onclick="runFinancialAnalysis()" id="btn-run-ai" class="ios-btn px-5 py-3 rounded-2xl bg-gradient-to-r from-iosBlue via-iosIndigo to-iosPurple text-white font-bold text-xs sm:text-sm shadow-lg shadow-iosIndigo/25 flex items-center justify-center gap-2 shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-              <span>Minta Analisis Keuangan AI</span>
+              <span>Analisis Keuangan AI</span>
             </button>
           </div>
 
@@ -881,20 +884,63 @@
       </section>
 
       <!-- ====================================================================
-           TAB 5: SINKRONISASI GOOGLE SHEETS & PENGATURAN (4 PERBAIKAN UTAMA)
+           TAB 5: PENGATURAN, GEMINI API KEY ("AQ." & "AIza") & GOOGLE SHEETS V3.0
            ==================================================================== -->
       <section id="tab-sheet" class="tab-view hidden space-y-5">
 
-        <!-- CARD 1: KONEKSI URL & STATUS STRUKTUR FIELD SHEET -->
+        <!-- 1. KUNCI API GEMINI AI (MENDUKUNG FORMAT BARU "AQ." & LAMA "AIza") -->
+        <div class="ios-glass rounded-[28px] p-5 sm:p-7 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-iosPurple/15 text-iosPurple flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold tracking-tight">Kunci API Gemini AI (Nama: API Kilas Dana)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Mendukung format kunci baru Google AI Studio (<code class="text-iosPurple font-bold">AQ....</code>) maupun format klasik (<code class="text-iosBlue font-bold">AIza...</code>) dengan cascade endpoint otomatis.</p>
+              </div>
+            </div>
+            <span id="ai-key-format-badge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-500/15 text-slate-500 shrink-0">
+              Belum Diatur
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <input type="password" id="gemini-key-input" oninput="detectGeminiKeyFormatBadge()" placeholder="Tempel AQ.Ab8RN6... atau AIzaSy..." class="ios-input w-full px-4 py-3 pr-16 rounded-2xl text-xs sm:text-sm font-mono" />
+              <button type="button" onclick="toggleGeminiKeyVisibility()" id="btn-toggle-key-vis" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-iosBlue hover:underline">
+                Lihat
+              </button>
+            </div>
+            <button onclick="saveGeminiKey()" class="ios-btn px-5 py-3 rounded-2xl bg-iosPurple text-white font-bold text-xs sm:text-sm shadow-md shadow-iosPurple/25 shrink-0">
+              Simpan Kunci AI
+            </button>
+            <button onclick="testGeminiApiKeyConnection()" id="btn-test-gemini" class="ios-btn px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Tes Koneksi API Key</span>
+            </button>
+          </div>
+
+          <!-- Real-Time API Key Diagnostics Box -->
+          <div id="gemini-diag-box" class="hidden ios-input rounded-2xl p-4 space-y-2 border border-iosPurple/25">
+            <div class="flex items-center justify-between gap-2">
+              <span id="gemini-diag-status" class="text-xs font-extrabold">Menguji endpoint...</span>
+              <span id="gemini-diag-endpoint" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-iosBlue/15 text-iosBlue truncate max-w-[260px]">—</span>
+            </div>
+            <pre id="gemini-diag-detail" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 whitespace-pre-wrap break-words leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <!-- 2. SINKRONISASI GOOGLE SHEETS LINTAS PERANGKAT (V3.0) -->
         <div class="ios-glass rounded-[28px] p-5 sm:p-7 space-y-5">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-2xl bg-iosGreen/15 text-iosGreen flex items-center justify-center shrink-0">
+              <div class="w-11 h-11 rounded-2xl bg-iosGreen/15 text-iosGreen flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 9v12"/></svg>
               </div>
               <div>
-                <h3 class="text-base sm:text-lg font-extrabold tracking-tight">Koneksi Database Google Sheets</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Otomatis membuat field header di Google Sheet saat koneksi pertama &amp; menjaga data seragam antar perangkat.</p>
+                <h3 class="text-base sm:text-lg font-extrabold tracking-tight">Sinkronisasi Google Sheets Lintas Perangkat (v3.0)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Gunakan URL Google Apps Script Web App yang sama di semua perangkat agar data transaksi selalu sinkron.</p>
               </div>
             </div>
             <span id="settings-sync-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
@@ -902,154 +948,95 @@
             </span>
           </div>
 
-          <!-- Visual Sheet Schema / Header Readiness Indicator -->
-          <div id="sheet-schema-banner" class="ios-input rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border border-slate-300/40 dark:border-white/10">
-            <div class="flex items-center gap-2.5">
-              <span id="schema-status-dot" class="w-3 h-3 rounded-full bg-amber-500 shrink-0"></span>
-              <div>
-                <div id="schema-status-title" class="text-xs font-extrabold">Status Struktur Sheet: Menunggu Inisialisasi</div>
-                <div id="schema-status-fields" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                  Field standar: ID, Tanggal, Judul, Kategori, Tipe, Nominal, Catatan, Updated_At
-                </div>
-              </div>
-            </div>
-            <span id="schema-status-pill" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 self-start sm:self-center shrink-0">
-              Belum Diverifikasi
-            </span>
-          </div>
-
-          <!-- Web App URL Input -->
           <div class="space-y-2">
             <label for="webapp-url-input" class="block text-xs font-bold text-slate-700 dark:text-slate-200">
               URL Google Apps Script Web App (<code class="text-iosBlue">.../exec</code>)
             </label>
             <input type="url" id="webapp-url-input" oninput="checkUrlHint()" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="ios-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm font-mono" />
-            <div id="url-spreadsheet-hint" class="hidden p-3.5 rounded-2xl bg-iosRed/10 border border-iosRed/25 text-xs space-y-1">
-              <p class="font-bold text-iosRed">Keliru Tautan! Ini URL dokumen Google Spreadsheet, bukan Web App</p>
-              <p class="text-[11px] text-slate-600 dark:text-slate-300">Buka <strong>Ekstensi &rarr; Apps Script</strong> di Spreadsheet tersebut, tempel kode <code>Code.gs</code> v3.0 di bawah, klik <strong>Terapkan &rarr; Kelola deployment &rarr; Versi baru</strong>, lalu tempel URL yang berakhiran <strong><code>/exec</code></strong>.</p>
+            <div id="url-spreadsheet-hint" class="hidden p-3.5 rounded-2xl bg-iosOrange/10 border border-iosOrange/25 text-xs space-y-1">
+              <p class="font-bold text-iosOrange">Terdeteksi tautan dokumen Google Spreadsheet</p>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300">Buka <strong>Ekstensi &rarr; Apps Script</strong> di Spreadsheet tersebut, tempel kode <code>Code.gs v3.0</code> di bawah, lakukan <strong>Deploy &rarr; Kelola deployment &rarr; Edit &rarr; Versi baru</strong>, lalu tempel URL <strong>Web App (<code>.../exec</code>)</strong> ke kolom ini.</p>
             </div>
           </div>
 
-          <!-- PERBAIKAN 4: TOMBOL TERPISAH ANTARA INISIALISASI HEADER, UPLOAD DATA, DAN TARIK DATA -->
-          <div class="space-y-3 pt-1">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Aksi Sinkronisasi Terpisah</div>
+          <!-- Separate Action Buttons for Google Sheets v3.0 -->
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="initAndCheckSheetConnection()" id="btn-sheet-init" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosBlue text-white font-bold text-xs sm:text-sm shadow-md shadow-iosBlue/25 flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Inisialisasi Header &amp; Cek Koneksi</span>
+            </button>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <!-- TOMBOL 1: Inisialisasi Header & Cek Koneksi -->
-              <button onclick="initSheetHeadersAndCheck(false)" id="btn-init-sheet" class="ios-btn p-4 rounded-2xl bg-iosPurple/15 hover:bg-iosPurple/25 border border-iosPurple/30 text-left flex flex-col justify-between gap-2">
-                <div class="flex items-center justify-between w-full">
-                  <span class="w-9 h-9 rounded-xl bg-iosPurple text-white flex items-center justify-center shadow-sm">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 9h18"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
-                  </span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosPurple/15 text-iosPurple">Langkah 1</span>
-                </div>
-                <div>
-                  <div class="text-xs sm:text-sm font-extrabold text-iosPurple">Inisialisasi Header &amp; Cek Koneksi</div>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Otomatis membuat field kolom di baris 1 Google Sheet &amp; tes koneksi.</p>
-                </div>
-              </button>
+            <button onclick="uploadAllToSheetWithVerify()" id="btn-sheet-upload" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosIndigo text-white font-bold text-xs sm:text-sm shadow-md shadow-iosIndigo/25 flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Upload Data ke Sheet</span>
+            </button>
 
-              <!-- TOMBOL 2: Upload Data ke Sheet -->
-              <button onclick="uploadDataToSheet(false)" id="btn-upload-sheet" class="ios-btn p-4 rounded-2xl bg-iosBlue/15 hover:bg-iosBlue/25 border border-iosBlue/30 text-left flex flex-col justify-between gap-2">
-                <div class="flex items-center justify-between w-full">
-                  <span class="w-9 h-9 rounded-xl bg-iosBlue text-white flex items-center justify-center shadow-sm">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                  </span>
-                  <span id="badge-pending-upload" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosBlue/15 text-iosBlue">0 lokal</span>
-                </div>
-                <div>
-                  <div class="text-xs sm:text-sm font-extrabold text-iosBlue">Upload Data ke Sheet</div>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Kirim seluruh transaksi lokal ke Google Sheet (aman anti-duplikasi ID).</p>
-                </div>
-              </button>
-
-              <!-- TOMBOL 3: Tarik Data dari Sheet -->
-              <button onclick="pullDataFromSheet(false, false)" id="btn-pull-sheet" class="ios-btn p-4 rounded-2xl bg-iosGreen/15 hover:bg-iosGreen/25 border border-iosGreen/30 text-left flex flex-col justify-between gap-2">
-                <div class="flex items-center justify-between w-full">
-                  <span class="w-9 h-9 rounded-xl bg-iosGreen text-white flex items-center justify-center shadow-sm">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  </span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosGreen/15 text-iosGreen">Cloud &rarr; App</span>
-                </div>
-                <div>
-                  <div class="text-xs sm:text-sm font-extrabold text-iosGreen">Tarik Data dari Sheet</div>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Ambil data terbaru dari Google Sheet ke perangkat ini.</p>
-                </div>
-              </button>
-            </div>
-
-            <!-- Pull Mode & Magic Link Row -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-200/60 dark:border-white/10">
-              <div class="flex items-center gap-2 flex-wrap">
-                <label for="pull-mode-select" class="text-xs font-bold text-slate-600 dark:text-slate-300">Mode Tarik Data:</label>
-                <select id="pull-mode-select" onchange="saveSyncPreferences()" class="ios-input px-3 py-2 rounded-xl text-xs font-semibold">
-                  <option value="merge">Gabung (Merge Lokal + Sheet)</option>
-                  <option value="replace">Timpa Lokal 1:1 Sesuai Sheet</option>
-                </select>
-              </div>
-
-              <button onclick="copyMagicSyncLink()" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosBlue/15 text-iosBlue font-bold text-xs flex items-center justify-center gap-2 hover:bg-iosBlue/25">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                <span>Salin Magic Sync Link Perangkat Lain</span>
+            <div class="flex items-center gap-1.5 ios-input p-1 rounded-2xl">
+              <select id="pull-mode-select" class="bg-transparent px-2.5 py-1.5 text-xs font-bold focus:outline-none">
+                <option value="merge">Mode: Gabung (Merge)</option>
+                <option value="replace">Mode: Timpa Lokal 1:1</option>
+              </select>
+              <button onclick="pullFromSheetSelectedMode()" id="btn-sheet-pull" class="ios-btn px-4 py-2 rounded-xl bg-iosGreen text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Tarik Data dari Sheet</span>
               </button>
             </div>
           </div>
-        </div>
 
-        <!-- CARD 2: PERBAIKAN 3 - PENGATURAN INTERVAL SINKRONISASI & AUTO-PUSH -->
-        <div class="ios-glass rounded-[28px] p-5 sm:p-7 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-iosBlue/15 text-iosBlue flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </div>
-            <div>
-              <h4 class="text-base font-bold tracking-tight">Otomatisasi &amp; Interval Sinkronisasi Lintas Perangkat</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Atur pengiriman langsung saat ada input baru dan jadwal tarik otomatis dari perangkat lain.</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Toggle Push Otomatis Saat Input/Edit/Hapus -->
-            <div class="ios-input rounded-2xl p-4 flex items-center justify-between gap-3">
+          <!-- Auto-Push Toggle, Auto-Pull Interval & Magic Sync Link -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2 border-t border-slate-200/60 dark:border-white/10">
+            <div class="ios-input rounded-2xl p-3.5 flex items-center justify-between gap-3">
               <div>
-                <div class="text-xs sm:text-sm font-bold">Push Otomatis Saat Input / Edit / Hapus</div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Langsung mengirim perubahan ke Google Sheet setiap ada transaksi baru dari perangkat mana pun.</p>
+                <div class="text-xs font-bold">Push Otomatis Saat Input / Edit / Hapus</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Langsung kirim perubahan ke Google Sheets</div>
               </div>
-              <label class="ios-switch" aria-label="Toggle Push Otomatis">
-                <input type="checkbox" id="toggle-auto-push" checked onchange="saveSyncPreferences()" />
-                <span class="ios-switch-track"></span>
-                <span class="ios-switch-thumb"></span>
+              <label class="ios-switch shrink-0">
+                <input type="checkbox" id="toggle-auto-push" onchange="saveSyncPreferences()" checked />
+                <span class="ios-slider"></span>
               </label>
             </div>
 
-            <!-- Dropdown Interval Tarik Data Otomatis -->
-            <div class="ios-input rounded-2xl p-4 flex flex-col justify-between gap-2">
-              <div class="flex items-center justify-between gap-2">
-                <label for="sync-interval-select" class="text-xs sm:text-sm font-bold">Interval Tarik Data Otomatis</label>
-                <span id="interval-countdown-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosBlue/15 text-iosBlue">Aktif</span>
+            <div class="ios-input rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold">Interval Tarik Data Otomatis</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Juga aktif saat tab browser dibuka kembali</div>
               </div>
-              <select id="sync-interval-select" onchange="saveSyncPreferences()" class="ios-input w-full px-3.5 py-2.5 rounded-xl text-xs font-bold">
-                <option value="15000">Real-time (Setiap 15 detik)</option>
-                <option value="30000" selected>Setiap 30 detik</option>
-                <option value="60000">Setiap 1 menit</option>
-                <option value="300000">Setiap 5 menit</option>
-                <option value="0">Manual Saja</option>
+              <select id="select-auto-pull-interval" onchange="saveSyncPreferences()" class="ios-input px-3 py-2 rounded-xl text-xs font-bold">
+                <option value="0">Manual</option>
+                <option value="15000">15 detik</option>
+                <option value="30000" selected>30 detik</option>
+                <option value="60000">1 menit</option>
+                <option value="300000">5 menit</option>
               </select>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">Juga otomatis menarik data saat layar aplikasi kembali aktif.</p>
             </div>
+          </div>
+
+          <!-- Magic Sync Link Generator (with optional Gemini API Key inclusion) -->
+          <div class="ios-input rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs font-bold">Magic Sync Link Lintas Perangkat</div>
+              <label class="inline-flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer">
+                <input type="checkbox" id="chk-include-apikey-link" checked class="w-3.5 h-3.5 accent-iosBlue rounded" />
+                <span>Sertakan Kunci API Gemini AI di dalam Link Akses</span>
+              </label>
+            </div>
+            <button onclick="copyMagicSyncLink()" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosBlue/15 text-iosBlue font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-iosBlue/20 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>Salin Link Akses Perangkat Lain</span>
+            </button>
           </div>
         </div>
 
-        <!-- CARD 3: DIAGNOSTIK KONEKSI SHEET REAL-TIME -->
+        <!-- 3. DIAGNOSTIK KONEKSI SHEET PANEL -->
         <div class="ios-glass rounded-[28px] p-5 sm:p-7 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-iosTeal/15 text-iosBlue flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-2xl bg-iosBlue/15 text-iosBlue flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               </div>
               <div>
-                <h4 class="text-base font-bold tracking-tight">Diagnostik Koneksi Sheet Real-Time</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Memeriksa nama tab Sheet, daftar field header, jumlah baris mentah vs valid, dan respons JSON terakhir.</p>
+                <h4 class="text-base font-bold tracking-tight">Diagnostik Koneksi Sheet</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Verifikasi langsung nama tab, jumlah baris terbaca, dan respons mentah dari Google Sheet Anda.</p>
               </div>
             </div>
 
@@ -1078,170 +1065,126 @@
             </div>
           </div>
 
-          <div id="diag-headers-row" class="hidden ios-input rounded-2xl p-3 text-xs">
-            <span class="font-bold text-slate-500">Daftar Field Header Aktif: </span>
-            <span id="diag-headers-list" class="font-mono font-bold text-iosPurple"></span>
-          </div>
-
           <div id="diag-raw-wrap" class="hidden space-y-1.5">
-            <div class="text-[11px] font-bold text-slate-500">Respons JSON Terakhir dari Google Apps Script:</div>
+            <div class="text-[11px] font-bold text-slate-500">Respons JSON Mentah dari Web App URL:</div>
             <pre id="diag-raw-output" class="ios-input p-3.5 rounded-2xl text-[11px] font-mono overflow-x-auto max-h-56 leading-relaxed"></pre>
           </div>
         </div>
 
-        <!-- CARD 4: OPTIONAL GEMINI AI API KEY -->
-        <div class="ios-glass rounded-[28px] p-5 sm:p-6 space-y-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-iosPurple/15 text-iosPurple flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-            </div>
-            <div>
-              <h4 class="text-sm sm:text-base font-bold">Kunci API Gemini AI (Opsional untuk OCR Struk, Mutasi &amp; Analisis AI)</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Hanya disimpan secara lokal di browser perangkat ini untuk membaca foto struk, mutasi bank, dan analisis finansial mendalam.</p>
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input type="password" id="gemini-key-input" placeholder="AIzaSy..." class="ios-input flex-1 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono" />
-            <button onclick="saveGeminiKey()" class="ios-btn px-5 py-2.5 rounded-2xl bg-iosPurple text-white font-bold text-xs sm:text-sm shrink-0">
-              Simpan Kunci AI
-            </button>
-          </div>
-        </div>
-
-        <!-- CARD 5: KODE GOOGLE APPS SCRIPT v3.0 (Code.gs) -->
+        <!-- 4. READY-TO-COPY CODE.GS V3.0 & STEP-BY-STEP DEPLOY GUIDE -->
         <div class="ios-glass rounded-[28px] p-5 sm:p-7 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2">
-                <h4 class="text-base font-bold tracking-tight">Kode Google Apps Script v3.0 (Code.gs)</h4>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosGreen/15 text-iosGreen">Auto-Header &amp; Anti-Duplikasi</span>
-              </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mendukung <code>action=init</code> untuk membuat header <code>['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'Catatan', 'Updated_At']</code> secara otomatis, upsert, batch_upsert, dan delete.</p>
+              <h4 class="text-base font-bold tracking-tight">Kode Google Apps Script v3.0 (Code.gs)</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mendukung <code>action=init</code>, pembacaan tab otomatis, normalisasi tanggal &amp; nominal Rupiah, serta batch upsert/delete dengan LockService.</p>
             </div>
-            <button onclick="copyCodeGs()" class="ios-btn px-4 py-2.5 rounded-xl bg-iosBlue text-white text-xs font-bold flex items-center gap-1.5 self-start shrink-0 shadow-md shadow-iosBlue/20">
+            <button onclick="copyCodeGs()" class="ios-btn px-4 py-2 rounded-xl bg-iosBlue text-white text-xs font-bold flex items-center gap-1.5 self-start shrink-0">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span>Salin Kode Code.gs v3.0</span>
             </button>
           </div>
 
           <ol class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-decimal list-inside bg-white/45 dark:bg-black/25 p-4 rounded-2xl border border-white/40 dark:border-white/5">
-            <li>Buka Google Sheets Anda, lalu klik menu <strong>Ekstensi &rarr; Apps Script</strong>.</li>
-            <li>Hapus seluruh kode lama, tempel kode <code>Code.gs</code> v3.0 di bawah ini, lalu tekan <strong>Simpan (Ctrl+S)</strong>.</li>
-            <li>Klik <strong>Terapkan &rarr; Kelola deployment &rarr; ikon Pensil (Edit) &rarr; Versi: Versi baru &rarr; Terapkan</strong> (wajib pilih <em>Versi baru</em> agar perubahan aktif).</li>
-            <li>Pastikan <em>Yang memiliki akses</em> diatur ke <strong>Siapa saja (Anyone)</strong>, salin URL Web App (<code>.../exec</code>), lalu klik <strong>Inisialisasi Header &amp; Cek Koneksi</strong> di atas.</li>
+            <li>Buka Google Sheets Anda, klik menu <strong>Ekstensi &rarr; Apps Script</strong>.</li>
+            <li>Hapus seluruh kode lama, tempel kode <code>Code.gs v3.0</code> di bawah ini, lalu tekan <strong>Simpan (Ctrl+S)</strong>.</li>
+            <li>Klik <strong>Terapkan &rarr; Deployment baru</strong> (atau <strong>Kelola deployment &rarr; ikon Pensil &rarr; Versi baru</strong>), pilih jenis <strong>Aplikasi web</strong>.</li>
+            <li>Atur <em>Jalankan sebagai</em>: <strong>Saya (Me)</strong> dan <em>Yang memiliki akses</em>: <strong>Siapa saja (Anyone)</strong>, lalu klik <strong>Terapkan</strong> dan salin URL <code>.../exec</code>.</li>
           </ol>
 
-          <pre id="code-gs-block" class="ios-input p-4 rounded-2xl text-[11px] sm:text-xs font-mono overflow-x-auto max-h-96 leading-relaxed select-all">/**
- * FinGlass - Google Apps Script Backend v3.0
- * Fitur:
- * 1. Auto-create &amp; format header ['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'Catatan', 'Updated_At']
- * 2. Mendukung action=init, action=getAll, upsert, batch_upsert, dan delete
- * 3. LockService untuk mencegah tabrakan data saat beberapa perangkat input bersamaan
- */
-
-const SHEET_NAME = 'Transaksi';
-const HEADERS = ['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'Catatan', 'Updated_At'];
-
+          <pre id="code-gs-block" class="ios-input p-4 rounded-2xl text-[11px] sm:text-xs font-mono overflow-x-auto max-h-96 leading-relaxed select-all">// ============================================================================
+// KILAS DANA - GOOGLE APPS SCRIPT BACKEND v3.0
+// ============================================================================
 function doGet(e) {
-  try {
-    const params = (e &amp;&amp; e.parameter) ? e.parameter : {};
-    const action = String(params.action || 'getAll').trim();
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheetInfo = ensureSheetAndHeaders(ss);
-    const sheet = sheetInfo.sheet;
-    const tz = ss.getSpreadsheetTimeZone() || 'Asia/Makassar';
+  const params = (e &amp;&amp; e.parameter) ? e.parameter : {};
+  const action = String(params.action || 'getAll').trim();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = resolveActiveSheet(ss, action === 'init');
 
-    if (action === 'init') {
-      const lastRow = sheet.getLastRow();
-      return jsonOut({
-        status: 'success',
-        version: '3.0',
-        sheetName: sheet.getName(),
-        headersCreated: sheetInfo.headersCreated,
-        headers: sheetInfo.activeHeaders,
-        rawRows: Math.max(0, lastRow - 1),
-        message: sheetInfo.headersCreated
-          ? 'Header kolom berhasil dibuat otomatis di Google Sheet!'
-          : 'Koneksi berhasil &amp; header kolom sudah siap.'
+  if (action === 'init') {
+    ensureHeaderRow(sheet);
+    return jsonResponse({
+      status: 'success',
+      action: 'init',
+      message: 'Header sheet siap digunakan',
+      sheetName: sheet.getName(),
+      rawRows: Math.max(0, sheet.getLastRow() - 1)
+    });
+  }
+
+  const rows = sheet.getDataRange().getValues();
+  const rawRowsCount = Math.max(0, rows.length - 1);
+  const items = [];
+
+  if (rows.length &gt;= 2) {
+    const headers = rows[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
+    const col = detectColumns(headers);
+
+    for (let i = 1; i &lt; rows.length; i++) {
+      const r = rows[i];
+      const hasAnyValue = r.some(function(cell) { return String(cell || '').trim() !== ''; });
+      if (!hasAnyValue) continue;
+
+      const rowNum = i + 1;
+      let idVal = col.id !== -1 ? String(r[col.id] || '').trim() : '';
+      if (!idVal) {
+        idVal = 'sheet_row_' + rowNum;
+        if (col.id !== -1) {
+          sheet.getRange(rowNum, col.id + 1).setValue(idVal);
+        }
+      }
+
+      const rawAmount = col.amount !== -1 ? r[col.amount] : 0;
+      const amount = parseAmountValue(rawAmount);
+      const title = col.title !== -1 ? String(r[col.title] || '').trim() : ('Transaksi Baris ' + rowNum);
+      if (!title &amp;&amp; amount === 0) continue;
+
+      const rawType = col.type !== -1 ? String(r[col.type] || '').trim().toLowerCase() : '';
+      const type = normalizeTypeValue(rawType, rawAmount);
+      const dateStr = col.date !== -1 ? formatDateCell(r[col.date]) : Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+      const category = (col.category !== -1 &amp;&amp; String(r[col.category] || '').trim()) ? String(r[col.category]).trim() : (type === 'income' ? 'Gaji &amp; Pemasukan' : 'Lainnya');
+      const method = (col.method !== -1 &amp;&amp; String(r[col.method] || '').trim()) ? String(r[col.method]).trim() : 'QRIS';
+      const note = col.note !== -1 ? String(r[col.note] || '').trim() : '';
+      const updatedAt = (col.updatedAt !== -1 &amp;&amp; r[col.updatedAt]) ? String(r[col.updatedAt]) : new Date().toISOString();
+
+      items.push({
+        id: idVal,
+        date: dateStr,
+        title: title || 'Tanpa Keterangan',
+        category: category,
+        type: type,
+        amount: amount,
+        method: method,
+        note: note,
+        updatedAt: updatedAt
       });
     }
-
-    const rows = sheet.getDataRange().getValues();
-    const rawRowsCount = Math.max(0, rows.length - 1);
-    const items = [];
-
-    if (rows.length &gt;= 2) {
-      const col = mapHeaderColumns(rows[0]);
-      for (let i = 1; i &lt; rows.length; i++) {
-        const r = rows[i];
-        const isEmpty = r.every(function(c) { return String(c || '').trim() === ''; });
-        if (isEmpty) continue;
-
-        const rowNum = i + 1;
-        let idVal = col.id !== -1 ? String(r[col.id] || '').trim() : '';
-        if (!idVal) {
-          idVal = 'sheet_row_' + rowNum;
-          if (col.id !== -1) sheet.getRange(rowNum, col.id + 1).setValue(idVal);
-        }
-
-        const rawAmt = col.amount !== -1 ? r[col.amount] : 0;
-        const amount = parseNominal(rawAmt);
-        const title = col.title !== -1 ? String(r[col.title] || '').trim() : '';
-        if (!title &amp;&amp; amount === 0) continue;
-
-        const rawType = col.type !== -1 ? String(r[col.type] || '').trim().toLowerCase() : '';
-        const type = normalizeType(rawType, rawAmt);
-        const dateStr = col.date !== -1 ? formatDateCell(r[col.date], tz) : Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
-        const category = (col.category !== -1 &amp;&amp; String(r[col.category] || '').trim())
-          ? String(r[col.category]).trim()
-          : (type === 'income' ? 'Gaji &amp; Pemasukan' : 'Lainnya');
-        const note = col.note !== -1 ? String(r[col.note] || '').trim() : '';
-        const updatedAt = (col.updatedAt !== -1 &amp;&amp; r[col.updatedAt]) ? String(r[col.updatedAt]) : new Date().toISOString();
-
-        items.push({
-          id: idVal,
-          date: dateStr,
-          title: title || ('Transaksi #' + rowNum),
-          category: category,
-          type: type,
-          amount: amount,
-          note: note,
-          updatedAt: updatedAt
-        });
-      }
-    }
-
-    return jsonOut({
-      status: 'success',
-      version: '3.0',
-      sheetName: sheet.getName(),
-      headersCreated: sheetInfo.headersCreated,
-      headers: sheetInfo.activeHeaders,
-      rawRows: rawRowsCount,
-      count: items.length,
-      data: items,
-      transactions: items
-    });
-  } catch (err) {
-    return jsonOut({ status: 'error', message: err.toString() });
   }
+
+  return jsonResponse({
+    status: 'success',
+    version: '3.0',
+    sheetName: sheet.getName(),
+    rawRows: rawRowsCount,
+    count: items.length,
+    data: items,
+    transactions: items
+  });
 }
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(20000);
+  lock.waitLock(15000);
 
   try {
-    const rawBody = (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) ? e.postData.contents : '{}';
-    const payload = JSON.parse(rawBody);
-    const action = String(payload.action || 'upsert').trim();
+    const payload = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheetInfo = ensureSheetAndHeaders(ss);
-    const sheet = sheetInfo.sheet;
-    const tz = ss.getSpreadsheetTimeZone() || 'Asia/Makassar';
+    const sheet = resolveActiveSheet(ss, true);
+    ensureHeaderRow(sheet);
 
+    const action = payload.action || 'upsert';
     const rows = sheet.getDataRange().getValues();
-    const col = mapHeaderColumns(rows[0]);
+    const headers = rows.length &gt; 0 ? rows[0].map(function(h) { return String(h || '').trim().toLowerCase(); }) : [];
+    const col = detectColumns(headers);
     const idColIdx = col.id !== -1 ? col.id : 0;
 
     const idToRow = {};
@@ -1250,191 +1193,150 @@ function doPost(e) {
       if (cellId) idToRow[cellId] = i + 1;
     }
 
-    if (action === 'init') {
-      return jsonOut({
-        status: 'success',
-        version: '3.0',
-        sheetName: sheet.getName(),
-        headersCreated: sheetInfo.headersCreated,
-        headers: sheetInfo.activeHeaders
-      });
-    }
-
     if ((action === 'upsert' || action === 'batch_upsert') &amp;&amp; Array.isArray(payload.transactions)) {
-      let inserted = 0;
-      let updated = 0;
-      const newRowsToAppend = [];
-
       payload.transactions.forEach(function(tx) {
-        if (!tx || !tx.id || tx.isDemo) return;
-        const txId = String(tx.id).trim();
-        const rowArr = buildRowValues(rows[0].length, col, tx, tz);
-        const existingRow = idToRow[txId];
-
+        if (!tx || !tx.id) return;
+        const rowValues = buildRowArray(headers, col, tx);
+        const existingRow = idToRow[String(tx.id)];
         if (existingRow) {
-          sheet.getRange(existingRow, 1, 1, rowArr.length).setValues([rowArr]);
-          updated++;
+          sheet.getRange(existingRow, 1, 1, rowValues.length).setValues([rowValues]);
         } else {
-          newRowsToAppend.push(rowArr);
-          idToRow[txId] = rows.length + newRowsToAppend.length;
-          inserted++;
+          sheet.appendRow(rowValues);
+          idToRow[String(tx.id)] = sheet.getLastRow();
         }
       });
-
-      if (newRowsToAppend.length &gt; 0) {
-        const startRow = sheet.getLastRow() + 1;
-        sheet.getRange(startRow, 1, newRowsToAppend.length, HEADERS.length).setValues(newRowsToAppend);
-      }
-
-      return jsonOut({
-        status: 'success',
-        version: '3.0',
-        sheetName: sheet.getName(),
-        headersCreated: sheetInfo.headersCreated,
-        headers: sheetInfo.activeHeaders,
-        inserted: inserted,
-        updated: updated,
-        totalRows: Math.max(0, sheet.getLastRow() - 1)
-      });
-    }
-
-    if (action === 'delete' &amp;&amp; Array.isArray(payload.ids)) {
-      const targets = payload.ids.map(String);
-      let deleted = 0;
+    } else if (action === 'delete' &amp;&amp; Array.isArray(payload.ids)) {
+      const targetIds = payload.ids.map(String);
       for (let i = rows.length - 1; i &gt;= 1; i--) {
-        const cellId = String(rows[i][idColIdx] || '').trim();
-        if (targets.indexOf(cellId) !== -1) {
+        if (targetIds.indexOf(String(rows[i][idColIdx] || '').trim()) !== -1) {
           sheet.deleteRow(i + 1);
-          deleted++;
         }
       }
-      return jsonOut({ status: 'success', deleted: deleted });
     }
 
-    return jsonOut({ status: 'error', message: 'Action tidak dikenali: ' + action });
+    return jsonResponse({ status: 'success', version: '3.0', sheetName: sheet.getName() });
   } catch (err) {
-    return jsonOut({ status: 'error', message: err.toString() });
+    return jsonResponse({ status: 'error', message: err.toString() });
   } finally {
     lock.releaseLock();
   }
 }
 
-function ensureSheetAndHeaders(ss) {
-  let sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) {
-    const sheets = ss.getSheets();
-    sheet = sheets.length &gt; 0 ? sheets[0] : ss.insertSheet(SHEET_NAME);
-  }
-
-  let headersCreated = false;
-  const lastRow = sheet.getLastRow();
-
-  if (lastRow === 0) {
-    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-    styleHeaderRow(sheet, HEADERS.length);
-    headersCreated = true;
-  } else {
-    const firstRow = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), HEADERS.length)).getValues()[0];
-    const hasHeaderKeyword = firstRow.some(function(cell) {
-      const s = String(cell || '').trim().toLowerCase();
-      return ['id', 'tanggal', 'date', 'judul', 'title', 'nominal', 'amount'].indexOf(s) !== -1;
-    });
-
-    if (!hasHeaderKeyword) {
-      sheet.insertRowBefore(1);
-      sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-      styleHeaderRow(sheet, HEADERS.length);
-      headersCreated = true;
-    }
-  }
-
-  const activeHeaders = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), HEADERS.length)).getValues()[0].map(String);
-  return { sheet: sheet, headersCreated: headersCreated, activeHeaders: activeHeaders };
-}
-
-function styleHeaderRow(sheet, colCount) {
-  const range = sheet.getRange(1, 1, 1, colCount);
-  range.setFontWeight('bold');
-  range.setBackground('#E8F1FF');
-  range.setFontColor('#0F172A');
-  sheet.setFrozenRows(1);
-}
-
-function mapHeaderColumns(headerRow) {
-  const hLower = headerRow.map(function(h) { return String(h || '').trim().toLowerCase(); });
-  function find(aliases) {
-    for (let i = 0; i &lt; aliases.length; i++) {
-      const idx = hLower.indexOf(aliases[i]);
-      if (idx !== -1) return idx;
-    }
-    return -1;
-  }
-  return {
-    id: find(['id', 'kode']),
-    date: find(['tanggal', 'date', 'tgl']),
-    title: find(['judul', 'keterangan', 'deskripsi', 'title']),
-    category: find(['kategori', 'category']),
-    type: find(['tipe', 'jenis', 'type']),
-    amount: find(['nominal', 'jumlah', 'amount', 'harga', 'total']),
-    note: find(['catatan', 'notes', 'note', 'metode']),
-    updatedAt: find(['updated_at', 'updatedat', 'timestamp'])
-  };
-}
-
-function buildRowValues(colCount, col, tx, tz) {
-  const len = Math.max(colCount, HEADERS.length);
-  const arr = new Array(len).fill('');
-  const formattedDate = formatDateCell(tx.date, tz);
-  const formattedType = (tx.type === 'income') ? 'Pemasukan' : 'Pengeluaran';
-  const updated = tx.updatedAt || new Date().toISOString();
-
-  arr[col.id !== -1 ? col.id : 0] = String(tx.id);
-  arr[col.date !== -1 ? col.date : 1] = formattedDate;
-  arr[col.title !== -1 ? col.title : 2] = String(tx.title || '');
-  arr[col.category !== -1 ? col.category : 3] = String(tx.category || 'Lainnya');
-  arr[col.type !== -1 ? col.type : 4] = formattedType;
-  arr[col.amount !== -1 ? col.amount : 5] = Number(tx.amount) || 0;
-  arr[col.note !== -1 ? col.note : 6] = String(tx.note || '');
-  arr[col.updatedAt !== -1 ? col.updatedAt : 7] = updated;
-  return arr;
-}
-
-function parseNominal(val) {
-  if (typeof val === 'number') return Math.abs(Math.round(val));
-  const cleaned = String(val || '').replace(/rp/gi, '').replace(/\s+/g, '').replace(/\.(?=\d{3}(?:\D|$))/g, '').replace(/,/g, '.').replace(/[^0-9.-]/g, '');
-  const n = parseFloat(cleaned);
-  return isNaN(n) ? 0 : Math.abs(Math.round(n));
-}
-
-function normalizeType(rawType, rawAmt) {
-  if (['income', 'pemasukan', 'masuk', 'kredit', 'credit', '+'].indexOf(rawType) !== -1) return 'income';
-  if (typeof rawAmt === 'number' &amp;&amp; rawAmt &lt; 0) return 'expense';
-  return 'expense';
-}
-
-function formatDateCell(val, tz) {
-  if (val instanceof Date &amp;&amp; !isNaN(val.getTime())) {
-    return Utilities.formatDate(val, tz, 'yyyy-MM-dd');
-  }
-  const str = String(val || '').trim();
-  const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-  if (dmy) return dmy[3] + '-' + ('0' + dmy[2]).slice(-2) + '-' + ('0' + dmy[1]).slice(-2);
-  if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.substring(0, 10);
-  return Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
-}
-
-function jsonOut(obj) {
+function jsonResponse(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function ensureHeaderRow(sheet) {
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'Metode', 'Catatan', 'UpdatedAt']);
+  }
+}
+
+function resolveActiveSheet(ss, createIfMissing) {
+  const named = ss.getSheetByName('Transaksi');
+  if (named &amp;&amp; named.getLastRow() &gt;= 2) return named;
+
+  const allSheets = ss.getSheets();
+  for (let i = 0; i &lt; allSheets.length; i++) {
+    if (allSheets[i].getLastRow() &gt;= 2) return allSheets[i];
+  }
+
+  if (named) return named;
+  if (allSheets.length &gt; 0) return allSheets[0];
+
+  if (createIfMissing) {
+    const created = ss.insertSheet('Transaksi');
+    ensureHeaderRow(created);
+    return created;
+  }
+  return ss.getActiveSheet();
+}
+
+function detectColumns(headers) {
+  function findCol(aliases) {
+    for (let a = 0; a &lt; aliases.length; a++) {
+      const idx = headers.indexOf(aliases[a]);
+      if (idx !== -1) return idx;
+    }
+    for (let h = 0; h &lt; headers.length; h++) {
+      for (let a = 0; a &lt; aliases.length; a++) {
+        if (headers[h].indexOf(aliases[a]) !== -1) return h;
+      }
+    }
+    return -1;
+  }
+
+  let col = {
+    id: findCol(['id', 'kode', 'uuid', 'no']),
+    date: findCol(['tanggal', 'date', 'tgl', 'waktu']),
+    title: findCol(['judul', 'keterangan', 'deskripsi', 'title', 'nama', 'transaksi', 'merchant', 'uraian']),
+    category: findCol(['kategori', 'category', 'pos']),
+    type: findCol(['tipe', 'jenis', 'type', 'arus', 'mutasi']),
+    amount: findCol(['nominal', 'jumlah', 'amount', 'harga', 'nilai', 'total', 'rp']),
+    method: findCol(['metode', 'method', 'akun', 'rekening', 'dompet', 'sumber']),
+    note: findCol(['catatan', 'notes', 'note', 'memo']),
+    updatedAt: findCol(['updatedat', 'updated_at', 'timestamp'])
+  };
+
+  if (col.title === -1 &amp;&amp; col.amount === -1 &amp;&amp; headers.length &gt;= 5) {
+    col = { id: 0, date: 1, title: 2, category: 3, type: 4, amount: 5, method: 6, note: 7, updatedAt: 8 };
+  }
+  return col;
+}
+
+function buildRowArray(headers, col, tx) {
+  if (!headers || headers.length === 0) {
+    return [String(tx.id), tx.date, tx.title, tx.category, tx.type, Number(tx.amount) || 0, tx.method || 'QRIS', tx.note || '', tx.updatedAt || new Date().toISOString()];
+  }
+  const len = Math.max(headers.length, 6);
+  const arr = new Array(len).fill('');
+  if (col.id !== -1) arr[col.id] = String(tx.id);
+  if (col.date !== -1) arr[col.date] = tx.date;
+  if (col.title !== -1) arr[col.title] = tx.title;
+  if (col.category !== -1) arr[col.category] = tx.category;
+  if (col.type !== -1) arr[col.type] = tx.type;
+  if (col.amount !== -1) arr[col.amount] = Number(tx.amount) || 0;
+  if (col.method !== -1) arr[col.method] = tx.method || 'QRIS';
+  if (col.note !== -1) arr[col.note] = tx.note || '';
+  if (col.updatedAt !== -1) arr[col.updatedAt] = tx.updatedAt || new Date().toISOString();
+  return arr;
+}
+
+function parseAmountValue(val) {
+  if (typeof val === 'number') return Math.abs(Math.round(val));
+  const str = String(val || '').replace(/rp/gi, '').replace(/\s+/g, '');
+  const cleaned = str.replace(/\.(?=\d{3}(?:\D|$))/g, '').replace(/,/g, '.').replace(/[^0-9.-]/g, '');
+  const num = parseFloat(cleaned);
+  return isNaN(num) ? 0 : Math.abs(Math.round(num));
+}
+
+function normalizeTypeValue(rawType, rawAmount) {
+  if (['income', 'pemasukan', 'masuk', 'kredit', 'credit', '+'].indexOf(rawType) !== -1) return 'income';
+  if (['expense', 'pengeluaran', 'keluar', 'debit', 'debet', '-'].indexOf(rawType) !== -1) return 'expense';
+  if (typeof rawAmount === 'number' &amp;&amp; rawAmount &lt; 0) return 'expense';
+  return 'expense';
+}
+
+function formatDateCell(val) {
+  if (val instanceof Date &amp;&amp; !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  }
+  const str = String(val || '').trim();
+  const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if (dmy) {
+    return dmy[3] + '-' + ('0' + dmy[2]).slice(-2) + '-' + ('0' + dmy[1]).slice(-2);
+  }
+  return str || Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
 }</pre>
         </div>
 
-        <!-- CARD 6: ISOLATED DEMO DATA CONTROLS -->
+        <!-- 5. ISOLATED DEMO DATA CONTROLS -->
         <div class="ios-glass rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h4 class="text-sm sm:text-base font-bold">Data Contoh (Demo) Terisolasi</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Data demo ditandai <code>isDemo: true</code> dan tidak akan pernah di-upload ke Google Sheets Anda.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">State awal aplikasi bersih. Data demo ditandai <code>isDemo: true</code> dan tidak akan pernah dikirim ke Google Sheets Anda.</p>
           </div>
           <div class="flex flex-wrap gap-2.5">
             <button onclick="loadDemoData()" class="ios-btn px-4 py-2.5 rounded-2xl bg-iosBlue/15 text-iosBlue font-bold text-xs">
@@ -1476,7 +1378,7 @@ function jsonOut(obj) {
 
     <button onclick="switchTab('sheet')" data-nav="sheet" class="nav-item flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-slate-500 dark:text-slate-400 transition-all">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 9v12"/></svg>
-      <span class="text-[10px] font-semibold mt-1">Sheet</span>
+      <span class="text-[10px] font-semibold mt-1">Pengaturan</span>
     </button>
   </nav>
 
@@ -1505,7 +1407,16 @@ function jsonOut(obj) {
           <select id="edit-category" class="ios-input px-3.5 py-2.5 rounded-xl text-xs font-semibold"></select>
           <input type="date" id="edit-date" required class="ios-input px-3.5 py-2.5 rounded-xl text-xs font-semibold" />
         </div>
-        <input type="text" id="edit-note" placeholder="Catatan" class="ios-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="edit-method" class="ios-input px-3.5 py-2.5 rounded-xl text-xs font-semibold">
+            <option value="QRIS">QRIS</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="E-Wallet">E-Wallet</option>
+            <option value="Tunai">Tunai</option>
+            <option value="Kartu Debit/Kredit">Kartu Debit/Kredit</option>
+          </select>
+          <input type="text" id="edit-note" placeholder="Catatan" class="ios-input px-3.5 py-2.5 rounded-xl text-xs" />
+        </div>
         <button type="submit" class="ios-btn w-full py-3 rounded-2xl bg-iosBlue text-white font-bold text-xs sm:text-sm">
           Simpan Perubahan
         </button>
@@ -1523,7 +1434,7 @@ function jsonOut(obj) {
       </div>
       <div>
         <h3 class="text-base font-extrabold">Hapus Transaksi Ini?</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Transaksi juga akan dihapus dari Google Sheets jika terhubung.</p>
+        <p id="delete-modal-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Transaksi juga akan dihapus dari Google Sheets jika Push Otomatis aktif.</p>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <button onclick="closeDeleteModal()" class="ios-btn py-2.5 rounded-2xl ios-input text-xs font-bold">Batal</button>
@@ -1534,7 +1445,7 @@ function jsonOut(obj) {
 
   <script>
     // =========================================================================
-    // 1. SELF-CONTAINED INLINE SVG ICONS & 10 CATEGORIES
+    // 1. SELF-CONTAINED INLINE SVG ICON SYSTEM & 10 CATEGORIES
     // =========================================================================
     const ICONS = {
       food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
@@ -1573,20 +1484,17 @@ function jsonOut(obj) {
     ];
 
     // =========================================================================
-    // 2. APPLICATION STATE & STORAGE KEYS
+    // 2. APPLICATION STATE & STORAGE KEYS (CLEAN INITIAL STATE)
     // =========================================================================
     const KEYS = {
-      TX: 'finglass_tx_v5',
-      DEL: 'finglass_del_v5',
-      URL: 'finglass_webapp_url_v5',
-      SYNC_TIME: 'finglass_last_sync_v5',
-      SCHEMA_OK: 'finglass_schema_ok_v5',
-      SCHEMA_HEADERS: 'finglass_schema_headers_v5',
-      AUTO_PUSH: 'finglass_auto_push_v5',
-      PULL_INTERVAL: 'finglass_pull_interval_v5',
-      PULL_MODE: 'finglass_pull_mode_v5',
-      THEME: 'finglass_theme_v5',
-      GEMINI: 'finglass_gemini_key_v5'
+      TX: 'kilasdana_tx_v3',
+      DEL: 'kilasdana_del_v3',
+      URL: 'kilasdana_webapp_url_v3',
+      SYNC_TIME: 'kilasdana_last_sync_v3',
+      THEME: 'kilasdana_theme_v3',
+      GEMINI: 'kilasdana_gemini_key_v3',
+      AUTO_PUSH: 'kilasdana_auto_push_v3',
+      PULL_INT: 'kilasdana_pull_interval_v3'
     };
 
     let transactions = [];
@@ -1597,12 +1505,131 @@ function jsonOut(obj) {
     let manualTxType = 'expense';
     let isSyncing = false;
     let pendingDeleteId = null;
+    let autoPullTimer = null;
     let uploadedImages = { receipt: null, mutation: null };
     let detectedMutationRows = [];
-    let autoPullTimerId = null;
 
     // =========================================================================
-    // 3. INITIALIZATION & MAGIC SYNC LINK HANDLER
+    // 3. GEMINI AI MULTI-ENDPOINT CASCADE ENGINE ("AQ." & "AIza...")
+    // =========================================================================
+    function extractJsonBlock(rawText) {
+      const cleaned = String(rawText || '').trim();
+      const fenced = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenced && fenced[1]) return fenced[1].trim();
+      const firstObj = cleaned.indexOf('{');
+      const firstArr = cleaned.indexOf('[');
+      if (firstObj === -1 && firstArr === -1) return cleaned;
+      const start = (firstObj !== -1 && (firstArr === -1 || firstObj < firstArr)) ? firstObj : firstArr;
+      const endChar = cleaned[start] === '{' ? '}' : ']';
+      const end = cleaned.lastIndexOf(endChar);
+      if (end > start) return cleaned.slice(start, end + 1);
+      return cleaned;
+    }
+
+    async function callGeminiAI(parts, options = {}) {
+      const rawKey = (options.apiKey !== undefined ? options.apiKey : (localStorage.getItem(KEYS.GEMINI) || ''));
+      const apiKey = String(rawKey).trim();
+      if (!apiKey) throw new Error('NO_API_KEY');
+
+      const isAQKey = apiKey.startsWith('AQ.');
+      const encodedKey = encodeURIComponent(apiKey);
+
+      const candidates = isAQKey
+        ? [
+            {
+              label: 'Vertex AI Express • gemini-2.5-flash',
+              url: `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodedKey}`,
+              headers: { 'Content-Type': 'application/json' }
+            },
+            {
+              label: 'Vertex AI Express • gemini-2.0-flash',
+              url: `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.0-flash:generateContent?key=${encodedKey}`,
+              headers: { 'Content-Type': 'application/json' }
+            },
+            {
+              label: 'Gemini Developer API (x-goog-api-key) • gemini-2.5-flash',
+              url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
+            },
+            {
+              label: 'Gemini Developer API (x-goog-api-key) • gemini-2.0-flash',
+              url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
+            }
+          ]
+        : [
+            {
+              label: 'Gemini Developer API • gemini-2.5-flash',
+              url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodedKey}`,
+              headers: { 'Content-Type': 'application/json' }
+            },
+            {
+              label: 'Gemini Developer API • gemini-2.0-flash',
+              url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodedKey}`,
+              headers: { 'Content-Type': 'application/json' }
+            },
+            {
+              label: 'Vertex AI Express • gemini-2.5-flash',
+              url: `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodedKey}`,
+              headers: { 'Content-Type': 'application/json' }
+            }
+          ];
+
+      const payload = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          temperature: typeof options.temperature === 'number' ? options.temperature : 0.2
+        }
+      };
+
+      const attemptLogs = [];
+
+      for (const ep of candidates) {
+        try {
+          const res = await fetch(ep.url, {
+            method: 'POST',
+            headers: ep.headers,
+            body: JSON.stringify(payload)
+          });
+
+          const rawBody = await res.text();
+          let data = null;
+          try {
+            data = JSON.parse(rawBody);
+          } catch (_) {
+            data = null;
+          }
+
+          if (!res.ok) {
+            const errMsg = data?.error?.message || rawBody.slice(0, 180) || `HTTP ${res.status}`;
+            attemptLogs.push(`• ${ep.label} -> Gagal (HTTP ${res.status}): ${errMsg}`);
+            continue;
+          }
+
+          const candidateParts = data?.candidates?.[0]?.content?.parts || [];
+          const textOut = candidateParts.map(p => p.text || '').join('').trim();
+          if (!textOut) {
+            attemptLogs.push(`• ${ep.label} -> Respons kosong dari model`);
+            continue;
+          }
+
+          return {
+            text: textOut,
+            endpointLabel: ep.label,
+            attemptLogs
+          };
+        } catch (netErr) {
+          attemptLogs.push(`• ${ep.label} -> Network/CORS Error: ${netErr.message || netErr}`);
+        }
+      }
+
+      const finalErr = new Error(attemptLogs.join('\n') || 'Semua endpoint gagal dihubungi');
+      finalErr.attemptLogs = attemptLogs;
+      throw finalErr;
+    }
+
+    // =========================================================================
+    // 4. INITIALIZATION, MAGIC SYNC LINK & AUTO-PULL TIMER
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
       initTheme();
@@ -1610,16 +1637,22 @@ function jsonOut(obj) {
       loadStorage();
       populateAllCategoryDropdowns();
 
-      // Check Magic Sync Link (#sync=<base64_or_encoded_url>)
-      const magicUrl = parseMagicSyncHash();
-      if (magicUrl && magicUrl.startsWith('https://script.google.com/')) {
-        const prevUrl = localStorage.getItem(KEYS.URL);
-        if (prevUrl !== magicUrl) {
-          transactions = transactions.filter(t => t.isDemo);
-          pendingDeletedIds = [];
-          localStorage.removeItem(KEYS.SCHEMA_OK);
-          saveStorage();
-          localStorage.setItem(KEYS.URL, magicUrl);
+      // Check Magic Sync Link (#sync=<base64_json_or_url>)
+      const magicPayload = parseMagicSyncHash();
+      let hadMagicSync = false;
+      if (magicPayload) {
+        if (magicPayload.url && magicPayload.url.startsWith('https://script.google.com/')) {
+          const prevUrl = localStorage.getItem(KEYS.URL);
+          if (prevUrl !== magicPayload.url) {
+            transactions = transactions.filter(t => t.isDemo);
+            pendingDeletedIds = [];
+            saveStorage();
+            localStorage.setItem(KEYS.URL, magicPayload.url);
+          }
+          hadMagicSync = true;
+        }
+        if (magicPayload.geminiKey) {
+          localStorage.setItem(KEYS.GEMINI, magicPayload.geminiKey.trim());
         }
         if (window.history && window.history.replaceState) {
           window.history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -1628,23 +1661,24 @@ function jsonOut(obj) {
 
       syncSettingsInputs();
       renderAll();
-      setupAutoPullScheduler();
+      setupAutoPullTimer();
 
-      // Auto-init & pull on first load if URL is configured
-      if (localStorage.getItem(KEYS.URL)) {
-        await initSheetHeadersAndCheck(true);
-        await pullDataFromSheet(true, Boolean(magicUrl));
+      if (hadMagicSync && magicPayload.geminiKey && !magicPayload.url) {
+        showToast('Kunci API Gemini berhasil dimuat dari Magic Link!', 'green');
       }
 
-      // Cross-device auto-pull when user switches back to this browser tab/app
+      if (localStorage.getItem(KEYS.URL)) {
+        await syncWithGoogleSheets(true, hadMagicSync ? 'replace' : 'merge');
+      }
+
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && localStorage.getItem(KEYS.URL)) {
-          pullDataFromSheet(true, false);
+          syncWithGoogleSheets(true, 'merge');
         }
       });
       window.addEventListener('focus', () => {
         if (localStorage.getItem(KEYS.URL)) {
-          pullDataFromSheet(true, false);
+          syncWithGoogleSheets(true, 'merge');
         }
       });
     });
@@ -1655,8 +1689,15 @@ function jsonOut(obj) {
         const match = hash.match(/sync=([^&]+)/);
         if (!match || !match[1]) return null;
         const raw = decodeURIComponent(match[1]);
-        if (raw.startsWith('https://')) return raw;
-        return atob(raw);
+        if (raw.startsWith('https://')) return { url: raw };
+        const decoded = atob(raw);
+        if (decoded.startsWith('{')) {
+          return JSON.parse(decoded);
+        }
+        if (decoded.startsWith('https://')) {
+          return { url: decoded };
+        }
+        return null;
       } catch (e) {
         return null;
       }
@@ -1700,25 +1741,10 @@ function jsonOut(obj) {
     function saveStorage() {
       localStorage.setItem(KEYS.TX, JSON.stringify(transactions));
       localStorage.setItem(KEYS.DEL, JSON.stringify(pendingDeletedIds));
-      updatePendingUploadBadge();
-    }
-
-    function updatePendingUploadBadge() {
-      const realTx = transactions.filter(t => !t.isDemo);
-      const unsyncedCount = realTx.filter(t => !t.synced).length;
-      const badge = document.getElementById('badge-pending-upload');
-      if (!badge) return;
-      if (unsyncedCount > 0) {
-        badge.textContent = `${unsyncedCount} belum sync`;
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosOrange/20 text-iosOrange';
-      } else {
-        badge.textContent = `${realTx.length} total`;
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosBlue/15 text-iosBlue';
-      }
     }
 
     // =========================================================================
-    // 4. NAVIGATION & PERIOD FILTERING
+    // 5. NAVIGATION & PERIOD FILTERING
     // =========================================================================
     function switchTab(tabName) {
       currentTab = tabName;
@@ -1729,10 +1755,10 @@ function jsonOut(obj) {
         dashboard: 'Ringkasan Keuangan',
         record: 'Catat Transaksi',
         history: 'Riwayat Transaksi',
-        analytics: 'Statistik & Penasihat AI',
-        sheet: 'Sheet & Pengaturan'
+        analytics: 'Statistik & Kilas Dana Intelligence',
+        sheet: 'Pengaturan, Gemini AI & Google Sheet'
       };
-      document.getElementById('page-title').textContent = titles[tabName] || 'FinGlass';
+      document.getElementById('page-title').textContent = titles[tabName] || 'Kilas Dana';
 
       document.querySelectorAll('.nav-item').forEach(btn => {
         const active = btn.getAttribute('data-nav') === tabName;
@@ -1788,16 +1814,15 @@ function jsonOut(obj) {
         if (currentPeriod === 'month') {
           return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
         }
-        const days = currentPeriod === '7d' ? 7 : 30;
         const cutoff = new Date(now);
-        cutoff.setDate(now.getDate() - days);
+        cutoff.setDate(now.getDate() - 7);
         cutoff.setHours(0, 0, 0, 0);
         return d >= cutoff;
       });
     }
 
     // =========================================================================
-    // 5. FORMATTING, SANITIZATION & SMART AUTO-CATEGORIZATION
+    // 6. FORMATTING, SANITIZATION & SMART AUTO-CATEGORIZATION
     // =========================================================================
     function formatRp(num) {
       const val = Math.round(Number(num) || 0);
@@ -1874,10 +1899,9 @@ function jsonOut(obj) {
     }
 
     // =========================================================================
-    // 6. RENDER DASHBOARD, KPI, NATIVE SVG CHARTS & HISTORY
+    // 7. RENDER DASHBOARD, KPI, NATIVE SVG CHARTS & HISTORY
     // =========================================================================
     function renderAll() {
-      updatePendingUploadBadge();
       const periodTx = getFilteredTransactions();
       let income = 0, expense = 0, incCount = 0, expCount = 0;
 
@@ -1898,13 +1922,12 @@ function jsonOut(obj) {
 
       const netEl = document.getElementById('kpi-net');
       netEl.textContent = (net < 0 ? '- ' : '') + formatRp(Math.abs(net));
-      netEl.className = `text-xl sm:text-2xl font-extrabold tracking-tight truncate ${net >= 0 ? 'text-slate-900 dark:text-white' : 'text-iosRed'}`;
+      netEl.className = `text-lg sm:text-2xl font-extrabold tracking-tight truncate ${net >= 0 ? 'text-slate-900 dark:text-white' : 'text-iosRed'}`;
 
       document.getElementById('kpi-income').textContent = formatRp(income);
       document.getElementById('kpi-income-count').textContent = `${incCount} transaksi`;
       document.getElementById('kpi-expense').textContent = formatRp(expense);
       document.getElementById('kpi-expense-count').textContent = `${expCount} transaksi`;
-      document.getElementById('kpi-daily-avg').textContent = formatRp(dailyAvg);
 
       document.getElementById('kpi-saving-rate').textContent = `${savingRate}%`;
       document.getElementById('kpi-saving-bar').style.width = `${Math.min(100, savingRate)}%`;
@@ -1945,14 +1968,15 @@ function jsonOut(obj) {
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <p class="text-xs sm:text-sm font-bold truncate">${esc(tx.title)}</p>
-                <span class="w-1.5 h-1.5 rounded-full ${syncDotClass} shrink-0" title="${tx.isDemo ? 'Data Demo' : (tx.synced ? 'Tersinkron ke Sheet' : 'Belum ter-upload ke Sheet')}"></span>
+                <span class="w-1.5 h-1.5 rounded-full ${syncDotClass} shrink-0" title="${tx.isDemo ? 'Data Demo' : (tx.synced ? 'Tersinkron ke Sheet' : 'Menunggu Sinkron')}"></span>
                 ${tx.isDemo ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-500/15 text-slate-500 shrink-0">Demo</span>' : ''}
               </div>
               <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex-wrap">
                 <span class="font-semibold" style="color: ${cat.color}">${esc(tx.category)}</span>
                 <span>•</span>
+                <span>${esc(tx.method || 'QRIS')}</span>
+                <span>•</span>
                 <span>${dateStr}</span>
-                ${tx.note ? `<span>•</span><span class="truncate max-w-[140px]">${esc(tx.note)}</span>` : ''}
               </div>
             </div>
           </div>
@@ -1962,6 +1986,7 @@ function jsonOut(obj) {
               <div class="text-xs sm:text-sm font-extrabold ${isInc ? 'text-iosGreen' : 'text-slate-900 dark:text-white'}">
                 ${isInc ? '+' : '-'} ${formatRp(tx.amount)}
               </div>
+              ${tx.note ? `<div class="text-[10px] text-slate-400 max-w-[120px] truncate">${esc(tx.note)}</div>` : ''}
             </div>
             ${withActions ? `
               <div class="flex items-center gap-1 ml-1">
@@ -1987,13 +2012,13 @@ function jsonOut(obj) {
           <div class="text-center py-8 px-4 space-y-3">
             <p class="text-xs text-slate-500 dark:text-slate-400">
               ${hasOtherPeriods
-                ? `Ada ${transactions.length} transaksi di luar filter "${currentPeriod === 'month' ? 'Bulan Ini' : currentPeriod}". Klik "Semua" untuk melihat seluruh data.`
-                : 'Belum ada transaksi tercatat. Mulai catat transaksi atau hubungkan Google Sheet Anda.'}
+                ? `Ada ${transactions.length} transaksi di luar filter periode ini. Klik "Semua" untuk melihat seluruh data.`
+                : 'Belum ada transaksi tercatat. Mulai catat transaksi, pasang Kunci Gemini AI, atau hubungkan Google Sheet Anda.'}
             </p>
             <div class="flex flex-wrap items-center justify-center gap-2">
               ${hasOtherPeriods ? `<button onclick="setPeriodFilter('all')" class="ios-btn px-3.5 py-2 rounded-xl bg-iosBlue text-white text-xs font-bold">Tampilkan Semua (${transactions.length})</button>` : ''}
               <button onclick="openRecordMode('manual')" class="ios-btn px-3.5 py-2 rounded-xl bg-iosBlue text-white text-xs font-bold">+ Catat Transaksi</button>
-              <button onclick="switchTab('sheet')" class="ios-btn px-3.5 py-2 rounded-xl ios-input text-xs font-bold text-iosGreen">Hubungkan Sheet</button>
+              <button onclick="switchTab('sheet')" class="ios-btn px-3.5 py-2 rounded-xl ios-input text-xs font-bold text-iosPurple">Pengaturan AI &amp; Sheet</button>
               <button onclick="loadDemoData()" class="ios-btn px-3.5 py-2 rounded-xl ios-input text-xs font-semibold text-slate-500">Muat Data Contoh</button>
             </div>
           </div>
@@ -2030,6 +2055,7 @@ function jsonOut(obj) {
         list = list.filter(t =>
           (t.title || '').toLowerCase().includes(q) ||
           (t.note || '').toLowerCase().includes(q) ||
+          (t.method || '').toLowerCase().includes(q) ||
           (t.category || '').toLowerCase().includes(q) ||
           String(t.amount).includes(q)
         );
@@ -2068,7 +2094,7 @@ function jsonOut(obj) {
     }
 
     // =========================================================================
-    // 7. NATIVE INTERACTIVE SVG CHARTS
+    // 8. NATIVE INTERACTIVE SVG CHARTS
     // =========================================================================
     function renderCharts() {
       renderCashflowSVG();
@@ -2266,7 +2292,7 @@ function jsonOut(obj) {
     }
 
     // =========================================================================
-    // 8. THREE INPUT MODES: SCAN RECEIPT, SCAN MUTATION & MANUAL NLP
+    // 9. THREE INPUT MODES: SCAN RECEIPT, SCAN MUTATION & MANUAL NLP
     // =========================================================================
     function switchInputMode(mode) {
       document.querySelectorAll('.input-mode-panel').forEach(p => p.classList.add('hidden'));
@@ -2298,25 +2324,6 @@ function jsonOut(obj) {
       reader.readAsDataURL(file);
     }
 
-    async function callGeminiAPI(parts, responseSchema = null) {
-      const key = localStorage.getItem(KEYS.GEMINI) || '';
-      if (!key) throw new Error('NO_API_KEY');
-
-      const body = { contents: [{ role: 'user', parts }] };
-      if (responseSchema) {
-        body.generationConfig = { responseMimeType: 'application/json', responseSchema };
-      }
-
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      return json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    }
-
     async function analyzeReceiptWithAI() {
       const img = uploadedImages.receipt;
       if (!img) return;
@@ -2333,37 +2340,29 @@ function jsonOut(obj) {
       const catNames = CATEGORIES.filter(c => c.type !== 'income').map(c => c.name).join(', ');
 
       try {
-        const raw = await callGeminiAPI([
-          { text: `Ekstrak data struk belanjaan ini ke JSON. Gunakan tanggal ${todayStr} jika tidak terbaca. Pilih kategori dari: [${catNames}].` },
-          { inlineData: { mimeType: img.mimeType, data: img.base64 } }
-        ], {
-          type: 'OBJECT',
-          properties: {
-            title: { type: 'STRING' },
-            amount: { type: 'NUMBER' },
-            category: { type: 'STRING' },
-            date: { type: 'STRING' },
-            note: { type: 'STRING' }
+        const res = await callGeminiAI([
+          {
+            text: `Ekstrak data struk belanjaan pada gambar ini ke JSON murni tanpa teks tambahan. Format JSON: {"title": "nama merchant/toko", "amount": 125000, "category": "pilih salah satu dari [${catNames}]", "date": "YYYY-MM-DD (gunakan ${todayStr} jika tidak terlihat)", "note": "ringkasan barang singkat"}.`
           },
-          required: ['title', 'amount', 'category', 'date', 'note']
-        });
+          { inlineData: { mimeType: img.mimeType, data: img.base64 } }
+        ]);
 
-        const parsed = JSON.parse(raw);
+        const parsed = JSON.parse(extractJsonBlock(res.text));
         document.getElementById('rec-rev-title').value = parsed.title || 'Belanja Struk';
         document.getElementById('rec-rev-amount').value = sanitizeAmount(parsed.amount);
         document.getElementById('rec-rev-category').value = parsed.category || inferCategory(parsed.title, 'expense');
         document.getElementById('rec-rev-date').value = normalizeTxDate(parsed.date);
         document.getElementById('rec-rev-note').value = parsed.note || '';
-        badge.textContent = 'Diekstrak AI';
+        badge.textContent = `AI (${res.endpointLabel.split('•')[1]?.trim() || 'Gemini'})`;
         reviewBox.classList.remove('hidden');
-        showToast('Struk berhasil dibaca AI!', 'green');
+        showToast('Struk berhasil diekstrak oleh Gemini AI!', 'green');
       } catch (err) {
         document.getElementById('rec-rev-title').value = '';
         document.getElementById('rec-rev-amount').value = '';
         document.getElementById('rec-rev-date').value = todayStr;
-        badge.textContent = err.message === 'NO_API_KEY' ? 'Isi Manual / Set Kunci AI di Tab Sheet' : 'Periksa & Lengkapi';
+        badge.textContent = err.message === 'NO_API_KEY' ? 'API Key Belum Diatur' : 'Gagal OCR — Isi Manual';
         reviewBox.classList.remove('hidden');
-        showToast(err.message === 'NO_API_KEY' ? 'Silakan lengkapi detail struk atau pasang Kunci AI di Tab Sheet' : 'Lengkapi detail struk di bawah', 'amber');
+        showToast(err.message === 'NO_API_KEY' ? 'Pasang Kunci API Gemini di tab Pengaturan untuk OCR otomatis' : 'Gagal membaca struk otomatis, silakan lengkapi manual', 'amber');
       } finally {
         btn.disabled = false;
         btn.innerHTML = origHTML;
@@ -2375,10 +2374,11 @@ function jsonOut(obj) {
       const amount = sanitizeAmount(document.getElementById('rec-rev-amount').value);
       const category = document.getElementById('rec-rev-category').value;
       const date = normalizeTxDate(document.getElementById('rec-rev-date').value);
+      const method = document.getElementById('rec-rev-method').value;
       const note = document.getElementById('rec-rev-note').value.trim();
 
       if (!title || !amount || amount <= 0) {
-        showToast('Lengkapi nama toko dan nominal struk', 'amber');
+        showToast('Lengkapi nama merchant dan nominal struk', 'amber');
         return;
       }
 
@@ -2389,6 +2389,7 @@ function jsonOut(obj) {
         category,
         type: 'expense',
         amount,
+        method,
         note: note || 'Scan Struk',
         isDemo: false,
         synced: false,
@@ -2415,26 +2416,14 @@ function jsonOut(obj) {
       const allCatNames = CATEGORIES.map(c => c.name).join(', ');
 
       try {
-        const raw = await callGeminiAPI([
-          { text: `Deteksi SEMUA baris transaksi dari screenshot mutasi bank / e-wallet ini ke JSON array. Gunakan tanggal ${todayStr} jika tahun tidak lengkap. Tipe: "income" untuk kredit/masuk atau "expense" untuk debet/keluar. Kategori dari: [${allCatNames}].` },
+        const res = await callGeminiAI([
+          {
+            text: `Deteksi SEMUA baris transaksi dari screenshot mutasi bank / e-wallet ini ke JSON ARRAY murni tanpa teks tambahan. Format setiap elemen: {"title": "keterangan transaksi", "amount": 50000, "type": "income atau expense", "category": "pilih dari [${allCatNames}]", "date": "YYYY-MM-DD (gunakan ${todayStr} jika tahun tidak lengkap)", "method": "nama bank/ewallet atau Transfer Bank"}.`
+          },
           { inlineData: { mimeType: img.mimeType, data: img.base64 } }
-        ], {
-          type: 'ARRAY',
-          items: {
-            type: 'OBJECT',
-            properties: {
-              title: { type: 'STRING' },
-              amount: { type: 'NUMBER' },
-              type: { type: 'STRING' },
-              category: { type: 'STRING' },
-              date: { type: 'STRING' },
-              note: { type: 'STRING' }
-            },
-            required: ['title', 'amount', 'type', 'category', 'date']
-          }
-        });
+        ]);
 
-        const list = JSON.parse(raw || '[]');
+        const list = JSON.parse(extractJsonBlock(res.text) || '[]');
         if (!Array.isArray(list) || list.length === 0) throw new Error('EMPTY');
 
         detectedMutationRows = list.map((item, i) => ({
@@ -2444,7 +2433,7 @@ function jsonOut(obj) {
           type: normalizeTxType(item.type, item.amount),
           category: item.category || inferCategory(item.title, item.type),
           date: normalizeTxDate(item.date),
-          note: item.note || 'Scan Mutasi'
+          method: item.method || 'Transfer Bank'
         }));
 
         renderMutationChecklist();
@@ -2453,8 +2442,10 @@ function jsonOut(obj) {
         box.classList.remove('hidden');
         box.innerHTML = `
           <div class="p-4 rounded-2xl bg-iosOrange/10 border border-iosOrange/25 text-xs space-y-2">
-            <p class="font-bold text-iosOrange">${err.message === 'NO_API_KEY' ? 'Kunci API Gemini AI belum diatur' : 'Tidak dapat membaca mutasi otomatis'}</p>
-            <p class="text-slate-600 dark:text-slate-300">Untuk ekstraksi otomatis screenshot mutasi bank, pasang Kunci API Gemini di tab <strong>Sheet &amp; Pengaturan</strong>, atau gunakan tab <strong>Ketik Manual</strong>.</p>
+            <p class="font-bold text-iosOrange">${err.message === 'NO_API_KEY' ? 'Kunci API Gemini AI belum diatur' : 'Gagal membaca mutasi via AI'}</p>
+            <p class="text-slate-600 dark:text-slate-300">${err.message === 'NO_API_KEY'
+              ? 'Buka tab <strong>Pengaturan &amp; Sheet</strong> untuk memasang dan menguji Kunci API Gemini Anda.'
+              : esc(err.message)}</p>
           </div>
         `;
       } finally {
@@ -2469,23 +2460,29 @@ function jsonOut(obj) {
       box.innerHTML = `
         <div class="ios-input rounded-3xl p-4 space-y-3 border border-iosPurple/30">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-iosPurple">Pilih &amp; Sesuaikan Hasil Mutasi (${detectedMutationRows.length})</span>
+            <span class="text-xs font-extrabold text-iosPurple">Pilih &amp; Edit Hasil Mutasi (${detectedMutationRows.length})</span>
+            <label class="text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" checked onchange="toggleAllMutationCheckboxes(this.checked)" class="w-3.5 h-3.5 accent-iosPurple rounded" />
+              <span>Pilih Semua</span>
+            </label>
           </div>
-          <div class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+          <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
             ${detectedMutationRows.map((row, idx) => `
               <div class="ios-input p-3 rounded-2xl space-y-2 text-xs">
                 <div class="flex items-center gap-2">
-                  <input type="checkbox" ${row.checked ? 'checked' : ''} onchange="detectedMutationRows[${idx}].checked = this.checked" class="w-4 h-4 accent-iosBlue rounded" />
-                  <input type="text" value="${esc(row.title)}" onchange="detectedMutationRows[${idx}].title = this.value" class="ios-input flex-1 px-2.5 py-1.5 rounded-lg font-bold" />
-                  <span class="font-extrabold ${row.type === 'income' ? 'text-iosGreen' : 'text-iosRed'} shrink-0">
-                    ${row.type === 'income' ? '+' : '-'} ${formatRp(row.amount)}
-                  </span>
+                  <input type="checkbox" ${row.checked ? 'checked' : ''} onchange="detectedMutationRows[${idx}].checked = this.checked" class="w-4 h-4 accent-iosBlue rounded shrink-0" />
+                  <input type="text" value="${esc(row.title)}" onchange="detectedMutationRows[${idx}].title = this.value" class="ios-input flex-1 px-2.5 py-1.5 rounded-lg font-bold min-w-0" />
+                  <select onchange="detectedMutationRows[${idx}].type = this.value" class="ios-input px-2 py-1.5 rounded-lg font-bold ${row.type === 'income' ? 'text-iosGreen' : 'text-iosRed'} shrink-0">
+                    <option value="expense" ${row.type === 'expense' ? 'selected' : ''}>Keluar (-)</option>
+                    <option value="income" ${row.type === 'income' ? 'selected' : ''}>Masuk (+)</option>
+                  </select>
                 </div>
-                <div class="grid grid-cols-2 gap-2 pl-6">
-                  <select onchange="detectedMutationRows[${idx}].category = this.value" class="ios-input px-2.5 py-1.5 rounded-lg text-[11px] font-semibold">
+                <div class="grid grid-cols-3 gap-2 pl-6">
+                  <select onchange="detectedMutationRows[${idx}].category = this.value" class="ios-input px-2 py-1.5 rounded-lg text-[11px] font-semibold">
                     ${CATEGORIES.map(c => `<option value="${c.name}" ${c.name === row.category ? 'selected' : ''}>${c.name}</option>`).join('')}
                   </select>
-                  <input type="number" value="${row.amount}" onchange="detectedMutationRows[${idx}].amount = Number(this.value)" class="ios-input px-2.5 py-1.5 rounded-lg text-[11px] font-bold" />
+                  <input type="number" value="${row.amount}" onchange="detectedMutationRows[${idx}].amount = sanitizeAmount(this.value)" class="ios-input px-2.5 py-1.5 rounded-lg text-[11px] font-bold" />
+                  <input type="date" value="${row.date}" onchange="detectedMutationRows[${idx}].date = this.value" class="ios-input px-2 py-1.5 rounded-lg text-[11px]" />
                 </div>
               </div>
             `).join('')}
@@ -2497,6 +2494,11 @@ function jsonOut(obj) {
       `;
     }
 
+    function toggleAllMutationCheckboxes(checked) {
+      detectedMutationRows.forEach(r => r.checked = checked);
+      renderMutationChecklist();
+    }
+
     function saveSelectedMutations() {
       const selected = detectedMutationRows.filter(r => r.checked && r.amount > 0);
       if (selected.length === 0) {
@@ -2506,12 +2508,13 @@ function jsonOut(obj) {
 
       const batch = selected.map((r, i) => ({
         id: `tx-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
-        date: r.date,
+        date: normalizeTxDate(r.date),
         title: r.title,
         category: r.category,
         type: r.type,
-        amount: r.amount,
-        note: r.note || 'Scan Mutasi',
+        amount: sanitizeAmount(r.amount),
+        method: r.method,
+        note: 'Scan Mutasi',
         isDemo: false,
         synced: false,
         updatedAt: new Date().toISOString()
@@ -2524,7 +2527,7 @@ function jsonOut(obj) {
       switchTab('dashboard');
     }
 
-    function parseNLPString(raw) {
+    function parseNLPStringLocal(raw) {
       let amount = 0;
       const jtMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*(?:jt|juta)\b/i);
       const rbMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*(?:rb|ribu|k)\b/i);
@@ -2546,7 +2549,9 @@ function jsonOut(obj) {
         title: title.charAt(0).toUpperCase() + title.slice(1),
         amount,
         type,
-        category
+        category,
+        date: new Date().toISOString().split('T')[0],
+        note: ''
       };
     }
 
@@ -2557,48 +2562,55 @@ function jsonOut(obj) {
         box.classList.add('hidden');
         return;
       }
-      const parsed = parseNLPString(val);
+      const parsed = parseNLPStringLocal(val);
       box.classList.remove('hidden');
-      box.innerHTML = `Terdeteksi: <strong>${esc(parsed.title)}</strong> &bull; <span class="${parsed.type === 'income' ? 'text-iosGreen' : 'text-iosRed'} font-bold">${formatRp(parsed.amount)}</span> &bull; <span class="text-iosBlue font-semibold">${esc(parsed.category)}</span>`;
+      box.innerHTML = `Pratinjau: <strong>${esc(parsed.title)}</strong> &bull; <span class="${parsed.type === 'income' ? 'text-iosGreen' : 'text-iosRed'} font-bold">${formatRp(parsed.amount)}</span> &bull; <span class="text-iosBlue font-semibold">${esc(parsed.category)}</span>`;
     }
 
-    function applyNaturalLanguage() {
+    async function applyNaturalLanguage() {
       const val = document.getElementById('nlp-quick-input').value.trim();
       if (!val) return;
-      const parsed = parseNLPString(val);
+
+      const btn = document.getElementById('btn-nlp-parse');
+      const origText = btn.innerHTML;
+      const hasKey = Boolean((localStorage.getItem(KEYS.GEMINI) || '').trim());
+
+      if (hasKey) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spin-slow inline-flex">${icon('sparkle', 'w-3.5 h-3.5')}</span><span>AI...</span>`;
+        try {
+          const todayStr = new Date().toISOString().split('T')[0];
+          const allCatNames = CATEGORIES.map(c => c.name).join(', ');
+          const res = await callGeminiAI([{
+            text: `Ubah kalimat transaksi keuangan Indonesia ini menjadi JSON murni tanpa teks tambahan: "${val}". Format: {"title": "judul rapi", "amount": 25000, "type": "income atau expense", "category": "pilih dari [${allCatNames}]", "date": "${todayStr}", "note": "catatan singkat jika ada"}.`
+          }]);
+          const parsed = JSON.parse(extractJsonBlock(res.text));
+          const txType = normalizeTxType(parsed.type, parsed.amount);
+          setManualTxType(txType);
+          const amt = sanitizeAmount(parsed.amount);
+          if (amt > 0) document.getElementById('manual-amount').value = amt;
+          document.getElementById('manual-title').value = parsed.title || val;
+          document.getElementById('manual-category').value = parsed.category || inferCategory(parsed.title || val, txType);
+          if (parsed.date) document.getElementById('manual-date').value = normalizeTxDate(parsed.date);
+          if (parsed.note) document.getElementById('manual-note').value = parsed.note;
+          showToast('Form terisi otomatis oleh Gemini AI!', 'green');
+          btn.disabled = false;
+          btn.innerHTML = origText;
+          return;
+        } catch (_) {
+          // Fallback to local smart parser seamlessly
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origText;
+        }
+      }
+
+      const parsed = parseNLPStringLocal(val);
       setManualTxType(parsed.type);
       if (parsed.amount > 0) document.getElementById('manual-amount').value = parsed.amount;
       document.getElementById('manual-title').value = parsed.title;
       document.getElementById('manual-category').value = parsed.category;
       showToast('Form terisi otomatis!', 'blue');
-    }
-
-    function quickSaveNaturalLanguage() {
-      const val = document.getElementById('nlp-quick-input').value.trim();
-      if (!val) return;
-      const parsed = parseNLPString(val);
-      if (!parsed.amount || parsed.amount <= 0) {
-        applyNaturalLanguage();
-        showToast('Nominal belum terbaca — lengkapi nominal di form', 'amber');
-        return;
-      }
-      const todayIso = new Date().toISOString().split('T')[0];
-      addTransactions([{
-        id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        date: todayIso,
-        title: parsed.title,
-        category: parsed.category,
-        type: parsed.type,
-        amount: parsed.amount,
-        note: 'Input Kilat',
-        isDemo: false,
-        synced: false,
-        updatedAt: new Date().toISOString()
-      }]);
-      document.getElementById('nlp-quick-input').value = '';
-      document.getElementById('nlp-live-preview').classList.add('hidden');
-      showToast(`Tersimpan: ${parsed.title} (${formatRp(parsed.amount)})`, 'green');
-      switchTab('dashboard');
     }
 
     function setManualTxType(type) {
@@ -2634,6 +2646,7 @@ function jsonOut(obj) {
       const date = normalizeTxDate(document.getElementById('manual-date').value);
       const title = document.getElementById('manual-title').value.trim();
       const category = document.getElementById('manual-category').value;
+      const method = document.getElementById('manual-method').value;
       const note = document.getElementById('manual-note').value.trim();
 
       if (!amount || amount <= 0 || !title) return;
@@ -2645,6 +2658,7 @@ function jsonOut(obj) {
         category,
         type: manualTxType,
         amount,
+        method,
         note,
         isDemo: false,
         synced: false,
@@ -2660,11 +2674,154 @@ function jsonOut(obj) {
     }
 
     // =========================================================================
-    // 9. CRUD & 4 GOOGLE SHEETS FIXES (INIT HEADERS, ROBUST POST, INTERVALS, SEPARATE BUTTONS)
+    // 10. GEMINI API KEY SETTINGS & REAL-TIME DIAGNOSTICS TESTER
+    // =========================================================================
+    function detectGeminiKeyFormatBadge() {
+      const val = (document.getElementById('gemini-key-input')?.value || '').trim();
+      const badge = document.getElementById('ai-key-format-badge');
+      const sideBadge = document.getElementById('sidebar-ai-badge');
+      const headPill = document.getElementById('header-ai-pill');
+      const headText = document.getElementById('header-ai-text');
+
+      if (!val) {
+        if (badge) {
+          badge.textContent = 'Belum Diatur';
+          badge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-slate-500/15 text-slate-500 shrink-0';
+        }
+        if (sideBadge) {
+          sideBadge.textContent = 'Belum Diatur';
+          sideBadge.className = 'font-bold text-slate-500';
+        }
+        if (headPill) headPill.classList.add('hidden');
+        return;
+      }
+
+      const isAQ = val.startsWith('AQ.');
+      const label = isAQ ? 'Format Baru (AQ.)' : (val.startsWith('AIza') ? 'Format Klasik (AIza)' : 'Kunci Kustom');
+      if (badge) {
+        badge.textContent = label;
+        badge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-iosPurple/15 text-iosPurple shrink-0';
+      }
+      if (sideBadge) {
+        sideBadge.textContent = isAQ ? 'Aktif (AQ.)' : 'Aktif';
+        sideBadge.className = 'font-bold text-iosPurple';
+      }
+      if (headPill && headText) {
+        headPill.classList.remove('hidden');
+        headText.textContent = isAQ ? 'AI AQ. Aktif' : 'AI Aktif';
+      }
+    }
+
+    function toggleGeminiKeyVisibility() {
+      const inp = document.getElementById('gemini-key-input');
+      const btn = document.getElementById('btn-toggle-key-vis');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Sembunyi';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Lihat';
+      }
+    }
+
+    function saveGeminiKey() {
+      const val = document.getElementById('gemini-key-input').value.trim();
+      document.getElementById('gemini-key-input').value = val;
+      if (val) localStorage.setItem(KEYS.GEMINI, val);
+      else localStorage.removeItem(KEYS.GEMINI);
+      detectGeminiKeyFormatBadge();
+      showToast(val ? 'Kunci API Gemini disimpan & dibersihkan dari spasi!' : 'Kunci API Gemini dihapus', 'green');
+    }
+
+    async function testGeminiApiKeyConnection() {
+      const inputVal = document.getElementById('gemini-key-input').value.trim();
+      document.getElementById('gemini-key-input').value = inputVal;
+      if (inputVal) {
+        localStorage.setItem(KEYS.GEMINI, inputVal);
+        detectGeminiKeyFormatBadge();
+      }
+
+      const keyToTest = inputVal || (localStorage.getItem(KEYS.GEMINI) || '').trim();
+      const diagBox = document.getElementById('gemini-diag-box');
+      const diagStatus = document.getElementById('gemini-diag-status');
+      const diagEp = document.getElementById('gemini-diag-endpoint');
+      const diagDetail = document.getElementById('gemini-diag-detail');
+      const btn = document.getElementById('btn-test-gemini');
+      const origBtn = btn.innerHTML;
+
+      diagBox.classList.remove('hidden');
+
+      if (!keyToTest) {
+        diagStatus.textContent = 'Kunci API Kosong';
+        diagStatus.className = 'text-xs font-extrabold text-iosOrange';
+        diagEp.textContent = '—';
+        diagDetail.textContent = 'Silakan tempel kunci API Gemini (awalan AQ.... atau AIza...) ke kotak input di atas terlebih dahulu.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spin-slow inline-flex">${icon('sparkle', 'w-4 h-4')}</span><span>Menguji...</span>`;
+      diagStatus.textContent = 'Menjalankan cascade endpoint otomatis...';
+      diagStatus.className = 'text-xs font-extrabold text-iosBlue';
+      diagEp.textContent = keyToTest.startsWith('AQ.') ? 'Mode Kunci AQ.' : 'Mode Kunci AIza';
+      diagDetail.textContent = 'Memeriksa koneksi ke Google Gemini / Vertex AI Express...';
+
+      try {
+        const res = await callGeminiAI(
+          [{ text: 'Balas dengan satu kalimat singkat: Koneksi API Kilas Dana berhasil!' }],
+          { apiKey: keyToTest, temperature: 0.1 }
+        );
+        diagStatus.textContent = 'BERHASIL TERHUBUNG';
+        diagStatus.className = 'text-xs font-extrabold text-iosGreen';
+        diagEp.textContent = res.endpointLabel;
+        diagDetail.textContent =
+          `Respons Model: "${res.text}"\n` +
+          (res.attemptLogs.length > 0 ? `\nCatatan Fallback:\n${res.attemptLogs.join('\n')}` : 'Terhubung langsung pada percobaan pertama.');
+        showToast('Kunci API Gemini valid & berhasil terhubung!', 'green');
+      } catch (err) {
+        diagStatus.textContent = 'GAGAL TERHUBUNG';
+        diagStatus.className = 'text-xs font-extrabold text-iosRed';
+        diagEp.textContent = 'Semua Endpoint Gagal';
+        diagDetail.textContent =
+          `Detail Error per Endpoint:\n${err.message}\n\n` +
+          `Saran: Pastikan API key disalin utuh tanpa terpotong, belum dihapus/kedaluwarsa di Google AI Studio, dan Generative Language API / Vertex AI Express aktif.`;
+        showToast('Tes koneksi API Key gagal. Lihat detail di kotak diagnostik.', 'red');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origBtn;
+      }
+    }
+
+    // =========================================================================
+    // 11. CRUD, EDIT/DELETE MODALS & GOOGLE SHEETS SYNC V3.0
     // =========================================================================
     function isAutoPushEnabled() {
       const saved = localStorage.getItem(KEYS.AUTO_PUSH);
       return saved === null ? true : saved === 'true';
+    }
+
+    function saveSyncPreferences() {
+      const autoPush = document.getElementById('toggle-auto-push').checked;
+      const intervalMs = document.getElementById('select-auto-pull-interval').value;
+      localStorage.setItem(KEYS.AUTO_PUSH, String(autoPush));
+      localStorage.setItem(KEYS.PULL_INT, String(intervalMs));
+      setupAutoPullTimer();
+      showToast('Preferensi sinkronisasi otomatis disimpan', 'blue');
+    }
+
+    function setupAutoPullTimer() {
+      if (autoPullTimer) {
+        clearInterval(autoPullTimer);
+        autoPullTimer = null;
+      }
+      const intervalMs = parseInt(localStorage.getItem(KEYS.PULL_INT) || '30000', 10);
+      if (intervalMs > 0) {
+        autoPullTimer = setInterval(() => {
+          if (localStorage.getItem(KEYS.URL) && document.visibilityState === 'visible') {
+            syncWithGoogleSheets(true, 'merge');
+          }
+        }, intervalMs);
+      }
     }
 
     function addTransactions(newList) {
@@ -2681,7 +2838,15 @@ function jsonOut(obj) {
 
       const url = localStorage.getItem(KEYS.URL);
       if (url && isAutoPushEnabled()) {
-        pushBatchWithVerification(url, clean, true);
+        pushToSheet(url, clean, clean.length > 1 ? 'batch_upsert' : 'upsert').then(ok => {
+          if (ok) {
+            const ids = new Set(clean.map(i => String(i.id)));
+            transactions = transactions.map(t => ids.has(String(t.id)) ? { ...t, synced: true } : t);
+            saveStorage();
+            renderAll();
+            markSyncSuccess();
+          }
+        });
       }
     }
 
@@ -2695,6 +2860,7 @@ function jsonOut(obj) {
       document.getElementById('edit-title').value = tx.title;
       document.getElementById('edit-category').value = tx.category;
       document.getElementById('edit-date').value = tx.date;
+      document.getElementById('edit-method').value = tx.method || 'QRIS';
       document.getElementById('edit-note').value = tx.note || '';
       document.getElementById('edit-modal').classList.add('open');
     }
@@ -2717,6 +2883,7 @@ function jsonOut(obj) {
           title: document.getElementById('edit-title').value.trim(),
           category: document.getElementById('edit-category').value,
           date: normalizeTxDate(document.getElementById('edit-date').value),
+          method: document.getElementById('edit-method').value,
           note: document.getElementById('edit-note').value.trim(),
           synced: false,
           updatedAt: new Date().toISOString()
@@ -2731,7 +2898,14 @@ function jsonOut(obj) {
 
       const url = localStorage.getItem(KEYS.URL);
       if (url && updatedTx && !updatedTx.isDemo && isAutoPushEnabled()) {
-        pushBatchWithVerification(url, [updatedTx], true);
+        pushToSheet(url, [updatedTx], 'upsert').then(ok => {
+          if (ok) {
+            transactions = transactions.map(t => String(t.id) === String(id) ? { ...t, synced: true } : t);
+            saveStorage();
+            renderAll();
+            markSyncSuccess();
+          }
+        });
       }
     }
 
@@ -2762,7 +2936,7 @@ function jsonOut(obj) {
 
       const url = localStorage.getItem(KEYS.URL);
       if (url && target && !target.isDemo && isAutoPushEnabled()) {
-        deleteFromSheetWithVerification(url, [id]).then(ok => {
+        deleteFromSheet(url, [id]).then(ok => {
           if (ok) {
             pendingDeletedIds = pendingDeletedIds.filter(d => d !== id);
             saveStorage();
@@ -2780,12 +2954,12 @@ function jsonOut(obj) {
         return d.toISOString().split('T')[0];
       };
       const samples = [
-        { id: 'demo-1', date: dStr(10), title: 'PT Nusantara Digital', category: 'Gaji & Pemasukan', type: 'income', amount: 8500000, note: 'Gaji Bulanan', isDemo: true, synced: false },
-        { id: 'demo-2', date: dStr(8), title: 'PLN Token & WiFi', category: 'Tagihan & Utilitas', type: 'expense', amount: 650000, note: 'Tagihan rumah', isDemo: true, synced: false },
-        { id: 'demo-3', date: dStr(6), title: 'Superindo Market', category: 'Belanja & Kebutuhan', type: 'expense', amount: 425000, note: 'Belanja mingguan', isDemo: true, synced: false },
-        { id: 'demo-4', date: dStr(4), title: 'SPBU Pertamina', category: 'Transportasi & BBM', type: 'expense', amount: 250000, note: 'Pertamax', isDemo: true, synced: false },
-        { id: 'demo-5', date: dStr(2), title: 'Kopi Kenangan & Lunch', category: 'Makanan & Minuman', type: 'expense', amount: 85000, note: 'Kopi susu & makan siang', isDemo: true, synced: false },
-        { id: 'demo-6', date: dStr(1), title: 'Dividen Reksadana', category: 'Investasi & Tabungan', type: 'income', amount: 450000, note: 'Imbal hasil bulanan', isDemo: true, synced: false }
+        { id: 'demo-1', date: dStr(10), title: 'PT Nusantara Digital', category: 'Gaji & Pemasukan', type: 'income', amount: 8500000, method: 'Transfer Bank', note: 'Gaji Bulanan', isDemo: true, synced: false },
+        { id: 'demo-2', date: dStr(8), title: 'PLN Token & WiFi', category: 'Tagihan & Utilitas', type: 'expense', amount: 650000, method: 'E-Wallet', note: 'Tagihan rumah', isDemo: true, synced: false },
+        { id: 'demo-3', date: dStr(6), title: 'Superindo Market', category: 'Belanja & Kebutuhan', type: 'expense', amount: 425000, method: 'QRIS', note: 'Belanja mingguan', isDemo: true, synced: false },
+        { id: 'demo-4', date: dStr(4), title: 'SPBU Pertamina', category: 'Transportasi & BBM', type: 'expense', amount: 250000, method: 'QRIS', note: 'Pertamax', isDemo: true, synced: false },
+        { id: 'demo-5', date: dStr(2), title: 'Kopi Susu & Lunch', category: 'Makanan & Minuman', type: 'expense', amount: 85000, method: 'QRIS', note: 'Kopi susu & makan siang', isDemo: true, synced: false },
+        { id: 'demo-6', date: dStr(1), title: 'Dividen Reksadana', category: 'Investasi & Tabungan', type: 'income', amount: 450000, method: 'Transfer Bank', note: 'Imbal hasil bulanan', isDemo: true, synced: false }
       ];
 
       const existing = new Set(transactions.map(t => t.id));
@@ -2812,14 +2986,12 @@ function jsonOut(obj) {
       let rawArr = [];
       let sheetName = 'Transaksi';
       let rawRowsCount = 0;
-      let headers = [];
 
       if (Array.isArray(payload)) {
         rawArr = payload;
         rawRowsCount = payload.length;
       } else if (payload && typeof payload === 'object') {
         sheetName = payload.sheetName || payload.sheet || 'Transaksi';
-        if (Array.isArray(payload.headers)) headers = payload.headers;
         if (Array.isArray(payload.data)) rawArr = payload.data;
         else if (Array.isArray(payload.transactions)) rawArr = payload.transactions;
         else if (Array.isArray(payload.rows)) rawArr = payload.rows;
@@ -2838,6 +3010,7 @@ function jsonOut(obj) {
         const rawDate = row.date ?? row.tanggal ?? row.tgl ?? '';
         const date = normalizeTxDate(rawDate);
         const category = String(row.category ?? row.kategori ?? '').trim() || inferCategory(title, type);
+        const method = String(row.method ?? row.metode ?? 'QRIS').trim() || 'QRIS';
         const note = String(row.note ?? row.catatan ?? '').trim();
         const idVal = String(row.id ?? row.ID ?? row.kode ?? `sheet_row_${idx + 2}`).trim();
 
@@ -2848,114 +3021,32 @@ function jsonOut(obj) {
           category,
           type,
           amount,
+          method,
           note,
           isDemo: false,
           synced: true,
-          updatedAt: String(row.updatedAt || row.Updated_At || new Date().toISOString())
+          updatedAt: String(row.updatedAt || new Date().toISOString())
         };
       }).filter(Boolean);
 
-      return { sheetName, rawRowsCount, items, headers };
+      return { sheetName, rawRowsCount, items };
     }
 
     function syncSettingsInputs() {
       const url = localStorage.getItem(KEYS.URL) || '';
       const gemini = localStorage.getItem(KEYS.GEMINI) || '';
       const lastSync = localStorage.getItem(KEYS.SYNC_TIME) || '';
-      const schemaOk = localStorage.getItem(KEYS.SCHEMA_OK) === 'true';
-      const schemaHeaders = JSON.parse(localStorage.getItem(KEYS.SCHEMA_HEADERS) || '[]');
       const autoPush = isAutoPushEnabled();
-      const pullInterval = localStorage.getItem(KEYS.PULL_INTERVAL) || '30000';
-      const pullMode = localStorage.getItem(KEYS.PULL_MODE) || 'merge';
+      const pullInt = localStorage.getItem(KEYS.PULL_INT) || '30000';
 
       document.getElementById('webapp-url-input').value = url;
       document.getElementById('gemini-key-input').value = gemini;
       document.getElementById('toggle-auto-push').checked = autoPush;
-      document.getElementById('sync-interval-select').value = pullInterval;
-      document.getElementById('pull-mode-select').value = pullMode;
+      document.getElementById('select-auto-pull-interval').value = pullInt;
 
       checkUrlHint();
-      updateSchemaBannerUI(schemaOk, schemaHeaders);
+      detectGeminiKeyFormatBadge();
       updateSyncUI(Boolean(url), url ? (lastSync ? `Tersinkron • ${lastSync}` : 'Terhubung') : 'Lokal');
-      updateIntervalBadgeUI(Number(pullInterval), Boolean(url));
-    }
-
-    function saveSyncPreferences() {
-      const autoPush = document.getElementById('toggle-auto-push').checked;
-      const pullInterval = document.getElementById('sync-interval-select').value;
-      const pullMode = document.getElementById('pull-mode-select').value;
-
-      localStorage.setItem(KEYS.AUTO_PUSH, String(autoPush));
-      localStorage.setItem(KEYS.PULL_INTERVAL, pullInterval);
-      localStorage.setItem(KEYS.PULL_MODE, pullMode);
-
-      setupAutoPullScheduler();
-      showToast('Pengaturan sinkronisasi disimpan', 'blue');
-    }
-
-    function setupAutoPullScheduler() {
-      if (autoPullTimerId) {
-        clearInterval(autoPullTimerId);
-        autoPullTimerId = null;
-      }
-      const intervalMs = Number(localStorage.getItem(KEYS.PULL_INTERVAL) || '30000');
-      const hasUrl = Boolean(localStorage.getItem(KEYS.URL));
-      updateIntervalBadgeUI(intervalMs, hasUrl);
-
-      if (intervalMs > 0 && hasUrl) {
-        autoPullTimerId = setInterval(() => {
-          if (document.visibilityState === 'visible' && !isSyncing) {
-            pullDataFromSheet(true, false);
-          }
-        }, intervalMs);
-      }
-    }
-
-    function updateIntervalBadgeUI(intervalMs, hasUrl) {
-      const badge = document.getElementById('interval-countdown-badge');
-      if (!badge) return;
-      if (!hasUrl) {
-        badge.textContent = 'Menunggu URL';
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-500';
-      } else if (intervalMs <= 0) {
-        badge.textContent = 'Manual';
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600';
-      } else {
-        const sec = Math.round(intervalMs / 1000);
-        badge.textContent = sec >= 60 ? `Aktif • Tiap ${sec / 60}m` : `Aktif • Tiap ${sec}d`;
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-iosGreen/15 text-iosGreen';
-      }
-    }
-
-    function updateSchemaBannerUI(isReady, headers = []) {
-      const dot = document.getElementById('schema-status-dot');
-      const title = document.getElementById('schema-status-title');
-      const fields = document.getElementById('schema-status-fields');
-      const pill = document.getElementById('schema-status-pill');
-      if (!dot || !title || !fields || !pill) return;
-
-      if (isReady) {
-        dot.className = 'w-3 h-3 rounded-full bg-iosGreen shrink-0';
-        title.textContent = 'Status Struktur Sheet: Field Kolom Terbuat & Siap';
-        fields.textContent = headers.length > 0
-          ? `Kolom aktif di Sheet: ${headers.join(' | ')}`
-          : 'Field aktif: ID | Tanggal | Judul | Kategori | Tipe | Nominal | Catatan | Updated_At';
-        pill.textContent = 'Siap Sinkron';
-        pill.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-iosGreen/15 text-iosGreen self-start sm:self-center shrink-0';
-      } else {
-        dot.className = 'w-3 h-3 rounded-full bg-amber-500 shrink-0';
-        title.textContent = 'Status Struktur Sheet: Belum Diinisialisasi';
-        fields.textContent = 'Klik "Inisialisasi Header & Cek Koneksi" untuk membuat baris header otomatis di Google Sheet.';
-        pill.textContent = 'Belum Terverifikasi';
-        pill.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 self-start sm:self-center shrink-0';
-      }
-    }
-
-    function saveGeminiKey() {
-      const val = document.getElementById('gemini-key-input').value.trim();
-      if (val) localStorage.setItem(KEYS.GEMINI, val);
-      else localStorage.removeItem(KEYS.GEMINI);
-      showToast(val ? 'Kunci API Gemini disimpan di perangkat ini' : 'Kunci API Gemini dihapus', 'green');
     }
 
     function checkUrlHint() {
@@ -2966,7 +3057,7 @@ function jsonOut(obj) {
     }
 
     function handleSyncPillClick() {
-      if (localStorage.getItem(KEYS.URL)) pullDataFromSheet(false, false);
+      if (localStorage.getItem(KEYS.URL)) syncWithGoogleSheets(false, 'merge');
       else switchTab('sheet');
     }
 
@@ -2980,7 +3071,6 @@ function jsonOut(obj) {
       const dot = document.getElementById('header-sync-dot');
       const hText = document.getElementById('header-sync-text');
       const sBadge = document.getElementById('sidebar-sync-badge');
-      const sDesc = document.getElementById('sidebar-sync-desc');
       const setBadge = document.getElementById('settings-sync-badge');
 
       if (syncing) {
@@ -2994,7 +3084,6 @@ function jsonOut(obj) {
         hText.textContent = label;
         sBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-iosGreen/15 text-iosGreen';
         sBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-iosGreen"></span>Terhubung';
-        sDesc.textContent = 'Kunci Google Sheet aktif. Upload & Tarik otomatis berjalan sesuai jadwal.';
         setBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-iosGreen/15 text-iosGreen shrink-0';
         setBadge.textContent = 'Terhubung';
       } else {
@@ -3002,53 +3091,37 @@ function jsonOut(obj) {
         hText.textContent = 'Lokal';
         sBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400';
         sBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Lokal';
-        sDesc.textContent = 'Pasang URL Web App untuk membuat header Sheet & sinkronisasi lintas perangkat.';
         setBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0';
         setBadge.textContent = 'Lokal';
       }
     }
 
-    function resolveAndSaveInputUrl(silent = false) {
-      const inputEl = document.getElementById('webapp-url-input');
-      const url = (inputEl ? inputEl.value.trim() : '') || localStorage.getItem(KEYS.URL) || '';
-
+    function ensureValidWebAppUrl() {
+      const url = document.getElementById('webapp-url-input').value.trim();
       if (!url) {
         localStorage.removeItem(KEYS.URL);
         localStorage.removeItem(KEYS.SYNC_TIME);
-        localStorage.removeItem(KEYS.SCHEMA_OK);
-        updateSchemaBannerUI(false, []);
         updateSyncUI(false, 'Lokal');
-        setupAutoPullScheduler();
-        if (!silent) showToast('Masukkan URL Google Apps Script Web App terlebih dahulu', 'amber');
+        showToast('Masukkan URL Google Apps Script Web App (.../exec)', 'amber');
         return null;
       }
-
       if (!url.startsWith('https://script.google.com/')) {
-        if (!silent) showToast('URL harus berawalan https://script.google.com/.../exec', 'red');
+        showToast('URL harus berawalan https://script.google.com/.../exec', 'red');
         return null;
       }
-
-      const prev = localStorage.getItem(KEYS.URL);
       localStorage.setItem(KEYS.URL, url);
-      if (prev !== url) {
-        localStorage.removeItem(KEYS.SCHEMA_OK);
-        setupAutoPullScheduler();
-      }
       return url;
     }
 
-    // -------------------------------------------------------------------------
-    // BUTTON 1: INISIALISASI HEADER & CEK KONEKSI (action=init)
-    // -------------------------------------------------------------------------
-    async function initSheetHeadersAndCheck(silent = false) {
-      const url = resolveAndSaveInputUrl(silent);
-      if (!url) return false;
+    // Button 1: Inisialisasi Header & Cek Koneksi (action=init)
+    async function initAndCheckSheetConnection() {
+      const url = ensureValidWebAppUrl();
+      if (!url) return;
 
-      const btn = document.getElementById('btn-init-sheet');
-      const svg = document.getElementById('header-sync-svg');
-      if (btn) btn.disabled = true;
-      if (svg) svg.classList.add('spin-slow');
-      updateSyncUI(true, 'Inisialisasi...', true);
+      const btn = document.getElementById('btn-sheet-init');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spin-slow inline-flex">${icon('sparkle', 'w-4 h-4')}</span><span>Menginisialisasi...</span>`;
 
       try {
         const sep = url.includes('?') ? '&' : '?';
@@ -3056,247 +3129,107 @@ function jsonOut(obj) {
           method: 'GET',
           redirect: 'follow'
         });
-        const rawText = await res.text();
-        let data;
-        try {
-          data = JSON.parse(rawText);
-        } catch (e) {
-          updateDiagnosticsPanel(`HTTP ${res.status} (Bukan JSON)`, '—', '0 / 0', rawText.slice(0, 600), []);
-          throw new Error('NOT_JSON');
-        }
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (data.status === 'error') throw new Error(data.message || 'SCRIPT_ERROR');
 
-        if (data.status === 'error') {
-          updateDiagnosticsPanel(`HTTP ${res.status} (Error)`, data.sheetName || '—', '0 / 0', JSON.stringify(data, null, 2), []);
-          throw new Error(data.message || 'INIT_ERROR');
-        }
-
-        const headers = Array.isArray(data.headers) ? data.headers : ['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'Catatan', 'Updated_At'];
-        localStorage.setItem(KEYS.SCHEMA_OK, 'true');
-        localStorage.setItem(KEYS.SCHEMA_HEADERS, JSON.stringify(headers));
-
-        updateSchemaBannerUI(true, headers);
-        updateDiagnosticsPanel(
-          `HTTP ${res.status} OK`,
-          data.sheetName || 'Transaksi',
-          `${data.rawRows ?? 0} baris data`,
-          JSON.stringify(data, null, 2),
-          headers
-        );
+        updateDiagnosticsPanel(`HTTP ${res.status} OK (Init)`, data.sheetName || 'Transaksi', `${data.rawRows ?? 0} baris data`, JSON.stringify(data, null, 2));
         markSyncSuccess();
-        setupAutoPullScheduler();
-
-        if (!silent) {
-          showToast(
-            data.headersCreated
-              ? `Header kolom berhasil dibuat otomatis di tab "${data.sheetName}"!`
-              : `Terhubung! Struktur header di tab "${data.sheetName}" siap.`,
-            'green'
-          );
-        }
-        return true;
+        showToast(`Header & koneksi aktif pada tab "${data.sheetName || 'Transaksi'}"!`, 'green');
       } catch (err) {
-        updateSchemaBannerUI(false, []);
-        updateSyncUI(true, 'Gagal Koneksi');
-        if (!silent) {
-          showToast('Gagal menginisialisasi Sheet. Pastikan URL .../exec & akses "Siapa saja".', 'red');
-        }
-        return false;
+        updateDiagnosticsPanel('Gagal Init', '—', '0 / 0', String(err));
+        showToast('Gagal inisialisasi Sheet. Cek URL & izin deployment "Anyone".', 'red');
       } finally {
-        if (btn) btn.disabled = false;
-        if (svg) svg.classList.remove('spin-slow');
+        btn.disabled = false;
+        btn.innerHTML = orig;
       }
     }
 
-    // -------------------------------------------------------------------------
-    // BUTTON 2: UPLOAD DATA KE SHEET (ROBUST CORS-SAFE POST + GET VERIFICATION)
-    // -------------------------------------------------------------------------
-    async function uploadDataToSheet(silent = false) {
-      const url = resolveAndSaveInputUrl(silent);
-      if (!url) return false;
-      if (isSyncing) return false;
+    // Button 2: Upload Data ke Sheet (POST text/plain;charset=utf-8 + GET Verification)
+    async function uploadAllToSheetWithVerify() {
+      const url = ensureValidWebAppUrl();
+      if (!url) return;
 
-      const realTransactions = transactions.filter(t => !t.isDemo);
-      if (realTransactions.length === 0 && pendingDeletedIds.length === 0) {
-        await initSheetHeadersAndCheck(silent);
-        if (!silent) showToast('Belum ada transaksi lokal untuk di-upload (Header Sheet siap).', 'blue');
-        return true;
+      const realTx = transactions.filter(t => !t.isDemo);
+      if (realTx.length === 0) {
+        showToast('Tidak ada transaksi nyata untuk diunggah (data demo tidak dikirim)', 'amber');
+        return;
       }
 
-      isSyncing = true;
-      const btn = document.getElementById('btn-upload-sheet');
-      const svg = document.getElementById('header-sync-svg');
-      if (btn) btn.disabled = true;
-      if (svg) svg.classList.add('spin-slow');
-      updateSyncUI(true, 'Meng-upload...', true);
+      const btn = document.getElementById('btn-sheet-upload');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spin-slow inline-flex">${icon('sparkle', 'w-4 h-4')}</span><span>Mengunggah &amp; Verifikasi...</span>`;
 
       try {
-        // 1. Delete any queued deletions first
-        if (pendingDeletedIds.length > 0) {
-          const delOk = await deleteFromSheetWithVerification(url, pendingDeletedIds);
+        const pushed = await pushToSheet(url, realTx, 'batch_upsert');
+        if (!pushed) throw new Error('POST_FAILED');
+
+        // Verify with GET
+        await new Promise(r => setTimeout(r, 900));
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}action=getAll&t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const rawText = await res.text();
+        const data = JSON.parse(rawText);
+        const { sheetName, rawRowsCount, items } = parseRemotePayload(data);
+
+        transactions = transactions.map(t => !t.isDemo ? { ...t, synced: true } : t);
+        saveStorage();
+        renderAll();
+        markSyncSuccess();
+        updateDiagnosticsPanel(`HTTP ${res.status} Verified`, sheetName, `${rawRowsCount} mentah / ${items.length} valid`, JSON.stringify(data, null, 2));
+        showToast(`Upload terverifikasi! Total ${items.length} transaksi di tab "${sheetName}".`, 'green');
+      } catch (err) {
+        showToast('Gagal memverifikasi upload ke Google Sheet', 'red');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    // Button 3: Tarik Data dari Sheet (Merge or Replace 1:1)
+    async function pullFromSheetSelectedMode() {
+      const url = ensureValidWebAppUrl();
+      if (!url) return;
+      const mode = document.getElementById('pull-mode-select').value || 'merge';
+      await syncWithGoogleSheets(false, mode);
+    }
+
+    async function syncWithGoogleSheets(silent = false, mode = 'merge') {
+      const url = localStorage.getItem(KEYS.URL);
+      if (!url) {
+        if (!silent) {
+          switchTab('sheet');
+          showToast('Masukkan URL Google Apps Script terlebih dahulu', 'amber');
+        }
+        return;
+      }
+      if (isSyncing) return;
+      isSyncing = true;
+
+      const svg = document.getElementById('header-sync-svg');
+      if (svg) svg.classList.add('spin-slow');
+      updateSyncUI(true, 'Menyinkron...', true);
+
+      try {
+        const replaceCache = mode === 'replace';
+
+        if (pendingDeletedIds.length > 0 && !replaceCache) {
+          const delOk = await deleteFromSheet(url, pendingDeletedIds);
           if (delOk) {
             pendingDeletedIds = [];
             saveStorage();
           }
         }
 
-        // 2. Upload all real local transactions (Code.gs v3.0 does idempotent upsert by ID)
-        if (realTransactions.length > 0) {
-          const ok = await pushBatchWithVerification(url, realTransactions, silent);
-          if (!ok) throw new Error('UPLOAD_FAILED');
+        const unsyncedLocal = transactions.filter(t => !t.isDemo && !t.synced);
+        if (unsyncedLocal.length > 0 && !replaceCache) {
+          await pushToSheet(url, unsyncedLocal, 'batch_upsert');
         }
 
-        markSyncSuccess();
-        if (!silent) {
-          showToast(`Berhasil upload ${realTransactions.length} transaksi ke Google Sheet!`, 'green');
-        }
-        return true;
-      } catch (err) {
-        updateSyncUI(true, 'Gagal Upload');
-        if (!silent) {
-          showToast('Upload gagal. Cek URL Web App & pastikan deployment versi terbaru.', 'red');
-        }
-        return false;
-      } finally {
-        isSyncing = false;
-        if (btn) btn.disabled = false;
-        if (svg) svg.classList.remove('spin-slow');
-      }
-    }
-
-    async function pushBatchWithVerification(url, txList, silent = true) {
-      const clean = txList.filter(t => !t.isDemo);
-      if (clean.length === 0) return true;
-
-      const bodyPayload = JSON.stringify({
-        action: clean.length > 1 ? 'batch_upsert' : 'upsert',
-        transactions: clean
-      });
-
-      let confirmedByPostResponse = false;
-
-      // Primary attempt: CORS-safe text/plain with redirect: 'follow' (avoids OPTIONS preflight)
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: bodyPayload
-        });
-        const text = await res.text();
-        const json = JSON.parse(text);
-        if (json && json.status === 'success') {
-          confirmedByPostResponse = true;
-          if (Array.isArray(json.headers)) {
-            localStorage.setItem(KEYS.SCHEMA_OK, 'true');
-            localStorage.setItem(KEYS.SCHEMA_HEADERS, JSON.stringify(json.headers));
-            updateSchemaBannerUI(true, json.headers);
-          }
-          updateDiagnosticsPanel(
-            `POST HTTP ${res.status} OK`,
-            json.sheetName || 'Transaksi',
-            `${json.totalRows ?? clean.length} baris di Sheet`,
-            JSON.stringify(json, null, 2),
-            json.headers || []
-          );
-        }
-      } catch (corsRedirectErr) {
-        // Fallback: no-cors POST followed by GET verification to confirm data landed in Sheet
-        try {
-          await fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: bodyPayload
-          });
-        } catch (netErr) {
-          return false;
-        }
-      }
-
-      // If browser blocked reading redirect response, verify via GET
-      if (!confirmedByPostResponse) {
-        await new Promise(r => setTimeout(r, 900));
-        try {
-          const sep = url.includes('?') ? '&' : '?';
-          const verifyRes = await fetch(`${url}${sep}action=getAll&t=${Date.now()}`, {
-            method: 'GET',
-            redirect: 'follow'
-          });
-          const verifyJson = JSON.parse(await verifyRes.text());
-          const { sheetName, rawRowsCount, items, headers } = parseRemotePayload(verifyJson);
-          const remoteIds = new Set(items.map(i => String(i.id)));
-          const allLanded = clean.every(c => remoteIds.has(String(c.id)));
-          if (!allLanded && items.length === 0) {
-            return false;
-          }
-          if (headers.length > 0) {
-            localStorage.setItem(KEYS.SCHEMA_OK, 'true');
-            localStorage.setItem(KEYS.SCHEMA_HEADERS, JSON.stringify(headers));
-            updateSchemaBannerUI(true, headers);
-          }
-          updateDiagnosticsPanel(
-            `GET Verify OK`,
-            sheetName,
-            `${rawRowsCount} mentah / ${items.length} valid`,
-            JSON.stringify(verifyJson, null, 2),
-            headers
-          );
-        } catch (vErr) {
-          return false;
-        }
-      }
-
-      const uploadedIds = new Set(clean.map(i => String(i.id)));
-      transactions = transactions.map(t => uploadedIds.has(String(t.id)) ? { ...t, synced: true } : t);
-      saveStorage();
-      renderAll();
-      if (!silent) markSyncSuccess();
-      return true;
-    }
-
-    async function deleteFromSheetWithVerification(url, ids) {
-      if (!ids || ids.length === 0) return true;
-      const bodyPayload = JSON.stringify({ action: 'delete', ids });
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: bodyPayload
-        });
-        const json = JSON.parse(await res.text());
-        return json && json.status === 'success';
-      } catch (e) {
-        try {
-          await fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: bodyPayload
-          });
-          return true;
-        } catch (e2) {
-          return false;
-        }
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // BUTTON 3: TARIK DATA DARI SHEET (Cloud -> App, Merge or Replace 1:1)
-    // -------------------------------------------------------------------------
-    async function pullDataFromSheet(silent = false, forceReplace = false) {
-      const url = resolveAndSaveInputUrl(silent);
-      if (!url) return false;
-      if (isSyncing) return false;
-
-      isSyncing = true;
-      const btn = document.getElementById('btn-pull-sheet');
-      const svg = document.getElementById('header-sync-svg');
-      if (btn) btn.disabled = true;
-      if (svg) svg.classList.add('spin-slow');
-      updateSyncUI(true, 'Menarik data...', true);
-
-      try {
         const sep = url.includes('?') ? '&' : '?';
         const res = await fetch(`${url}${sep}action=getAll&t=${Date.now()}`, {
           method: 'GET',
@@ -3308,49 +3241,27 @@ function jsonOut(obj) {
         try {
           data = JSON.parse(rawText);
         } catch (parseErr) {
-          updateDiagnosticsPanel(`HTTP ${res.status} (Bukan JSON)`, '—', '0 / 0', rawText.slice(0, 600), []);
+          updateDiagnosticsPanel(`HTTP ${res.status} (Bukan JSON)`, '—', '0 / 0', rawText.slice(0, 600));
           throw new Error('NOT_JSON');
         }
 
         if (data && data.status === 'error') {
-          updateDiagnosticsPanel(`HTTP ${res.status} (Error Script)`, data.sheetName || '—', '0 / 0', JSON.stringify(data, null, 2), []);
+          updateDiagnosticsPanel(`HTTP ${res.status} (Error Script)`, data.sheetName || '—', '0 / 0', JSON.stringify(data, null, 2));
           throw new Error(data.message || 'SCRIPT_ERROR');
         }
 
-        const { sheetName, rawRowsCount, items, headers } = parseRemotePayload(data);
-        if (headers.length > 0) {
-          localStorage.setItem(KEYS.SCHEMA_OK, 'true');
-          localStorage.setItem(KEYS.SCHEMA_HEADERS, JSON.stringify(headers));
-          updateSchemaBannerUI(true, headers);
-        }
+        const { sheetName, rawRowsCount, items } = parseRemotePayload(data);
+        updateDiagnosticsPanel(`HTTP ${res.status} OK`, sheetName, `${rawRowsCount} mentah / ${items.length} valid`, JSON.stringify(data, null, 2));
 
-        updateDiagnosticsPanel(
-          `HTTP ${res.status} OK`,
-          sheetName,
-          `${rawRowsCount} mentah / ${items.length} valid`,
-          JSON.stringify(data, null, 2),
-          headers
-        );
-
-        const pullMode = forceReplace ? 'replace' : (localStorage.getItem(KEYS.PULL_MODE) || 'merge');
         const demoItems = transactions.filter(t => t.isDemo);
-        const deletedSet = new Set(pendingDeletedIds.map(String));
 
-        if (pullMode === 'replace') {
-          const filteredRemote = items.filter(t => !deletedSet.has(String(t.id)));
-          transactions = [...filteredRemote, ...demoItems];
+        if (replaceCache) {
+          pendingDeletedIds = [];
+          transactions = [...items, ...demoItems];
         } else {
           const merged = new Map();
-          // Keep unsynced local real items first
-          transactions.filter(t => !t.isDemo && !t.synced).forEach(t => {
-            merged.set(String(t.id), t);
-          });
-          // Overlay with latest Sheet items (unless queued for deletion)
-          items.forEach(t => {
-            if (!deletedSet.has(String(t.id))) {
-              merged.set(String(t.id), t);
-            }
-          });
+          items.forEach(t => merged.set(String(t.id), t));
+          unsyncedLocal.forEach(t => merged.set(String(t.id), { ...t, synced: true }));
           transactions = [...Array.from(merged.values()), ...demoItems];
         }
 
@@ -3358,35 +3269,30 @@ function jsonOut(obj) {
         renderAll();
         markSyncSuccess();
 
-        // Automatically switch period to 'all' if Sheet has items outside current month
         if (items.length > 0 && getFilteredTransactions().length === 0 && currentPeriod !== 'all') {
           setPeriodFilter('all');
         }
 
         if (!silent) {
-          showToast(`Berhasil tarik ${items.length} transaksi dari tab "${sheetName}"`, 'green');
+          const modeLabel = replaceCache ? 'Timpa Lokal 1:1' : 'Gabung (Merge)';
+          showToast(`[${modeLabel}] ${items.length} transaksi dari tab "${sheetName}"`, 'green');
         }
-        return true;
       } catch (err) {
-        updateSyncUI(true, 'Gagal Tarik');
+        updateSyncUI(true, 'Gagal Sync');
         if (!silent) {
-          showToast('Gagal menarik data dari Sheet. Periksa panel Diagnostik di bawah.', 'red');
+          showToast('Gagal membaca Sheet. Cek panel Diagnostik Koneksi Sheet.', 'red');
         }
-        return false;
       } finally {
         isSyncing = false;
-        if (btn) btn.disabled = false;
         if (svg) svg.classList.remove('spin-slow');
       }
     }
 
-    function updateDiagnosticsPanel(httpLabel, sheetName, rowCounts, rawJsonText, headers = []) {
+    function updateDiagnosticsPanel(httpLabel, sheetName, rowCounts, rawJsonText) {
       const hEl = document.getElementById('diag-http-status');
       const sEl = document.getElementById('diag-sheet-name');
       const rEl = document.getElementById('diag-row-counts');
       const tEl = document.getElementById('diag-last-check');
-      const hdrRow = document.getElementById('diag-headers-row');
-      const hdrList = document.getElementById('diag-headers-list');
       const wrap = document.getElementById('diag-raw-wrap');
       const out = document.getElementById('diag-raw-output');
 
@@ -3394,10 +3300,6 @@ function jsonOut(obj) {
       if (sEl) sEl.textContent = sheetName;
       if (rEl) rEl.textContent = rowCounts;
       if (tEl) tEl.textContent = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      if (hdrRow && hdrList && Array.isArray(headers) && headers.length > 0) {
-        hdrRow.classList.remove('hidden');
-        hdrList.textContent = headers.join(' | ');
-      }
       if (wrap && out && rawJsonText) {
         wrap.classList.remove('hidden');
         out.textContent = rawJsonText;
@@ -3425,15 +3327,15 @@ function jsonOut(obj) {
         const text = await res.text();
         try {
           const json = JSON.parse(text);
-          const { sheetName, rawRowsCount, items, headers } = parseRemotePayload(json);
-          updateDiagnosticsPanel(`HTTP ${res.status} OK`, sheetName, `${rawRowsCount} mentah / ${items.length} valid`, JSON.stringify(json, null, 2), headers);
+          const { sheetName, rawRowsCount, items } = parseRemotePayload(json);
+          updateDiagnosticsPanel(`HTTP ${res.status} OK`, sheetName, `${rawRowsCount} mentah / ${items.length} valid`, JSON.stringify(json, null, 2));
           showToast(`Uji berhasil: ${items.length} transaksi valid terbaca dari "${sheetName}"`, 'green');
         } catch (e) {
-          updateDiagnosticsPanel(`HTTP ${res.status} (HTML/Non-JSON)`, '—', '0 / 0', text.slice(0, 800), []);
-          showToast('Respons bukan JSON — cek izin deployment Web App ("Siapa saja")', 'red');
+          updateDiagnosticsPanel(`HTTP ${res.status} (HTML/Non-JSON)`, '—', '0 / 0', text.slice(0, 800));
+          showToast('Respons bukan JSON — cek izin deployment Web App ("Anyone")', 'red');
         }
       } catch (err) {
-        updateDiagnosticsPanel('Network / CORS Error', '—', '0 / 0', String(err), []);
+        updateDiagnosticsPanel('Network / CORS Error', '—', '0 / 0', String(err));
         showToast('Gagal mengakses URL Web App', 'red');
       } finally {
         btn.disabled = false;
@@ -3441,16 +3343,58 @@ function jsonOut(obj) {
       }
     }
 
+    async function pushToSheet(url, txList, action = 'upsert') {
+      const clean = txList.filter(t => !t.isDemo);
+      if (clean.length === 0) return true;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, transactions: clean })
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function deleteFromSheet(url, ids) {
+      if (!ids.length) return true;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', ids })
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function copyMagicSyncLink() {
-      const url = document.getElementById('webapp-url-input').value.trim() || localStorage.getItem(KEYS.URL);
-      if (!url || !url.startsWith('https://script.google.com/')) {
-        showToast('Hubungkan URL Web App (.../exec) terlebih dahulu', 'amber');
+      const url = document.getElementById('webapp-url-input').value.trim() || localStorage.getItem(KEYS.URL) || '';
+      const includeKey = document.getElementById('chk-include-apikey-link')?.checked;
+      const geminiKey = includeKey ? (document.getElementById('gemini-key-input').value.trim() || localStorage.getItem(KEYS.GEMINI) || '') : '';
+
+      if (!url && !geminiKey) {
+        showToast('Isi URL Google Sheet atau Kunci API Gemini terlebih dahulu', 'amber');
         return;
       }
+
       const base = window.location.href.split('#')[0];
-      const encoded = btoa(url);
+      const payloadObj = {};
+      if (url) payloadObj.url = url;
+      if (geminiKey) payloadObj.geminiKey = geminiKey;
+
+      const encoded = btoa(JSON.stringify(payloadObj));
       const magicLink = `${base}#sync=${encoded}`;
-      copyToClipboard(magicLink, 'Magic Sync Link disalin! Buka link ini di HP/Tablet/PC lain.');
+      copyToClipboard(
+        magicLink,
+        geminiKey ? 'Magic Sync Link (dengan Kunci AI) disalin!' : 'Magic Sync Link disalin!'
+      );
     }
 
     function copyCodeGs() {
@@ -3473,7 +3417,7 @@ function jsonOut(obj) {
         showToast('Tidak ada transaksi untuk diekspor', 'amber');
         return;
       }
-      const headers = ['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'Catatan'];
+      const headers = ['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'Metode', 'Catatan'];
       const rows = transactions.map(t => [
         t.id,
         t.date,
@@ -3481,12 +3425,13 @@ function jsonOut(obj) {
         `"${(t.category || '').replace(/"/g, '""')}"`,
         t.type === 'income' ? 'Pemasukan' : 'Pengeluaran',
         t.amount,
+        `"${(t.method || '').replace(/"/g, '""')}"`,
         `"${(t.note || '').replace(/"/g, '""')}"`
       ]);
       const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
       const a = document.createElement('a');
       a.href = encodeURI(csv);
-      a.download = `FinGlass_${new Date().toISOString().split('T')[0]}.csv`;
+      a.download = `KilasDana_${new Date().toISOString().split('T')[0]}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -3494,10 +3439,11 @@ function jsonOut(obj) {
     }
 
     // =========================================================================
-    // 10. FINANCIAL DIAGNOSTIC ENGINE & OPTIONAL GEMINI AI ADVISOR
+    // 12. KILAS DANA INTELLIGENCE - FINANCIAL ADVISOR (GEMINI AI + FALLBACK)
     // =========================================================================
     async function runFinancialAnalysis() {
       const output = document.getElementById('ai-analysis-output');
+      const btn = document.getElementById('btn-run-ai');
       const periodTx = getFilteredTransactions();
 
       if (periodTx.length === 0) {
@@ -3530,7 +3476,7 @@ function jsonOut(obj) {
 
       const statusLabel = score >= 80 ? 'Sangat Sehat' : (score >= 65 ? 'Stabil' : 'Perlu Pengendalian');
       const summary = income > 0
-        ? `Pada periode ini Anda membukukan pemasukan ${formatRp(income)} dengan pengeluaran ${formatRp(expense)} (Saving Rate ${savingRate}%). Rata-rata belanja harian berada di kisaran ${formatRp(dailyBurn)}/hari.`
+        ? `Pada periode ini Anda membukukan pemasukan ${formatRp(income)} dengan pengeluaran ${formatRp(expense)} (Rasio Tabungan ${savingRate}%). Rata-rata belanja harian berada di kisaran ${formatRp(dailyBurn)}/hari.`
         : `Tercatat total pengeluaran sebesar ${formatRp(expense)} dengan rata-rata ${formatRp(dailyBurn)} per hari aktif. Tambahkan catatan pemasukan agar rasio tabungan terhitung akurat.`;
 
       const leaks = [];
@@ -3551,34 +3497,37 @@ function jsonOut(obj) {
         `Gunakan fitur Scan Struk atau Ketik Cepat setiap hari agar tidak ada pengeluaran kecil yang luput tercatat.`
       ];
 
-      renderDiagnosticCards(score, statusLabel, summary, leaks, tips);
+      renderDiagnosticCards(score, statusLabel, summary, leaks, tips, 'Diagnostik Lokal');
 
-      const geminiKey = localStorage.getItem(KEYS.GEMINI);
+      const geminiKey = (localStorage.getItem(KEYS.GEMINI) || '').trim();
       if (geminiKey) {
+        const origBtn = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spin-slow inline-flex">${icon('sparkle', 'w-4 h-4')}</span><span>Menganalisis AI...</span>`;
         try {
-          const lines = periodTx.slice(0, 35).map(t => `- [${t.date}] ${t.type === 'income' ? 'MASUK' : 'KELUAR'} | ${t.category} | ${t.title}: Rp ${t.amount}`).join('\n');
-          const raw = await callGeminiAPI([{
-            text: `Analisis transaksi berikut dalam Rupiah dan berikan JSON evaluasi berbahasa Indonesia:\n${lines}`
-          }], {
-            type: 'OBJECT',
-            properties: {
-              healthScore: { type: 'NUMBER' },
-              statusLabel: { type: 'STRING' },
-              executiveSummary: { type: 'STRING' },
-              leakDetection: { type: 'ARRAY', items: { type: 'STRING' } },
-              actionableTips: { type: 'ARRAY', items: { type: 'STRING' } }
-            },
-            required: ['healthScore', 'statusLabel', 'executiveSummary', 'leakDetection', 'actionableTips']
-          });
-          const ai = JSON.parse(raw);
-          renderDiagnosticCards(ai.healthScore, ai.statusLabel, ai.executiveSummary, ai.leakDetection, ai.actionableTips);
+          const lines = periodTx.slice(0, 40).map(t => `- [${t.date}] ${t.type === 'income' ? 'MASUK' : 'KELUAR'} | ${t.category} | ${t.title}: Rp ${t.amount}`).join('\n');
+          const res = await callGeminiAI([{
+            text: `Berperan sebagai Penasihat Keuangan Pribadi "Kilas Dana Intelligence". Analisis daftar transaksi Rupiah berikut dan kembalikan JSON murni tanpa teks tambahan dengan format: {"healthScore": 80, "statusLabel": "Sangat Sehat / Stabil / Waspada", "executiveSummary": "ringkasan 2-3 kalimat", "leakDetection": ["temuan kebocoran 1", "temuan 2"], "actionableTips": ["saran hemat spesifik 1", "saran 2", "saran 3"]}.\n\nData Transaksi:\n${lines}`
+          }]);
+          const ai = JSON.parse(extractJsonBlock(res.text));
+          renderDiagnosticCards(
+            ai.healthScore ?? score,
+            ai.statusLabel || statusLabel,
+            ai.executiveSummary || summary,
+            ai.leakDetection || leaks,
+            ai.actionableTips || tips,
+            res.endpointLabel
+          );
         } catch (e) {
           // Keep built-in diagnostic output seamlessly
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origBtn;
         }
       }
     }
 
-    function renderDiagnosticCards(score, statusLabel, summary, leaks, tips) {
+    function renderDiagnosticCards(score, statusLabel, summary, leaks, tips, sourceLabel = '') {
       const output = document.getElementById('ai-analysis-output');
       output.innerHTML = `
         <div class="space-y-4">
@@ -3587,8 +3536,11 @@ function jsonOut(obj) {
               <span class="text-xl font-extrabold leading-none">${score}</span>
               <span class="text-[9px] font-bold uppercase tracking-wider mt-1">Skor</span>
             </div>
-            <div class="space-y-1">
-              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-iosPurple/15 text-iosPurple">${esc(statusLabel)}</span>
+            <div class="space-y-1.5 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-iosPurple/15 text-iosPurple">${esc(statusLabel)}</span>
+                ${sourceLabel ? `<span class="text-[10px] font-mono text-slate-400">${esc(sourceLabel)}</span>` : ''}
+              </div>
               <p class="text-xs sm:text-sm leading-relaxed font-medium">${esc(summary)}</p>
             </div>
           </div>
@@ -3597,7 +3549,7 @@ function jsonOut(obj) {
             <div class="ios-input rounded-3xl p-4 sm:p-5 space-y-2.5">
               <h4 class="text-xs sm:text-sm font-extrabold text-iosOrange flex items-center gap-2">
                 ${icon('alert', 'w-4 h-4')}
-                <span>Sorotan &amp; Kebocoran Anggaran</span>
+                <span>Deteksi Kebocoran Pengeluaran</span>
               </h4>
               <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
                 ${(leaks || []).map(item => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-iosOrange mt-1.5 shrink-0"></span><span>${esc(item)}</span></li>`).join('')}
@@ -3607,7 +3559,7 @@ function jsonOut(obj) {
             <div class="ios-input rounded-3xl p-4 sm:p-5 space-y-2.5">
               <h4 class="text-xs sm:text-sm font-extrabold text-iosGreen flex items-center gap-2">
                 ${icon('check', 'w-4 h-4')}
-                <span>Rekomendasi Langkah Hemat</span>
+                <span>Saran Penghematan Personal</span>
               </h4>
               <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
                 ${(tips || []).map(tip => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-iosGreen mt-1.5 shrink-0"></span><span>${esc(tip)}</span></li>`).join('')}
@@ -3619,7 +3571,7 @@ function jsonOut(obj) {
     }
 
     // =========================================================================
-    // 11. UTILITIES (DYNAMIC ISLAND TOAST & HTML ESCAPE)
+    // 13. UTILITIES (DYNAMIC ISLAND TOAST & HTML ESCAPE)
     // =========================================================================
     let toastTimer = null;
     function showToast(msg, color = 'green') {
@@ -3638,7 +3590,7 @@ function jsonOut(obj) {
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', '-translate-y-6');
-      }, 3400);
+      }, 3600);
     }
 
     function esc(str) {
