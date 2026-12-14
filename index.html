@@ -40,27 +40,27 @@
        APPLE iOS LIQUID GLASS DESIGN SYSTEM - KILAS DANA
        ========================================================================== */
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.70);
-      --glass-bg-elevated: rgba(255, 255, 255, 0.88);
-      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.80);
       --glass-border-subtle: rgba(15, 23, 42, 0.08);
       --glass-shadow: 0 12px 36px -6px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
       --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 1px 0 1px rgba(255, 255, 255, 0.6);
       --text-primary: #0f172a;
       --text-secondary: #475569;
-      --input-bg: rgba(241, 245, 249, 0.78);
+      --input-bg: rgba(241, 245, 249, 0.82);
     }
 
     html.dark {
-      --glass-bg: rgba(24, 26, 33, 0.66);
-      --glass-bg-elevated: rgba(33, 36, 46, 0.88);
+      --glass-bg: rgba(24, 26, 33, 0.68);
+      --glass-bg-elevated: rgba(33, 36, 46, 0.90);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-border-subtle: rgba(255, 255, 255, 0.08);
       --glass-shadow: 0 16px 44px -6px rgba(0, 0, 0, 0.54), 0 4px 12px -2px rgba(0, 0, 0, 0.36);
       --glass-highlight: inset 0 1px 0.5px rgba(255, 255, 255, 0.18), inset 1px 0 0.5px rgba(255, 255, 255, 0.08);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
-      --input-bg: rgba(12, 14, 19, 0.64);
+      --input-bg: rgba(12, 14, 19, 0.68);
     }
 
     * {
@@ -218,7 +218,7 @@
       display: inline-block;
       width: 46px;
       height: 26px;
-      shrink: 0;
+      flex-shrink: 0;
     }
     .ios-switch input {
       opacity: 0;
@@ -807,10 +807,11 @@
       </section>
 
       <!-- ====================================================================
-           TAB 3: RIWAYAT TRANSAKSI
+           TAB 3: RIWAYAT TRANSAKSI (DATE RANGE FILTER & GROUPED BY NEWEST DATE)
            ==================================================================== -->
       <section id="tab-history" class="tab-view hidden space-y-5">
         <div class="ios-glass rounded-[26px] p-4 sm:p-5 space-y-3">
+          <!-- Row 1: Search, Type Filter, Category Filter & CSV Export -->
           <div class="flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
               <span class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2">
@@ -819,7 +820,7 @@
               <input type="text" id="history-search" oninput="renderHistoryList()" placeholder="Cari judul, catatan, metode, atau nominal..." class="ios-input w-full pl-10 pr-4 py-2.5 rounded-2xl text-sm" />
             </div>
 
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <div class="flex p-1 rounded-2xl ios-input text-xs font-bold">
                 <button onclick="setHistoryTypeFilter('all')" data-htype="all" class="htype-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white">Semua</button>
                 <button onclick="setHistoryTypeFilter('expense')" data-htype="expense" class="htype-btn px-3 py-1.5 rounded-xl text-slate-500 dark:text-slate-400">Keluar</button>
@@ -836,17 +837,37 @@
               </button>
             </div>
           </div>
+
+          <!-- Row 2: Date Range Filter Bar (Dari Tanggal & Sampai Tanggal) -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2.5 border-t border-slate-200/60 dark:border-white/10">
+            <div class="grid grid-cols-2 gap-2 flex-1">
+              <div class="flex items-center gap-2 ios-input px-3 py-1.5 rounded-2xl">
+                <label for="history-date-from" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">Dari</label>
+                <input type="date" id="history-date-from" onchange="renderHistoryList()" class="bg-transparent w-full text-xs font-semibold focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-2 ios-input px-3 py-1.5 rounded-2xl">
+                <label for="history-date-to" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">Sampai</label>
+                <input type="date" id="history-date-to" onchange="renderHistoryList()" class="bg-transparent w-full text-xs font-semibold focus:outline-none" />
+              </div>
+            </div>
+            <button type="button" id="btn-reset-history-date" onclick="resetHistoryDateFilter()" class="ios-btn hidden px-3.5 py-2 rounded-2xl bg-iosOrange/15 text-iosOrange text-xs font-bold hover:bg-iosOrange/25 shrink-0 self-start sm:self-auto">
+              Reset Tanggal
+            </button>
+          </div>
         </div>
 
         <div class="ios-glass rounded-[28px] p-4 sm:p-6">
           <div class="flex items-center justify-between mb-4">
-            <span id="history-count-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 transaksi</span>
+            <div>
+              <span id="history-count-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 transaksi</span>
+              <span class="text-[11px] text-slate-400 ml-1.5">• Urut tanggal terbaru</span>
+            </div>
             <button onclick="switchTab('record')" class="ios-btn px-3.5 py-1.5 rounded-full bg-iosBlue text-white text-xs font-semibold flex items-center gap-1">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
               <span>Tambah</span>
             </button>
           </div>
-          <div id="full-history-list" class="space-y-2.5"></div>
+          <div id="full-history-list" class="space-y-4"></div>
         </div>
       </section>
 
@@ -897,7 +918,7 @@
               </div>
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold tracking-tight">Kunci API Gemini AI (Nama: API Kilas Dana)</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Mendukung format kunci baru Google AI Studio (<code class="text-iosPurple font-bold">AQ....</code>) maupun format klasik (<code class="text-iosBlue font-bold">AIza...</code>) dengan cascade endpoint otomatis.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Mendukung format kunci baru Google AI Studio (<code class="text-iosPurple font-bold">AQ....</code>) maupun format klasik (<code class="text-iosBlue font-bold">AIza...</code>) dengan model terbaru <code>gemini-3.5-flash-lite</code> &amp; <code>gemini-3.8-flash</code>.</p>
               </div>
             </div>
             <span id="ai-key-format-badge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-500/15 text-slate-500 shrink-0">
@@ -1537,40 +1558,35 @@ function formatDateCell(val) {
       const candidates = isAQKey
         ? [
             {
-              label: 'Vertex AI Express • gemini-2.5-flash',
-              url: `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodedKey}`,
-              headers: { 'Content-Type': 'application/json' }
+              label: 'Gemini Developer API (x-goog-api-key) • gemini-3.5-flash-lite',
+              url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
             },
             {
-              label: 'Vertex AI Express • gemini-2.0-flash',
-              url: `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.0-flash:generateContent?key=${encodedKey}`,
-              headers: { 'Content-Type': 'application/json' }
+              label: 'Gemini Developer API (x-goog-api-key) • gemini-3.8-flash',
+              url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
             },
             {
               label: 'Gemini Developer API (x-goog-api-key) • gemini-2.5-flash',
               url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
               headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
-            },
-            {
-              label: 'Gemini Developer API (x-goog-api-key) • gemini-2.0-flash',
-              url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
-              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
             }
           ]
         : [
             {
+              label: 'Gemini Developer API • gemini-3.5-flash-lite',
+              url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodedKey}`,
+              headers: { 'Content-Type': 'application/json' }
+            },
+            {
+              label: 'Gemini Developer API • gemini-3.8-flash',
+              url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodedKey}`,
+              headers: { 'Content-Type': 'application/json' }
+            },
+            {
               label: 'Gemini Developer API • gemini-2.5-flash',
               url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodedKey}`,
-              headers: { 'Content-Type': 'application/json' }
-            },
-            {
-              label: 'Gemini Developer API • gemini-2.0-flash',
-              url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodedKey}`,
-              headers: { 'Content-Type': 'application/json' }
-            },
-            {
-              label: 'Vertex AI Express • gemini-2.5-flash',
-              url: `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodedKey}`,
               headers: { 'Content-Type': 'application/json' }
             }
           ];
@@ -1718,12 +1734,19 @@ function formatDateCell(val) {
       renderCharts();
     }
 
+    function getLocalIsoDate(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     function setDefaultDates() {
       const now = new Date();
       document.getElementById('current-date-label').textContent = now.toLocaleDateString('id-ID', {
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
       });
-      const todayIso = now.toISOString().split('T')[0];
+      const todayIso = getLocalIsoDate(now);
       document.getElementById('manual-date').value = todayIso;
       document.getElementById('rec-rev-date').value = todayIso;
     }
@@ -1774,6 +1797,7 @@ function formatDateCell(val) {
       });
 
       if (tabName === 'dashboard') renderCharts();
+      if (tabName === 'history') renderHistoryList();
       if (tabName === 'analytics') {
         renderAnalyticsCategoryRanking();
         if (!document.getElementById('ai-analysis-output').innerHTML.trim()) {
@@ -1805,7 +1829,7 @@ function formatDateCell(val) {
 
     function getFilteredTransactions() {
       const now = new Date();
-      const sorted = [...transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+      const sorted = [...transactions].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       if (currentPeriod === 'all') return sorted;
 
       return sorted.filter(tx => {
@@ -1856,9 +1880,9 @@ function formatDateCell(val) {
       }
       const parsed = new Date(str);
       if (!isNaN(parsed.getTime())) {
-        return parsed.toISOString().split('T')[0];
+        return getLocalIsoDate(parsed);
       }
-      return new Date().toISOString().split('T')[0];
+      return getLocalIsoDate(new Date());
     }
 
     function getCategoryInfo(catName) {
@@ -1899,7 +1923,7 @@ function formatDateCell(val) {
     }
 
     // =========================================================================
-    // 7. RENDER DASHBOARD, KPI, NATIVE SVG CHARTS & HISTORY
+    // 7. RENDER DASHBOARD, KPI, NATIVE SVG CHARTS & HISTORY (GROUPED BY DATE)
     // =========================================================================
     function renderAll() {
       const periodTx = getFilteredTransactions();
@@ -2043,12 +2067,61 @@ function formatDateCell(val) {
       renderHistoryList();
     }
 
+    function resetHistoryDateFilter() {
+      const fromEl = document.getElementById('history-date-from');
+      const toEl = document.getElementById('history-date-to');
+      if (fromEl) fromEl.value = '';
+      if (toEl) toEl.value = '';
+      renderHistoryList();
+    }
+
+    function formatHistoryDateHeading(dateStr) {
+      const parsed = new Date(dateStr + 'T00:00:00');
+      if (isNaN(parsed.getTime())) return dateStr || 'Tanpa Tanggal';
+
+      const now = new Date();
+      const todayIso = getLocalIsoDate(now);
+      const yesterday = new Date(now);
+      yesterday.setDate(now.getDate() - 1);
+      const yesterdayIso = getLocalIsoDate(yesterday);
+
+      const fullFormatted = parsed.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      if (dateStr === todayIso) return `Hari Ini • ${fullFormatted}`;
+      if (dateStr === yesterdayIso) return `Kemarin • ${fullFormatted}`;
+      return fullFormatted;
+    }
+
     function renderHistoryList() {
       const box = document.getElementById('full-history-list');
+      if (!box) return;
+
       const q = (document.getElementById('history-search')?.value || '').toLowerCase();
       const catFilter = document.getElementById('history-category-filter')?.value || 'all';
+      const dateFrom = document.getElementById('history-date-from')?.value || '';
+      const dateTo = document.getElementById('history-date-to')?.value || '';
+      const resetBtn = document.getElementById('btn-reset-history-date');
 
-      let list = getFilteredTransactions();
+      const hasDateRange = Boolean(dateFrom || dateTo);
+      if (resetBtn) {
+        if (hasDateRange) resetBtn.classList.remove('hidden');
+        else resetBtn.classList.add('hidden');
+      }
+
+      // If a date range is active, search across all stored transactions so older dates are never hidden
+      let list = hasDateRange ? [...transactions] : getFilteredTransactions();
+
+      if (dateFrom) {
+        list = list.filter(t => String(t.date || '') >= dateFrom);
+      }
+      if (dateTo) {
+        list = list.filter(t => String(t.date || '') <= dateTo);
+      }
       if (historyTypeFilter !== 'all') list = list.filter(t => t.type === historyTypeFilter);
       if (catFilter !== 'all') list = list.filter(t => t.category === catFilter);
       if (q) {
@@ -2061,12 +2134,59 @@ function formatDateCell(val) {
         );
       }
 
+      // Sort strictly by newest date first, then newest updatedAt within the same date
+      const orderMap = new Map(transactions.map((item, idx) => [item, idx]));
+      list.sort((a, b) => {
+        const dateCmp = String(b.date || '').localeCompare(String(a.date || ''));
+        if (dateCmp !== 0) return dateCmp;
+        const updCmp = String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+        if (updCmp !== 0) return updCmp;
+        return (orderMap.get(a) ?? 0) - (orderMap.get(b) ?? 0);
+      });
+
       document.getElementById('history-count-label').textContent = `Menampilkan ${list.length} transaksi`;
       if (list.length === 0) {
         box.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">Tidak ada transaksi yang sesuai filter.</div>`;
         return;
       }
-      box.innerHTML = list.map(t => buildTransactionRow(t, true)).join('');
+
+      // Group transactions by date (newest date group at the top)
+      const dateGroups = new Map();
+      list.forEach(tx => {
+        const key = String(tx.date || 'Tanpa Tanggal');
+        if (!dateGroups.has(key)) dateGroups.set(key, []);
+        dateGroups.get(key).push(tx);
+      });
+
+      box.innerHTML = Array.from(dateGroups.entries()).map(([dateKey, items]) => {
+        let dayIncome = 0;
+        let dayExpense = 0;
+        items.forEach(item => {
+          if (item.type === 'income') dayIncome += Number(item.amount) || 0;
+          else dayExpense += Number(item.amount) || 0;
+        });
+
+        const summaryBadges = [
+          dayIncome > 0 ? `<span class="text-iosGreen font-bold">+ ${formatRp(dayIncome)}</span>` : '',
+          dayExpense > 0 ? `<span class="text-iosRed font-bold">- ${formatRp(dayExpense)}</span>` : ''
+        ].filter(Boolean).join('<span class="text-slate-400 mx-1.5">•</span>');
+
+        return `
+          <div class="space-y-2.5">
+            <div class="ios-input rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-iosBlue shrink-0"></span>
+                <span class="text-xs font-extrabold tracking-tight truncate">${esc(formatHistoryDateHeading(dateKey))}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-500 dark:text-slate-300 shrink-0">${items.length}</span>
+              </div>
+              <div class="text-[11px] shrink-0">${summaryBadges}</div>
+            </div>
+            <div class="space-y-2">
+              ${items.map(t => buildTransactionRow(t, true)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderDashboardHealthSummary(income, expense, savingRate, dailyAvg, periodTx) {
@@ -2336,7 +2456,7 @@ function formatDateCell(val) {
       btn.disabled = true;
       btn.innerHTML = `<span class="spin-slow inline-flex">${icon('sparkle', 'w-4 h-4')}</span><span>Mengekstrak Struk...</span>`;
 
-      const todayStr = new Date().toISOString().split('T')[0];
+      const todayStr = getLocalIsoDate(new Date());
       const catNames = CATEGORIES.filter(c => c.type !== 'income').map(c => c.name).join(', ');
 
       try {
@@ -2412,7 +2532,7 @@ function formatDateCell(val) {
       btn.disabled = true;
       btn.innerHTML = `<span class="spin-slow inline-flex">${icon('sparkle', 'w-4 h-4')}</span><span>Mendeteksi Baris Mutasi...</span>`;
 
-      const todayStr = new Date().toISOString().split('T')[0];
+      const todayStr = getLocalIsoDate(new Date());
       const allCatNames = CATEGORIES.map(c => c.name).join(', ');
 
       try {
@@ -2482,7 +2602,7 @@ function formatDateCell(val) {
                     ${CATEGORIES.map(c => `<option value="${c.name}" ${c.name === row.category ? 'selected' : ''}>${c.name}</option>`).join('')}
                   </select>
                   <input type="number" value="${row.amount}" onchange="detectedMutationRows[${idx}].amount = sanitizeAmount(this.value)" class="ios-input px-2.5 py-1.5 rounded-lg text-[11px] font-bold" />
-                  <input type="date" value="${row.date}" onchange="detectedMutationRows[${idx}].date = this.value" class="ios-input px-2 py-1.5 rounded-lg text-[11px]" />
+                  <input type="date" value="${row.date}" onchange="detectedMutationRows[${idx}].date = this.value" class="ios-input px-2.5 py-1.5 rounded-lg text-[11px]" />
                 </div>
               </div>
             `).join('')}
@@ -2550,7 +2670,7 @@ function formatDateCell(val) {
         amount,
         type,
         category,
-        date: new Date().toISOString().split('T')[0],
+        date: getLocalIsoDate(new Date()),
         note: ''
       };
     }
@@ -2579,7 +2699,7 @@ function formatDateCell(val) {
         btn.disabled = true;
         btn.innerHTML = `<span class="spin-slow inline-flex">${icon('sparkle', 'w-3.5 h-3.5')}</span><span>AI...</span>`;
         try {
-          const todayStr = new Date().toISOString().split('T')[0];
+          const todayStr = getLocalIsoDate(new Date());
           const allCatNames = CATEGORIES.map(c => c.name).join(', ');
           const res = await callGeminiAI([{
             text: `Ubah kalimat transaksi keuangan Indonesia ini menjadi JSON murni tanpa teks tambahan: "${val}". Format: {"title": "judul rapi", "amount": 25000, "type": "income atau expense", "category": "pilih dari [${allCatNames}]", "date": "${todayStr}", "note": "catatan singkat jika ada"}.`
@@ -2764,7 +2884,7 @@ function formatDateCell(val) {
       diagStatus.textContent = 'Menjalankan cascade endpoint otomatis...';
       diagStatus.className = 'text-xs font-extrabold text-iosBlue';
       diagEp.textContent = keyToTest.startsWith('AQ.') ? 'Mode Kunci AQ.' : 'Mode Kunci AIza';
-      diagDetail.textContent = 'Memeriksa koneksi ke Google Gemini / Vertex AI Express...';
+      diagDetail.textContent = 'Memeriksa koneksi ke Google Gemini Developer API...';
 
       try {
         const res = await callGeminiAI(
@@ -2784,7 +2904,7 @@ function formatDateCell(val) {
         diagEp.textContent = 'Semua Endpoint Gagal';
         diagDetail.textContent =
           `Detail Error per Endpoint:\n${err.message}\n\n` +
-          `Saran: Pastikan API key disalin utuh tanpa terpotong, belum dihapus/kedaluwarsa di Google AI Studio, dan Generative Language API / Vertex AI Express aktif.`;
+          `Saran: Pastikan API key disalin utuh tanpa terpotong, belum dihapus/kedaluwarsa di Google AI Studio, dan Generative Language API aktif.`;
         showToast('Tes koneksi API Key gagal. Lihat detail di kotak diagnostik.', 'red');
       } finally {
         btn.disabled = false;
@@ -2951,7 +3071,7 @@ function formatDateCell(val) {
       const dStr = (ago) => {
         const d = new Date(today);
         d.setDate(d.getDate() - ago);
-        return d.toISOString().split('T')[0];
+        return getLocalIsoDate(d);
       };
       const samples = [
         { id: 'demo-1', date: dStr(10), title: 'PT Nusantara Digital', category: 'Gaji & Pemasukan', type: 'income', amount: 8500000, method: 'Transfer Bank', note: 'Gaji Bulanan', isDemo: true, synced: false },
@@ -3165,7 +3285,6 @@ function formatDateCell(val) {
         const pushed = await pushToSheet(url, realTx, 'batch_upsert');
         if (!pushed) throw new Error('POST_FAILED');
 
-        // Verify with GET
         await new Promise(r => setTimeout(r, 900));
         const sep = url.includes('?') ? '&' : '?';
         const res = await fetch(`${url}${sep}action=getAll&t=${Date.now()}`, {
@@ -3431,7 +3550,7 @@ function formatDateCell(val) {
       const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
       const a = document.createElement('a');
       a.href = encodeURI(csv);
-      a.download = `KilasDana_${new Date().toISOString().split('T')[0]}.csv`;
+      a.download = `KilasDana_${getLocalIsoDate(new Date())}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
